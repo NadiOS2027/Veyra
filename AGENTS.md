@@ -141,3 +141,95 @@ Finish with the concrete files/behavior changed, checks and results, remaining
 limitations, and any untouched or blocked work. Do not mark a phase complete
 until its exit evidence exists. Avoid adding permissions or approval rituals
 for routine work already authorized by the user.
+
+## 8. Stable Dev-Host Testing, Host Sync, & Multi-Repo Push Workflow
+
+Keep this canonical workflow verbatim across sessions so context compaction never
+causes drift, broken lockfiles, or stale host switches. Let `DEV_ROOT="${DEV_ROOT:-$HOME/Developers}"`.
+
+### 8.1 Repositories, Transport & Binary Cache (`NadiOS2027`)
+
+| Local Directory | GitHub Remote (SSH) | Role |
+|---|---|---|
+| `$DEV_ROOT/Veyra` | `git@github.com:NadiOS2027/Veyra.git` | Upstream desktop (`veyra-*`, Nix flake + `nixosModules.veyra`) |
+| `$DEV_ROOT/NadiOS` | `git@github.com:NadiOS2027/NadiOS.git` | NixOS distribution (`nadi-sysd`, `nadi-setup`, `modules/`, `iso`) |
+| `$DEV_ROOT/NadiLink-Android` | `git@github.com:NadiOS2027/NadiLink-Android.git` | Android companion app + Rust JNI + KSU module (`org.nadios.link`) |
+| `$DEV_ROOT/Nadi-Flatpak` | `git@github.com:NadiOS2027/nadi_flatpak.git` | Curated Flatpak OSTree repo (`https://flatpak.nadios.org/nadi.flatpakrepo`) |
+
+- **Authoritative Nix binary cache:** **Cachix** (`https://nadios.cachix.org`,
+  public key `nadios.cachix.org-1:eCTV3wz0gKzJ8rsEp0Hd6UvzoBgi05co8cG5Hq0xB8o=`).
+  Do **not** reference Garnix (`cache.garnix.io`), which shut down in July 2026.
+
+### 8.2 Execution & Git Hygiene Rules on the Dev Host
+
+- **Host shell from agent sandbox:** Execute Nix, Git, and ADB commands on the
+  host via `flatpak-spawn --host bash -lc '...'`.
+- **Non-interactive Git:** Always set `GIT_PAGER=cat` and `GIT_TERMINAL_PROMPT=0`;
+  push via **SSH** (`git@github.com:NadiOS2027/...`), never HTTPS passwords or unauthenticated `gh`.
+- **Stage new files before Nix Flake commands:** Inside a Git-tracked Flake
+  directory, Nix ignores untracked new files unless staged with `git add` first.
+- **No leaked paths or binaries:** Never commit `/home/<user>/Developers`, secrets,
+  `*.gpg` private keys, `target/`, `build/`, `.dart_tool/`, `jniLibs/*.so`,
+  `*.apk`, `ksu-module/dist/*.zip`, or `result*`.
+
+### 8.3 Per-Module Local Test & Build Matrix
+
+- **Veyra modules (`$DEV_ROOT/Veyra`):**
+  - Individual Nix package verification:
+    `nix build --no-link --accept-flake-config path:"$DEV_ROOT/Veyra"#veyra-shell`
+    (similarly for `#veyra-compositor`, `#veyra-services`, `#veyra-portal`,
+    `#veyra-link`, `#veyra-session`, `#veyra-settings`, `#veyra-apps`).
+  - Inside `nix develop` for `veyra-compositor`, `cargo test --offline --lib`
+    requires Wayland/EGL runtime libs in `LD_LIBRARY_PATH` (extract from
+    `/run/current-system/sw/bin/veyra-compositor` wrapper) to avoid `NoWaylandLib`.
+- **NadiOS co-development (`$DEV_ROOT/NadiOS`):**
+  - Test against local unpushed `Veyra` edits without dirtying `flake.lock`:
+    `nix build -L --no-link --accept-flake-config --no-write-lock-file --override-input veyra path:"$DEV_ROOT/Veyra" .#nadi-sysd .#nadi-setup`
+    (running `nadi-sysd` Rust unit tests in `checkPhase`).
+  - Validate NixOS system evaluation via `.#nixosConfigurations.nadi-vm.config.system.build.vm.drvPath`
+    and `.#nixosConfigurations.nadi-iso.config.system.build.isoImage.drvPath`
+    (never evaluate `nadi-desktop.config.system.build.toplevel`, which is an
+    intentionally filesystem-less template).
+  - Syntax-check installer script: `bash -n nadi-setup/scripts/nadi-install-backend.sh`.
+- **NadiLink-Android (`$DEV_ROOT/NadiLink-Android`):**
+  - Run `./scripts/build-apk.sh` inside `nix develop --impure` (Rust workspace
+    tests + `cargo-ndk` `arm64-v8a` + Android JUnit + `assembleDebug`) and
+    `(cd android && ./gradlew packageKsuModule --no-daemon)`.
+  - Any wire-protocol change in `nadi-link-core` must stay synchronized between
+    `Veyra/veyra-link` and `NadiLink-Android/rust`.
+- **Nadi-Flatpak (`$DEV_ROOT/Nadi-Flatpak`):**
+  - Run `./scripts/build-local.sh` and `./scripts/publish-pages.sh --stage-only`
+    (verifies Cloudflare Pages 25 MiB per-file and 20,000-file limits).
+
+### 8.4 Dev-Host Live System Sync (`/var/lib/nadi/sources` + `/etc/nadi#nadi`)
+
+On the development workstation, the active system builds from `/etc/nadi/flake.nix`,
+which consumes local unpacked trees at `/var/lib/nadi/sources/{nixpkgs,m3shapes,veyra,nadi}`.
+Never overwrite `/etc/nadi/custom.nix`, `hardware-configuration.nix`, or `filesystems.nix`,
+and never expect `/etc/nadi` OTA self-updates to pull local uncommitted edits.
+
+To test workspace changes live on the dev host (requires `sudo` on host):
+1. Atomically mirror `$DEV_ROOT/Veyra` -> `/var/lib/nadi/sources/veyra` and
+   `$DEV_ROOT/NadiOS` -> `/var/lib/nadi/sources/nadi` via `tar`, excluding
+   `.git`, `target`, `build`, `.dart_tool`, `ephemeral`, `result`, and `result-*`
+   (or run `sudo bash /tmp/nadi-host-migration/sync-nadi-sources.sh` when present).
+2. **Mandatory lock refresh:** `sudo nix flake update veyra nadi --flake /etc/nadi`
+   (skipping this causes `nixos-rebuild` to reuse stale `/etc/nadi/flake.lock` NAR hashes).
+3. Switch the live system: `sudo nixos-rebuild switch --flake /etc/nadi#nadi`.
+
+### 8.5 Multi-Repo Commit, Lock-Sync & SSH Push Protocol
+
+Execute in strict order whenever changes touch `Veyra` and `NadiOS`:
+1. **Verify & push `Veyra` first:** Check `grep` for leaked home paths/secrets,
+   build modified Nix package(s), commit cleanly, and `git push origin main`.
+2. **Update `NadiOS/flake.lock` next:** Inside `$DEV_ROOT/NadiOS`, stage files and run
+   `nix flake update veyra --accept-flake-config` so `flake.lock` locks to the
+   newly pushed `github:NadiOS2027/Veyra/<rev>`. Verify `flake.lock` contains zero
+   `path:/home/...` entries.
+3. **Verify & push `NadiOS`:** Run `nix build -L --no-link .#nadi-sysd .#nadi-setup`
+   and `nix eval` for `nadi-vm` & `nadi-iso`, then commit and `git push origin main`.
+4. **Independent companion repos (`NadiLink-Android`, `Nadi-Flatpak`):**
+   Test locally, commit clean source-only diffs, and `git push origin main`.
+5. **Release tags (`v*`):** Never create or push `v*` tags without explicit user
+   authorization and green CI (`NadiOS` `v*` builds & publishes Live ISO;
+   `NadiLink-Android` `v*` builds & publishes APK + KSU zip).
