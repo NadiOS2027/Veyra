@@ -182,7 +182,7 @@ QVariantMap NadiSystem::validatePatch(const QVariantMap& patch) const {
     return out;
 }
 
-bool NadiSystem::applyPatch(const QVariantMap& patch, const QString& mode) {
+bool NadiSystem::startDbusJob(const QString& method, const QVariantList& args) {
     auto bus = QDBusConnection::systemBus();
     if (!bus.isConnected()) {
         const QString err = u"System D-Bus unavailable"_s;
@@ -205,86 +205,52 @@ bool NadiSystem::applyPatch(const QVariantMap& patch, const QString& mode) {
     }
 
     setLastError(QString());
+    QDBusPendingCall pending = iface.asyncCallWithArgumentList(method, args);
+    auto* watcher = new QDBusPendingCallWatcher(pending, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* w) {
+        QDBusPendingReply<QString> reply = *w;
+        w->deleteLater();
+        if (reply.isError()) {
+            const QString err = reply.error().message();
+            setLastError(err);
+            emit callFailed(err);
+            return;
+        }
+        bool ok = false;
+        const QVariantMap job = parseJsonObject(reply.value(), &ok);
+        if (ok) {
+            m_job = job;
+            emit jobChanged();
+        }
+        refresh();
+    });
+    return true;
+}
+
+bool NadiSystem::applyPatch(const QVariantMap& patch, const QString& mode) {
     const QString patchJson = QString::fromUtf8(
         QJsonDocument(QJsonObject::fromVariantMap(patch)).toJson(QJsonDocument::Compact));
     const QString effectiveMode = mode.trimmed().isEmpty() ? u"auto"_s : mode.trimmed();
-
-    QDBusPendingCall pending = iface.asyncCall(u"ApplyPatch"_s, patchJson, effectiveMode);
-    auto* watcher = new QDBusPendingCallWatcher(pending, this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* w) {
-        QDBusPendingReply<QString> reply = *w;
-        w->deleteLater();
-        if (reply.isError()) {
-            const QString err = reply.error().message();
-            setLastError(err);
-            emit callFailed(err);
-            return;
-        }
-        bool ok = false;
-        const QVariantMap job = parseJsonObject(reply.value(), &ok);
-        if (ok) {
-            m_job = job;
-            emit jobChanged();
-        }
-        refresh();
-    });
-    return true;
+    return startDbusJob(u"ApplyPatch"_s, { patchJson, effectiveMode });
 }
 
 bool NadiSystem::rebuild(const QString& mode) {
-    auto bus = QDBusConnection::systemBus();
-    if (!bus.isConnected()) {
-        const QString err = u"System D-Bus unavailable"_s;
-        setLastError(err);
-        emit callFailed(err);
-        return false;
-    }
-
-    QDBusInterface iface(
-        QString::fromLatin1(kBusName),
-        QString::fromLatin1(kObjectPath),
-        QString::fromLatin1(kIfaceName),
-        bus);
-    if (!iface.isValid()) {
-        const QString err = u"nadi-sysd daemon is unavailable"_s;
-        setAvailable(false);
-        setLastError(err);
-        emit callFailed(err);
-        return false;
-    }
-
-    setLastError(QString());
     const QString effectiveMode = mode.trimmed().isEmpty() ? u"switch"_s : mode.trimmed();
-
-    QDBusPendingCall pending = iface.asyncCall(u"Rebuild"_s, effectiveMode);
-    auto* watcher = new QDBusPendingCallWatcher(pending, this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* w) {
-        QDBusPendingReply<QString> reply = *w;
-        w->deleteLater();
-        if (reply.isError()) {
-            const QString err = reply.error().message();
-            setLastError(err);
-            emit callFailed(err);
-            return;
-        }
-        bool ok = false;
-        const QVariantMap job = parseJsonObject(reply.value(), &ok);
-        if (ok) {
-            m_job = job;
-            emit jobChanged();
-        }
-        refresh();
-    });
-    return true;
+    return startDbusJob(u"Rebuild"_s, { effectiveMode });
 }
 
 bool NadiSystem::rollback(int generation) {
+    const quint64 targetGen = generation > 0 ? static_cast<quint64>(generation) : 0ULL;
+    return startDbusJob(u"Rollback"_s, { targetGen });
+}
+
+void NadiSystem::checkUpdates(const QString& channel) {
     auto bus = QDBusConnection::systemBus();
     if (!bus.isConnected()) {
         const QString err = u"System D-Bus unavailable"_s;
         setLastError(err);
         emit callFailed(err);
-        return false;
+        return;
     }
 
     QDBusInterface iface(
@@ -297,16 +263,22 @@ bool NadiSystem::rollback(int generation) {
         setAvailable(false);
         setLastError(err);
         emit callFailed(err);
-        return false;
+        return;
     }
 
-    setLastError(QString());
-    const quint64 targetGen = generation > 0 ? static_cast<quint64>(generation) : 0ULL;
-    QDBusPendingCall pending = iface.asyncCall(u"Rollback"_s, targetGen);
+    if (!m_checkingUpdates) {
+        m_checkingUpdates = true;
+        emit checkingUpdatesChanged();
+    }
+
+    QDBusPendingCall pending = iface.asyncCall(u"CheckUpdates"_s, channel.trimmed());
     auto* watcher = new QDBusPendingCallWatcher(pending, this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* w) {
         QDBusPendingReply<QString> reply = *w;
         w->deleteLater();
+        m_checkingUpdates = false;
+        emit checkingUpdatesChanged();
+
         if (reply.isError()) {
             const QString err = reply.error().message();
             setLastError(err);
@@ -314,14 +286,23 @@ bool NadiSystem::rollback(int generation) {
             return;
         }
         bool ok = false;
-        const QVariantMap job = parseJsonObject(reply.value(), &ok);
+        const QVariantMap info = parseJsonObject(reply.value(), &ok);
         if (ok) {
-            m_job = job;
-            emit jobChanged();
+            m_updateInfo = info;
+            emit updateInfoChanged();
+            const QString infoErr = info.value(u"error"_s).toString();
+            if (!infoErr.isEmpty())
+                setLastError(infoErr);
+            else
+                setLastError(QString());
         }
-        refresh();
     });
-    return true;
+}
+
+bool NadiSystem::upgradeSystem(const QString& channel, const QString& mode) {
+    const QString effectiveChannel = channel.trimmed();
+    const QString effectiveMode = mode.trimmed().isEmpty() ? u"boot"_s : mode.trimmed();
+    return startDbusJob(u"UpgradeSystem"_s, { effectiveChannel, effectiveMode });
 }
 
 void NadiSystem::onDbusStateChanged(const QString& stateJson) {

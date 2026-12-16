@@ -5816,3 +5816,76 @@ msgstr "如意玲珑（Linyaps）沙盒应用"
 #: modules/nexus/pages/NadiPage.qml
 msgid "Enable system-wide Linyaps (Linglong) sandboxed desktop applications"
 msgstr "启用系统级如意玲珑（Linyaps）沙盒桌面应用支持"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "System Updates (OTA)"
+msgstr "系统更新（OTA）"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Update channel"
+msgstr "更新通道"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Source channel used when updating Nadi OS declarations and binaries (Garnix binary cache)"
+msgstr "更新 Nadi OS 系统声明与预编译二进制（Garnix 缓存）所使用的分支通道"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Stable (Releases)"
+msgstr "稳定版（Releases）"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Rolling (main)"
+msgstr "滚动版（main）"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Offline Local"
+msgstr "离线本地源"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Checking for Nadi OS updates..."
+msgstr "正在检查 Nadi OS 系统更新..."
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Offline local source mode selected"
+msgstr "当前为离线本地源码模式"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Failed checking updates"
+msgstr "检查更新失败"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Update available"
+msgstr "发现新版本"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "System is up to date"
+msgstr "系统已是最新版本"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Click Check for Updates to query Nadi OS releases"
+msgstr "点击「检查更新」查询 Nadi OS 最新线上版本"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Local"
+msgstr "本地镜像"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Remote"
+msgstr "远端"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Upgrades create a new NixOS generation and roll back safely if anything fails"
+msgstr "每次 OTA 升级都会生成独立的 NixOS 系统代，失败自动还原且支持重启回滚"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Checking..."
+msgstr "检查中..."
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Check for Updates"
+msgstr "检查更新"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Upgrade System"
+msgstr "下载并升级"
+

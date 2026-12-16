@@ -16,7 +16,9 @@ PageBase {
 
     readonly property var osState: NadiSystem.state ?? ({})
     readonly property var osJob: NadiSystem.job ?? ({})
+    readonly property var updateInfo: NadiSystem.updateInfo ?? ({})
     readonly property string jobStatus: String(osJob.status ?? "idle")
+    property string selectedOtaChannel: String(osState.otaChannel ?? "stable")
     readonly property var jobLogs: {
         const raw = osJob.log_lines;
         if (!raw || typeof raw.length !== "number")
@@ -31,6 +33,18 @@ PageBase {
         MenuItem { text: Tr.tr("Session Lock (0 ms continuity)"); value: "session-lock" },
         MenuItem { text: Tr.tr("Multi-user Greeter Handoff"); value: "greetd-handoff" }
     ]
+
+    readonly property list<MenuItem> otaChannelItems: [
+        MenuItem { text: Tr.tr("Stable (Releases)"); value: "stable" },
+        MenuItem { text: Tr.tr("Rolling (main)"); value: "main" },
+        MenuItem { text: Tr.tr("Offline Local"); value: "local" }
+    ]
+
+    onOsStateChanged: {
+        const ch = String(osState.otaChannel ?? "");
+        if (ch)
+            selectedOtaChannel = ch;
+    }
 
     function findMenuItem(items: list<MenuItem>, val: string): MenuItem {
         const key = String(val || "");
@@ -100,6 +114,106 @@ PageBase {
                 color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.label.small
                 wrapMode: Text.WrapAnywhere
+            }
+        }
+
+        SectionHeader {
+            text: Tr.tr("System Updates (OTA)")
+        }
+
+        SelectRow {
+            id: otaChannelRow
+
+            first: true
+            menuOnTop: true
+            label: Tr.tr("Update channel")
+            subtext: root.rowSubtext("otaChannel", Tr.tr("Source channel used when updating Nadi OS declarations and binaries (Garnix binary cache)"))
+            menuItems: root.otaChannelItems
+            disabled: !NadiSystem.available || NadiSystem.busy || NadiSystem.isOverridden("otaChannel")
+            onSelected: item => {
+                root.selectedOtaChannel = item.value;
+                if (item.value !== "local")
+                    NadiSystem.checkUpdates(item.value);
+            }
+        }
+
+        Binding {
+            target: otaChannelRow
+            property: "active"
+            value: root.findMenuItem(root.otaChannelItems, root.selectedOtaChannel)
+        }
+
+        ConnectedRect {
+            last: true
+            Layout.fillWidth: true
+            implicitHeight: otaLayout.implicitHeight + otaLayout.anchors.margins * 2
+
+            RowLayout {
+                id: otaLayout
+
+                anchors.fill: parent
+                anchors.margins: Tokens.padding.medium
+                anchors.leftMargin: Tokens.padding.largeIncreased
+                anchors.rightMargin: Tokens.padding.largeIncreased
+                spacing: Tokens.spacing.medium
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: {
+                            if (NadiSystem.checkingUpdates)
+                                return Tr.tr("Checking for Nadi OS updates...");
+                            if (root.selectedOtaChannel === "local")
+                                return Tr.tr("Offline local source mode selected");
+                            if (root.updateInfo.error)
+                                return Tr.tr("Failed checking updates");
+                            if (root.updateInfo.update_available)
+                                return `${Tr.tr("Update available")}: ${String(root.updateInfo.latest_version ?? root.updateInfo.target_ref ?? "")}`;
+                            if (root.updateInfo.latest_version)
+                                return Tr.tr("System is up to date");
+                            return Tr.tr("Click Check for Updates to query Nadi OS releases");
+                        }
+                        font: Tokens.font.body.medium
+                        elide: Text.ElideRight
+                    }
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: {
+                            if (root.updateInfo.error)
+                                return String(root.updateInfo.error);
+                            const cur = String(root.updateInfo.current_version ?? "");
+                            const curRev = String(root.updateInfo.current_rev ?? "");
+                            const latestRev = String(root.updateInfo.latest_rev ?? "");
+                            if (cur || latestRev) {
+                                const left = curRev ? `${cur} (${curRev.slice(0, 7)})` : cur;
+                                const right = latestRev ? latestRev.slice(0, 7) : "";
+                                return right ? `${Tr.tr("Current")}: ${left || Tr.tr("Local")} · ${Tr.tr("Remote")}: ${right}` : `${Tr.tr("Current")}: ${left}`;
+                            }
+                            return Tr.tr("Upgrades create a new NixOS generation and roll back safely if anything fails");
+                        }
+                        color: Colours.palette.m3outline
+                        font: Tokens.font.label.small
+                        wrapMode: Text.Wrap
+                    }
+                }
+
+                TextButton {
+                    text: NadiSystem.checkingUpdates ? Tr.tr("Checking...") : Tr.tr("Check for Updates")
+                    type: TextButton.Tonal
+                    disabled: !NadiSystem.available || NadiSystem.busy || NadiSystem.checkingUpdates || root.selectedOtaChannel === "local"
+                    onClicked: NadiSystem.checkUpdates(root.selectedOtaChannel)
+                }
+
+                TextButton {
+                    text: Tr.tr("Upgrade System")
+                    type: root.updateInfo.update_available ? TextButton.Filled : TextButton.Tonal
+                    disabled: !NadiSystem.available || NadiSystem.busy || NadiSystem.checkingUpdates || root.selectedOtaChannel === "local"
+                    onClicked: NadiSystem.upgradeSystem(root.selectedOtaChannel, "boot")
+                }
             }
         }
 

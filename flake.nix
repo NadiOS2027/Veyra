@@ -3,6 +3,11 @@
 
   # Verified 2026-12-05: `nix flake check` and `nix build` pass on x86_64-linux across all 10 packages (including `veyra-greeter` in `veyra-apps` and Path 2 handoff flags in `veyra-compositor`/`veyra-session`/`veyra-shell`) + default + NixOS modules.
 
+  nixConfig = {
+    extra-substituters = [ "https://cache.garnix.io" ];
+    extra-trusted-public-keys = [ "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g=" ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     m3shapes = {
