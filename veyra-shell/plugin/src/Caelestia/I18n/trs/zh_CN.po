@@ -5889,3 +5889,11 @@ msgstr "检查更新"
 msgid "Upgrade System"
 msgstr "下载并升级"
 
+#: modules/nexus/pages/NadiPage.qml
+msgid "Current"
+msgstr "当前"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Offline source"
+msgstr "离线本地源"
+

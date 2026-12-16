@@ -189,7 +189,8 @@ PageBase {
                             const curRev = String(root.updateInfo.current_rev ?? "");
                             const latestRev = String(root.updateInfo.latest_rev ?? "");
                             if (cur || latestRev) {
-                                const left = curRev ? `${cur} (${curRev.slice(0, 7)})` : cur;
+                                const revLabel = curRev.startsWith("local:") ? Tr.tr("Offline source") : curRev.slice(0, 7);
+                                const left = revLabel ? (cur ? `${cur} (${revLabel})` : revLabel) : cur;
                                 const right = latestRev ? latestRev.slice(0, 7) : "";
                                 return right ? `${Tr.tr("Current")}: ${left || Tr.tr("Local")} · ${Tr.tr("Remote")}: ${right}` : `${Tr.tr("Current")}: ${left}`;
                             }
