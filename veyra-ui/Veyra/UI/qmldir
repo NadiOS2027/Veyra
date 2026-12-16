@@ -1,0 +1,21 @@
+module Veyra.UI
+singleton Tokens 1.0 Tokens.qml
+singleton Theme 1.0 Theme.qml
+VeyraAnim 1.0 VeyraAnim.qml
+VeyraColorAnim 1.0 VeyraColorAnim.qml
+VeyraIcon 1.0 VeyraIcon.qml
+VeyraText 1.0 VeyraText.qml
+StateLayer 1.0 StateLayer.qml
+StyledRect 1.0 StyledRect.qml
+FrameShell 1.0 FrameShell.qml
+VeyraBadge 1.0 VeyraBadge.qml
+VeyraButton 1.0 VeyraButton.qml
+VeyraIconButton 1.0 VeyraIconButton.qml
+ConnectedCard 1.0 ConnectedCard.qml
+VeyraContextMenu 1.0 VeyraContextMenu.qml
+VeyraSwitch 1.0 VeyraSwitch.qml
+VeyraSlider 1.0 VeyraSlider.qml
+VeyraSelect 1.0 VeyraSelect.qml
+VeyraTextField 1.0 VeyraTextField.qml
+SettingRow 1.0 SettingRow.qml
+SectionCard 1.0 SectionCard.qml

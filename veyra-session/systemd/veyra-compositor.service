@@ -1,0 +1,11 @@
+[Unit]
+Description=Veyra Prism + Flow Wayland Compositor
+PartOf=veyra-session.target
+Before=graphical-session.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/veyra-compositor --backend drm
+Restart=no
+TimeoutStartSec=15s
+TimeoutStopSec=8s

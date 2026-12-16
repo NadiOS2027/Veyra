@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Veyra Archive
+Name[zh_CN]=Veyra 归档管理器
+GenericName=Archive Manager
+GenericName[zh_CN]=压缩与归档管理器
+Comment=Create, browse, and extract compressed archives on Veyra Desktop
+Comment[zh_CN]=在 Veyra 桌面创建、浏览与解压主流压缩归档文件
+Icon=org.veyra.Archive
+Exec=veyra-archive %U
+Terminal=false
+Categories=Utility;Archiving;Compression;Qt;
+MimeType=application/zip;application/x-7z-compressed;application/vnd.rar;application/x-rar;application/x-rar-compressed;application/x-tar;application/x-compressed-tar;application/x-bzip-compressed-tar;application/x-bzip2-compressed-tar;application/x-xz-compressed-tar;application/x-zstd-compressed-tar;application/x-lz4-compressed-tar;application/gzip;application/x-bzip2;application/x-xz;application/zstd;application/vnd.ms-cab-compressed;application/x-cd-image;application/vnd.debian.binary-package;application/x-rpm;application/x-cpio;
+Keywords=archive;compress;extract;zip;7z;rar;tar;zst;gz;xz;归档;压缩;解压;解压缩;
+StartupNotify=true
+DBusActivatable=false

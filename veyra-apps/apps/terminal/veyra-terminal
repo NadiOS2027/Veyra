@@ -1,0 +1,54 @@
+#!/usr/bin/env sh
+# Veyra Terminal wrapper over MIT-licensed `foot` Wayland terminal emulator.
+set -eu
+
+case "${1:-}" in
+  -v|--version|-h|--help|--check-config)
+    exec foot "$@"
+    ;;
+esac
+
+LOCALE_STR="${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}"
+IS_NADI=0
+if [ -r /etc/os-release ] && grep -q '^ID=nadios$' /etc/os-release 2>/dev/null; then
+  IS_NADI=1
+fi
+
+case "$LOCALE_STR" in
+  zh*)
+    if [ "$IS_NADI" = "1" ]; then
+      TITLE="终端"
+    else
+      TITLE="Veyra 终端"
+    fi
+    ;;
+  *)
+    if [ "$IS_NADI" = "1" ]; then
+      TITLE="Terminal"
+    else
+      TITLE="Veyra Terminal"
+    fi
+    ;;
+esac
+
+RUNTIME_BASE="${XDG_RUNTIME_DIR:-/tmp}"
+UID_VAL="${UID:-$(id -u)}"
+RUNTIME_CFG="${RUNTIME_BASE}/veyra-terminal-foot-${UID_VAL}.ini"
+RUNTIME_TMP="${RUNTIME_CFG}.tmp.$$"
+
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/veyra"
+THEME_CFG="${STATE_DIR}/foot-theme.ini"
+USER_CFG="${XDG_CONFIG_HOME:-$HOME/.config}/foot/foot.ini"
+SYS_CFG="/etc/xdg/foot/foot.ini"
+
+: > "$RUNTIME_TMP"
+[ -r "$SYS_CFG" ] && printf 'include=%s\n' "$SYS_CFG" >> "$RUNTIME_TMP"
+[ -r "$THEME_CFG" ] && printf 'include=%s\n' "$THEME_CFG" >> "$RUNTIME_TMP"
+[ -r "$USER_CFG" ] && printf 'include=%s\n' "$USER_CFG" >> "$RUNTIME_TMP"
+mv -f "$RUNTIME_TMP" "$RUNTIME_CFG"
+
+exec foot \
+  --app-id=org.veyra.Terminal \
+  --title="$TITLE" \
+  --config="$RUNTIME_CFG" \
+  "$@"

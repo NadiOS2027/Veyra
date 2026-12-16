@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Veyra Terminal
+Name[zh_CN]=Veyra 终端
+Comment=Fast native Wayland terminal for Veyra Desktop
+Comment[zh_CN]=Veyra 桌面原生高速 Wayland 终端
+Icon=org.veyra.Terminal
+Exec=veyra-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=terminal;shell;console;command;prompt;foot;veyra;终端;命令行;控制台;
+StartupNotify=true
+StartupWMClass=org.veyra.Terminal
+DBusActivatable=false

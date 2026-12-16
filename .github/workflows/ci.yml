@@ -1,0 +1,39 @@
+name: Veyra CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  flake-and-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Setup Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Check Flake Evaluation
+        run: nix flake show --no-write-lock-file
+
+      - name: Build Core Clean-Room Packages
+        run: |
+          nix build --no-link --no-write-lock-file \
+            .#veyra-assets \
+            .#veyra-ui \
+            .#veyra-compositor \
+            .#veyra-services \
+            .#veyra-session \
+            .#veyra-portal \
+            .#veyra-link \
+            .#veyra-settings \
+            .#veyra-apps
+
+      - name: Build Out-of-Process Shell
+        run: nix build --no-link --no-write-lock-file .#veyra-shell

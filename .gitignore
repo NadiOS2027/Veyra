@@ -1,0 +1,39 @@
+# Rust / Cargo
+target/
+**/target/
+**/*.rs.bk
+
+# CMake / C++ / QML builds
+build/
+**/build/
+build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Flutter / Dart
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/ephemeral/
+**/.packages
+**/build/
+
+# Nix outputs
+result
+result-*
+
+# Python / OS / Editor
+**/__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
+*.swo
+*.log
+*.bak
+.vscode/
+.idea/
+
+# Archived upstream reference clone (must stay outside repo)
+caelestia-shell/

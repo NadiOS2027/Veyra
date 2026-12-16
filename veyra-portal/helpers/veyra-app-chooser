@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REQ_JSON="$(cat)"
+
+DIALOG_BIN="${VEYRA_PORTAL_DIALOG_BIN:-}"
+if [[ -z "${DIALOG_BIN}" ]]; then
+    if command -v veyra-portal-dialog >/dev/null 2>&1; then
+        DIALOG_BIN="$(command -v veyra-portal-dialog)"
+    elif [[ -x "${SCRIPT_DIR}/../../veyra-apps/build/veyra-portal-dialog" ]]; then
+        DIALOG_BIN="${SCRIPT_DIR}/../../veyra-apps/build/veyra-portal-dialog"
+    fi
+fi
+
+if [[ -n "${DIALOG_BIN}" && -x "${DIALOG_BIN}" ]]; then
+    exec "${DIALOG_BIN}" --app-chooser --req="${REQ_JSON}" 2>/dev/null
+fi
+
+echo "veyra-portal-dialog binary not found" >&2
+exit 1

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REQ_JSON="$(cat)"
+
+VEYRA_FILES_BIN="${VEYRA_FILES_BIN:-}"
+if [[ -z "${VEYRA_FILES_BIN}" ]]; then
+    if command -v veyra-files >/dev/null 2>&1; then
+        VEYRA_FILES_BIN="$(command -v veyra-files)"
+    elif [[ -x "${SCRIPT_DIR}/../../veyra-apps/build/veyra-files" ]]; then
+        VEYRA_FILES_BIN="${SCRIPT_DIR}/../../veyra-apps/build/veyra-files"
+    fi
+fi
+
+if [[ -n "${VEYRA_FILES_BIN}" && -x "${VEYRA_FILES_BIN}" ]]; then
+    exec "${VEYRA_FILES_BIN}" --chooser --req="${REQ_JSON}" 2>/dev/null
+fi
+
+exec qml6 "${SCRIPT_DIR}/file_chooser.qml" -- "--req=${REQ_JSON}" 2>/dev/null

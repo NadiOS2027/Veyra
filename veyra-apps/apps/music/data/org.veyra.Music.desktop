@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Music
+Name[zh_CN]=音乐
+GenericName=Local Music Player
+GenericName[zh_CN]=本地音乐播放器
+Comment=Listen to your local music library
+Comment[zh_CN]=浏览与播放本地音乐库
+Exec=veyra-music %U
+Icon=org.veyra.Music
+Terminal=false
+Categories=AudioVideo;Audio;Player;Qt;
+MimeType=audio/flac;audio/mpeg;audio/mp4;audio/ogg;audio/opus;audio/wav;audio/x-wav;audio/aac;audio/webm;audio/x-m4a;audio/x-mpegurl;application/x-mpegurl;
+StartupNotify=true
+SingleMainWindow=true

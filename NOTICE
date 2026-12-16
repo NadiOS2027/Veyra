@@ -1,0 +1,41 @@
+Veyra Desktop Environment — License & Attribution Notice
+=======================================================
+
+Core clean-room components of this repository are licensed under the MIT
+License (see root `LICENSE`). Specific subdirectories and derivative modules
+carry distinct licenses and upstream attribution notices that MUST be preserved
+by downstream distributors and packagers.
+
+1. Clean-Room Core Components (`MIT`)
+   - `veyra-compositor/`
+   - `veyra-services/`
+   - `veyra-session/`
+   - `veyra-portal/` (excluding bundled upstream protocol specs noted locally)
+   - `veyra-link/`
+   - `veyra-ui/`
+   - `veyra-settings/`
+   - `veyra-apps/` (`common/`, `apps/files`, `apps/viewer`, `apps/capture`, `apps/greeter`, `apps/play`, `apps/portal-dialog`)
+
+2. Out-of-Process Shell (`GPL-3.0-only`)
+   - `veyra-shell/` is a derivative work of `caelestia-shell`
+     (https://github.com/caelestia-dots/shell), licensed strictly under
+     GNU General Public License v3.0 only (`GPL-3.0-only`).
+   - Full license text: `veyra-shell/LICENSE`
+   - Detailed upstream copyright & modification notices: `veyra-shell/NOTICE`
+   - Architectural boundary: `veyra-shell` communicates with `veyra-compositor`,
+     `veyra-services`, and `veyra-settings` strictly out-of-process over standard
+     Wayland protocols (`zwlr_layer_shell_v1`, `ext-session-lock-v1`), Unix-domain
+     NDJSON IPC (`VEYRA_IPC_SOCKET`), and D-Bus (`org.veyra.Services1`).
+
+3. Derivative First-Party Apps (`MIT` / `Apache-2.0`)
+   - `veyra-apps/apps/music/` (`MIT`, derived from Sung):
+     See `veyra-apps/apps/music/LICENSE` and `veyra-apps/apps/music/NOTICE`.
+   - `veyra-apps/apps/video/` (`Apache-2.0` + `media_kit` `MIT`, derived from Playboy):
+     See `veyra-apps/apps/video/LICENSE`, `veyra-apps/apps/video/NOTICE`, and
+     `veyra-apps/apps/video/licenses/media_kit-LICENSE`.
+
+4. Visual Brand & Wallpaper Assets (`CC0-1.0`)
+   - `veyra-assets/`: See `veyra-assets/MANIFEST.md`.
+   - `veyra-papirus-icon-theme` (Nix derivation combining upstream
+     `papirus-icon-theme` with `veyra-assets/papirus-extra/`) follows upstream
+     `GPL-3.0-only` icon theme licensing.

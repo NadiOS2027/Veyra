@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="folderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb0ca"/>
+      <stop offset="100%" stop-color="#8b4a62"/>
+    </linearGradient>
+    <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd9e3"/>
+      <stop offset="100%" stop-color="#e2bdc7"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="#22191c"/>
+  <path d="M22 36 C22 30 27 26 33 26 L54 26 L62 36 L95 36 C101 36 106 41 106 47 L106 90 C106 96 101 101 95 101 L33 101 C27 101 22 96 22 90 Z" fill="url(#folderGrad)"/>
+  <rect x="22" y="42" width="84" height="59" rx="11" fill="url(#flapGrad)" fill-opacity="0.92"/>
+  <polygon points="52,58 64,84 76,58 69,58 64,70 59,58" fill="#541d34"/>
+</svg>

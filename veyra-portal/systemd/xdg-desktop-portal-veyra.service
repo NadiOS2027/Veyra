@@ -1,0 +1,11 @@
+[Unit]
+Description=Veyra XDG Desktop Portal Backend
+PartOf=graphical-session.target
+After=veyra-session.target veyra-services.service
+
+[Service]
+Type=notify
+BusName=org.freedesktop.impl.portal.desktop.veyra
+ExecStart=/usr/lib/xdg-desktop-portal-veyra
+Restart=on-failure
+RestartSec=1s

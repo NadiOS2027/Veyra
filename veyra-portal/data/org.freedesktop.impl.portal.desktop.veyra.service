@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.veyra
+Exec=/usr/lib/xdg-desktop-portal-veyra
+SystemdService=xdg-desktop-portal-veyra.service

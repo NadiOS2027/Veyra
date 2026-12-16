@@ -1,0 +1,181 @@
+Veyra Shell (veyra-shell)
+=========================
+
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+See LICENSE in this directory for the full license text.
+
+1. Upstream Origin & Copyright Preservation
+-----------------------------------------
+`veyra-shell` is a derivative work of `caelestia-shell`
+(https://github.com/caelestia-dots/shell, local fork commit `d88fc0a1`).
+All original copyright notices, attribution, and bundled third-party assets
+(including `plugin/3rdparty/rgbcx` and `assets/google-sans-flex`) are
+preserved intact as distributed upstream.
+
+2. Modifications for Veyra (2026-12-02)
+---------------------------------------
+In accordance with GNU GPL v3.0 Section 5(a)-(c), this modified version carries
+prominent modification notices at the top of each altered file and changes only
+compositor integration so the shell runs natively on `veyra-compositor`:
+- `services/Hypr.qml`: Replaced Hyprland socket/plugin IPC (`Quickshell.Hyprland`
+  and `HyprExtras`) with Veyra NDJSON v1 Unix-domain-socket IPC (`VEYRA_IPC_SOCKET`)
+  while preserving the singleton property/method interface consumed by UI modules.
+- `components/misc/CustomShortcut.qml`, `daemons/Shortcuts.qml`: Replaced
+  `Quickshell.Hyprland` `GlobalShortcut` bindings with Veyra IPC drawer-toggle
+  event handling.
+- `modules/drawers/ContentWindow.qml`, `modules/drawers/Interactions.qml`,
+  `modules/bar/popouts/Wrapper.qml`: Replaced `HyprlandFocusGrab` and
+  `HyprlandMonitor` typing with standard `WlrLayershell` focus/mask handling and
+  click-outside modal dismissal (guarding edge-drag open gestures).
+- `services/ShellState.qml`, `modules/bar/Bar.qml`,
+  `modules/bar/components/OsIcon.qml`, `modules/launcher/Wrapper.qml`:
+  Matched active monitor by name with single-screen fallback, passed
+  `screenState` directly to `OsIcon` with full bar-width `StateLayer`
+  hit-box, and added launcher diagnostics.
+- `modules/bar/components/workspaces/{Workspaces,Workspace,SpecialWorkspaces}.qml`,
+  `modules/windowinfo/{WindowInfo,Details,Preview}.qml`: Removed
+  `Quickshell.Hyprland` imports and typed monitor/toplevel/workspace bindings as
+  generic objects populated by `services/Hypr.qml`.
+- `services/Colours.qml`: Replaced host `caelestia` CLI calls with self-contained
+  scheme/mode/variant persistence (`services/BuiltInSchemes.js` + `scheme.json`)
+  and synced compositor frosted glass via `Hypr.setBlur`.
+- `services/Wallpapers.qml`, `modules/launcher/services/Schemes.qml`,
+  `modules/launcher/services/M3Variants.qml`,
+  `modules/launcher/services/Actions.qml`,
+  `plugin/src/Caelestia/Config/launcherconfig.hpp`, `services/Recorder.qml`,
+  `modules/bar/popouts/kblayout/KbLayoutModel.qml`,
+  `modules/areapicker/Picker.qml`, `daemons/GameMode.qml`,
+  `modules/nexus/pages/AboutPage.qml`, `modules/dashboard/Wrapper.qml`:
+  Eliminated all remaining `hyprctl` and external `caelestia` CLI runtime
+  invocations in favor of Veyra IPC v1 (`switch_kb_layout`, `get_cursor_pos`,
+  keyboard/window geometry state snapshots) and self-contained shell state.
+- `modules/lock/Lock.qml`, `modules/lock/LockSurface.qml`,
+  `plugin/src/Caelestia/Config/lockconfig.hpp`: Connected `WlSessionLock`
+  (`ext-session-lock-v1`) to Veyra IPC `lock_session` / `locked` state with
+  fail-closed re-lock on shell restart, opaque background + wallpaper backdrop,
+  and launcher `>Lock` action routing.
+- Added `run.sh` and `run-tty-isolated.sh` launcher scripts and `README.md`
+  documentation.
+
+3. Harmonization for Veyra Phase 5 M5.2 (2026-12-03)
+----------------------------------------------------
+- `utils/Paths.qml`, `plugin/src/Caelestia/Config/common.cpp`,
+  `plugin/src/Caelestia/State/common.cpp`,
+  `plugin/src/Caelestia/Multimedia/imagecache.cpp`,
+  `plugin/src/Caelestia/Services/lyrics.cpp`, `services/Weather.qml`,
+  `assets/wrap_term_launch.sh`, `run.sh`, `run-tty-isolated.sh`:
+  Migrated active XDG config/state/cache/runtime paths from `/caelestia` to
+  `/veyra` (`/veyra/shell` for Caelestia layout cache).
+- `plugin/src/Caelestia/Services/veyraservices.{hpp,cpp}`,
+  `plugin/src/Caelestia/Services/CMakeLists.txt`, `daemons/VeyraConfigSync.qml`,
+  `shell.qml`, `services/Colours.qml`, `services/Wallpapers.qml`,
+  `modules/utilities/cards/Toggles.qml`:
+  Added `VeyraServices` (`org.veyra.Services1` session D-Bus client) and
+  `VeyraConfigSync` so `~/.config/veyra/config.toml` serves as the single
+  authoritative configuration source across compositor, services, shell, and
+  `veyra-settings`.
+- `modules/nexus/WindowFactory.qml`, `modules/nexus/Nexus.qml`,
+  `modules/nexus/PageRegistry.qml`, `modules/nexus/PageCompRegistry.qml`,
+  `modules/nexus/pages/{DisplayPage,DesktopPage,InputPage,PowerPage,WallpaperAndStyle,LanguageAndRegion,ServicesPage,AppsPage,AboutPage}.qml`,
+  `modules/nexus/pages/wallandstyle/ColourSelect.qml`,
+  `modules/bar/popouts/{Wrapper,Battery}.qml`,
+  `modules/launcher/services/Actions.qml`, `services/{Colours,Weather}.qml`,
+  `services/BuiltInSchemes.js`, `utils/WorldCities.js`,
+  `daemons/Shortcuts.qml`, `plugin/src/Caelestia/Config/launcherconfig.hpp`,
+  `plugin/src/Caelestia/Services/veyraservices.{hpp,cpp}`:
+  Restored Nexus as the single Material 3 settings GUI inside `veyra-shell`
+  with single-instance window reuse, reactive `VeyraServices.config` +
+  `effectiveState` bindings, built-in `Display & Prism`, `Desktop & Flow`
+  (`1-100%` column width), `Input & IME` (`fcitx5`), macOS-style `Power & lock`
+  (synchronized with `Battery.qml` and `powerprofilesctl`), Wallpaper Monet
+  dynamic coloring, full file-category `Default Apps` (`xdg-mime`), and global
+  city Weather location selector backed by `org.veyra.Services1`.
+- `plugin/src/Caelestia/I18n/CMakeLists.txt`,
+  `plugin/src/Caelestia/I18n/trs/{zh_CN,en_US}.po`,
+  `modules/nexus/pages/{LanguageAndRegion,WallpaperAndStyle,ShortcutsPage}.qml`,
+  `modules/nexus/{PageRegistry,PageCompRegistry}.qml`,
+  `modules/launcher/{services/Actions,items/ActionItem}.qml`,
+  `components/controls/Menu.qml`,
+  `utils/WorldCities.js`, `daemons/VeyraConfigSync.qml`:
+  Added Simplified Chinese (`zh_CN.po` -> `zh_CN.mo`, 988 translated messages)
+  and `en_US.po` catalogs compiled into `Caelestia.I18n`, two-level Country ->
+  City + live Open-Meteo global Weather search (~230+ offline cities across ~68
+  countries + online geocoding), non-Nadi OS distro warnings for OS-level
+  locale/timezone & portal `color-scheme`, scheduled light/dark UI, interactive
+  compositor `Shortcuts` page, and English-only `>` launcher command keys.
+
+- `CMakeLists.txt` (2026-12-04): Added non-Git fallback `VERSION` (`1.0.0`)
+  and `GIT_REVISION` (`d88fc0a1-veyra`), and installed `NOTICE` alongside
+  `LICENSE` in `INSTALL_QSCONFDIR`.
+- `modules/lock/{Lock.qml,LockSurface.qml,Pam.qml}` (2026-12-04): Added
+  `VEYRA_START_LOCKED` cold-boot greeter lock support, opaque `blurLevel`
+  (`1.0 -> 0.0`) reveal on unlock without black flash, and `VEYRA_PAM_SERVICE`
+  system `/etc/pam.d` lookup for NixOS / Nadi OS authentication.
+- `plugin/src/Caelestia/Services/nadisystem.{hpp,cpp}`,
+  `plugin/src/Caelestia/Services/CMakeLists.txt`,
+  `modules/nexus/{PageRegistry.qml,PageCompRegistry.qml,common/SelectRow.qml,navpane/NavLocations.qml,pages/NadiPage.qml}`,
+  `plugin/src/Caelestia/I18n/trs/zh_CN.po` (2026-12-05): Added out-of-process
+  `NadiSystem` system D-Bus client (`org.nadios.System1`) and Nexus OS
+  Core page (`custom.nix` override badges + NixOS generation rollback UI) for
+  Nadi OS M3.
+- `data/org.veyra.Nexus.desktop`, `CMakeLists.txt`,
+  `modules/launcher/services/Apps.qml` (2026-12-05): Exposed single canonical
+  `Settings` / `设置` desktop entry (`org.veyra.Nexus.desktop`) searchable in
+  normal app lists and routed directly to single-instance Nexus (`veyra-open-settings`).
+- `modules/background/Background.qml` (2026-12-05): Added optional
+  `VEYRA_HANDOFF_ENTRANCE=1` frosted blur (`1.0 -> 0.0`) and zoom (`1.04 -> 1.00`)
+  reveal animation synced with Nadi OS `Veyra-Greeter` Path 2 (`greetd-handoff`).
+- `modules/lock/{Content,Fetch,Media}.qml`,
+  `modules/dashboard/dash/Media.qml`, `modules/session/Content.qml`,
+  `plugin/src/Caelestia/Config/userpaths.hpp` (2026-12-05): Preserved full lock
+  media control height on compact screens and removed decorative animated GIFs
+  (`bongocat.gif` / `kurukuru.gif`) from dashboard and powermenu drawers.
+- `plugin/src/Caelestia/Services/veyraservices.{hpp,cpp}`,
+  `modules/nexus/pages/AppsPage.qml`,
+  `components/controls/StyledTextField.qml`,
+  `services/Time.qml`, `modules/lock/Center.qml`,
+  `modules/nexus/pages/NadiPage.qml`,
+  `modules/nexus/pages/LanguageAndRegion.qml`,
+  `plugin/src/Caelestia/I18n/trs/zh_CN.po` (2026-12-05): Replaced blocking
+  `xdg-mime` subprocess loops with direct XDG `mimeapps.list` lookup/atomic
+  writes, added async `org.freedesktop.timedate1` timezone control, constrained
+  `StyledTextField` placeholder overflow, moved OS locale selection out of
+  `NadiPage` into unified `LanguageAndRegion` regional presets with
+  cascading timezone/date/clock/weather defaults and Nadi OS system
+  generation vs non-Nadi OS scope prompts.
+- `plugin/src/Caelestia/Services/nadisystem.{hpp,cpp}`,
+  `modules/sysupdate/SystemUpdateOverlay.qml`, `shell.qml`,
+  `modules/nexus/pages/LanguageAndRegion.qml`,
+  `plugin/src/Caelestia/I18n/trs/zh_CN.po` (2026-12-05): Added `callFailed`
+  error propagation on `NadiSystem` and global fullscreen input-locking
+  `SystemUpdateOverlay` (`WlrLayer.Overlay`, `WlrKeyboardFocus.Exclusive`)
+  displaying live `nadi-sysd` NixOS generation rebuild progress and logs.
+- `plugin/src/Caelestia/Services/veyraservices.{hpp,cpp}`, `services/Time.qml`,
+  `modules/nexus/pages/LanguageAndRegion.qml` (2026-12-05): Activated
+  `org.freedesktop.timedate1` directly via `QDBusMessage::createMethodCall`
+  method calls and added timezone-aware `formatDateTimeInTimezone` so UTC/UTC+8
+  switches persist and refresh clocks immediately.
+- `modules/lock/Lock.qml` (2026-12-05): Added IPC reconnect and bounded
+  fail-closed re-lock watchdog retry when compositor reports `veyraLocked`.
+- `utils/SysInfo.qml`, `modules/nexus/pages/{AboutPage,NadiPage,LanguageAndRegion}.qml`,
+  `modules/nexus/PageRegistry.qml`, `modules/sysupdate/SystemUpdateOverlay.qml`,
+  `plugin/src/Caelestia/I18n/trs/zh_CN.po` (2026-12-06): Display Nadi OS
+  hero title, build-date version (`VERSION`/`BUILD_ID`), and "Veyra version"
+  label on About page (while keeping `Veyra Shell`/`Firmware` on other distros)
+  and replaced user-facing NixOS terminology with Nadi OS wording.
+- `modules/nexus/pages/CreditsPage.qml`,
+  `plugin/src/Caelestia/I18n/trs/zh_CN.po`, `NOTICE` (2026-12-10): Audited and
+  updated open-source acknowledgements and verified SPDX license tags across
+  all desktop, app, media, system-service, and base-OS components, aligning
+  `veyra-shell` / `caelestia-shell` (`GPL-3.0-only`) and `m3shapes`
+  (`Apache-2.0`), replacing dropped `polkit-gnome` with `Polkit-Qt-1`, and
+  adding missing upstream attributions (`Sung`, `Flutter`, `media_kit`,
+  `FFmpeg`, `Papirus`, `KDE LayerShellQt`, fonts, utilities, and base OS tools).
+
+4. Architectural & Copyleft Boundary
+------------------------------------
+`veyra-shell` runs strictly out-of-process as a standalone Wayland client
+communicating with `veyra-compositor` solely via standard Wayland protocols
+(`zwlr_layer_shell_v1`) and the documented versioned NDJSON IPC v1 socket
+(`VEYRA_IPC_SOCKET`). Neither `veyra-compositor`, `veyra-ui`, nor other
+standalone Veyra components link against `veyra-shell` or its C++ plugin.

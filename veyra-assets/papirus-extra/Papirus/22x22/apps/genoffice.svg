@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 48 48" version="1.1">
+ <defs>
+  <linearGradient id="page" x2="0" y2="1">
+   <stop offset="0" stop-color="#75b4fa"/>
+   <stop offset="1" stop-color="#347cce"/>
+  </linearGradient>
+  <linearGradient id="sheet" x2="0" y2="1">
+   <stop offset="0" stop-color="#a99cf8"/>
+   <stop offset="1" stop-color="#6953cc"/>
+  </linearGradient>
+ </defs>
+ <path opacity="0.23" transform="translate(0 2.18)" d="M 11,4 H 27 A 4,4 0 0 1 31,8 V 15 H 23 A 4,4 0 0 0 19,19 V 29 H 11 A 4,4 0 0 1 7,25 V 8 A 4,4 0 0 1 11,4 Z M 31,15 H 37 A 4,4 0 0 1 41,19 V 39 A 4,4 0 0 1 37,43 H 23 A 4,4 0 0 1 19,39 V 29 H 27 A 4,4 0 0 0 31,25 Z"/>
+ <path fill="url(#page)" d="M 11,4 H 27 A 4,4 0 0 1 31,8 V 15 H 23 A 4,4 0 0 0 19,19 V 29 H 11 A 4,4 0 0 1 7,25 V 8 A 4,4 0 0 1 11,4 Z"/>
+ <path fill="url(#sheet)" d="M 31,15 H 37 A 4,4 0 0 1 41,19 V 39 A 4,4 0 0 1 37,43 H 23 A 4,4 0 0 1 19,39 V 29 H 27 A 4,4 0 0 0 31,25 Z"/>
+ <path fill="#ffffff" opacity="0.28" d="M 11,4 H 27 A 4,4 0 0 1 31,8 V 9 A 4,4 0 0 0 27,5 H 11 A 4,4 0 0 0 7,9 V 8 A 4,4 0 0 1 11,4 Z M 31,15 H 37 A 4,4 0 0 1 41,19 V 20 A 4,4 0 0 0 37,16 H 31 Z"/>
+</svg>

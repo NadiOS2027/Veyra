@@ -1,0 +1,5818 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: veyra-shell 0.1\n"
+"Language-Team: Veyra\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+
+#. TRANSLATORS: %1 = name of the selected file
+#: components/filedialog/CurrentItem.qml
+#, qt-format
+msgctxt "selected file"
+msgid "\"%1\" selected"
+msgstr "已选择“%1”"
+
+#: components/filedialog/DialogButtons.qml
+msgctxt "file filter"
+msgid "Filter:"
+msgstr "筛选："
+
+#: components/filedialog/DialogButtons.qml
+msgctxt "file filter separator"
+msgid ", "
+msgstr "、"
+
+#. TRANSLATORS: %1 = filter label, %2 = file patterns
+#: components/filedialog/DialogButtons.qml
+#, qt-format
+msgctxt "file filter label and patterns"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: components/filedialog/DialogButtons.qml
+msgctxt "button"
+msgid "Select"
+msgstr "选择"
+
+#: components/filedialog/DialogButtons.qml
+#: modules/bar/popouts/WirelessPassword.qml
+#: modules/nexus/common/DialogRowButton.qml
+#: modules/nexus/pages/network/AddNetworkPage.qml
+#: modules/nexus/pages/network/AddVpnPage.qml
+#: modules/utilities/RecordingDeleteModal.qml
+msgctxt "button"
+msgid "Cancel"
+msgstr "取消"
+
+#: components/filedialog/FileDialog.qml
+msgid "All files"
+msgstr "所有文件"
+
+#: components/filedialog/FileDialog.qml
+msgid "Select a file"
+msgstr "选择文件"
+
+#: components/filedialog/FolderContents.qml
+msgid "This folder is empty"
+msgstr "此文件夹为空"
+
+#: components/filedialog/Sidebar.qml
+msgctxt "file dialog sidebar heading"
+msgid "Files"
+msgstr "文件"
+
+#: daemons/BatteryMonitor.qml
+msgid "Battery warning"
+msgstr "电池警告"
+
+#: daemons/BatteryMonitor.qml
+msgid "Battery level is low"
+msgstr "电池电量低"
+
+#: daemons/BatteryMonitor.qml
+msgid "Hibernating in 5 seconds"
+msgstr "将在 5 秒后休眠"
+
+#: daemons/BatteryMonitor.qml
+msgid "Hibernating to prevent data loss"
+msgstr "正在休眠以防数据丢失"
+
+#: daemons/BatteryMonitor.qml
+msgid "Charger unplugged"
+msgstr "已拔下电源"
+
+#: daemons/BatteryMonitor.qml
+msgid "Battery is discharging"
+msgstr "正在使用电池供电"
+
+#: daemons/BatteryMonitor.qml
+msgid "Charger plugged in"
+msgstr "已接入电源"
+
+#: daemons/BatteryMonitor.qml
+msgid "Battery is charging"
+msgstr "电池正在充电"
+
+#: daemons/GameMode.qml
+msgid "Game mode enabled"
+msgstr "游戏模式已开启"
+
+#: daemons/GameMode.qml
+msgid "Disabled Veyra backdrop blur for game performance"
+msgstr "已关闭 Veyra 背景模糊以提升游戏性能"
+
+#: daemons/GameMode.qml
+msgid "Game mode disabled"
+msgstr "游戏模式已关闭"
+
+#: daemons/GameMode.qml
+msgid "Veyra backdrop blur restored"
+msgstr "已恢复 Veyra 背景模糊"
+
+#: modules/areapicker/Picker.qml
+msgid "Screenshot taken"
+msgstr "已截图"
+
+#: modules/areapicker/Picker.qml
+msgid "Screenshot copied to clipboard"
+msgstr "截图已复制到剪贴板"
+
+#: modules/background/Wallpaper.qml
+msgid "Wallpaper missing?"
+msgstr "壁纸缺失？"
+
+#: modules/background/Wallpaper.qml
+msgid "Select a wallpaper"
+msgstr "选择壁纸"
+
+#: modules/background/Wallpaper.qml modules/dashboard/Wrapper.qml
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Image files"
+msgstr "图像文件"
+
+#: modules/background/Wallpaper.qml
+msgid "Set it now!"
+msgstr "立即设置！"
+
+#: modules/bar/components/ActiveWindow.qml
+msgctxt "shown when no window is focused"
+msgid "Desktop"
+msgstr "桌面"
+
+#: modules/bar/popouts/AudioPopout.qml
+msgctxt "audio output device"
+msgid "Output device"
+msgstr "输出设备"
+
+#: modules/bar/popouts/AudioPopout.qml
+msgctxt "audio input device"
+msgid "Input device"
+msgstr "输入设备"
+
+#: modules/bar/popouts/AudioPopout.qml
+msgid "Volume (muted)"
+msgstr "音量（已静音）"
+
+#: modules/bar/popouts/AudioPopout.qml
+#, qt-format
+msgid "Volume (%1%)"
+msgstr "音量 (%1%)"
+
+#: modules/bar/popouts/AudioPopout.qml modules/bar/popouts/Bluetooth.qml
+msgid "Open settings"
+msgstr "打开设置"
+
+#: modules/bar/popouts/Battery.qml utils/SysInfo.qml
+#, qt-plural-format
+msgid "%n day"
+msgid_plural "%n days"
+msgstr[0] "%n 天"
+
+#: modules/bar/popouts/Battery.qml utils/SysInfo.qml
+#, qt-plural-format
+msgid "%n hour"
+msgid_plural "%n hours"
+msgstr[0] "%n 小时"
+
+#: modules/bar/popouts/Battery.qml
+#, qt-plural-format
+msgid "%n min"
+msgid_plural "%n mins"
+msgstr[0] "%n 分钟"
+
+#: modules/bar/popouts/Battery.qml
+msgctxt "duration component separator"
+msgid ", "
+msgstr " "
+
+#: modules/bar/popouts/Battery.qml
+msgctxt "power profile"
+msgid "Balanced"
+msgstr "平衡"
+
+#: modules/bar/popouts/Battery.qml
+msgctxt "power profile"
+msgid "Performance"
+msgstr "性能"
+
+#: modules/bar/popouts/Battery.qml
+msgctxt "power profile"
+msgid "Power saver"
+msgstr "节能"
+
+#: modules/bar/popouts/Battery.qml
+msgctxt "power profile"
+msgid "Unknown"
+msgstr "未知"
+
+#: modules/bar/popouts/Battery.qml
+msgid "The device is too hot"
+msgstr "设备温度过高"
+
+#: modules/bar/popouts/Battery.qml
+msgid "The device is on a lap"
+msgstr "设备当前置于膝上"
+
+#: modules/bar/popouts/Battery.qml
+msgid "Unknown reason"
+msgstr "未知原因"
+
+#: modules/bar/popouts/Battery.qml
+#, qt-format
+msgctxt "battery remaining"
+msgid "Remaining: %1%"
+msgstr "剩余电量：%1%"
+
+#: modules/bar/popouts/Battery.qml
+msgid "No battery detected"
+msgstr "未检测到电池"
+
+#: modules/bar/popouts/Battery.qml
+#, qt-format
+msgid "Power profile: %1"
+msgstr "电源模式：%1"
+
+#: modules/bar/popouts/Battery.qml
+#, qt-format
+msgid "Time remaining: %1"
+msgstr "预计剩余时间：%1"
+
+#: modules/bar/popouts/Battery.qml
+msgid "Calculating remaining battery life..."
+msgstr "正在计算剩余续航时间..."
+
+#: modules/bar/popouts/Battery.qml
+#, qt-format
+msgid "Time until charged: %1"
+msgstr "预计充满时间：%1"
+
+#: modules/bar/popouts/Battery.qml
+msgid "Fully charged!"
+msgstr "已充满！"
+
+#: modules/bar/popouts/Battery.qml
+msgid "Calculating time until charged..."
+msgstr "正在计算充满时间..."
+
+#. TRANSLATORS: charger or thermal warning: the battery cannot draw full power
+#: modules/bar/popouts/Battery.qml
+msgid "Performance degraded"
+msgstr "性能受限"
+
+#: modules/bar/popouts/Bluetooth.qml modules/nexus/pages/BluetoothPage.qml
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#: modules/bar/popouts/Bluetooth.qml modules/bar/popouts/Network.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/panels/LauncherPanel.qml
+#: modules/nexus/pages/panels/SidebarPanel.qml
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgctxt "toggle label"
+msgid "Enabled"
+msgstr "已开启"
+
+#: modules/bar/popouts/Bluetooth.qml
+msgctxt "bluetooth adapter state"
+msgid "Discovering"
+msgstr "正在搜索"
+
+#. TRANSLATORS: %n = total paired devices, %1 = how many of them are connected
+#: modules/bar/popouts/Bluetooth.qml
+#, qt-format, qt-plural-format
+msgid "%n device available (%1 connected)"
+msgid_plural "%n devices available (%1 connected)"
+msgstr[0] "%n 台设备可用（已连接 %1 台）"
+
+#: modules/bar/popouts/Bluetooth.qml modules/bar/popouts/Network.qml
+#, qt-plural-format
+msgid "%n device available"
+msgid_plural "%n devices available"
+msgstr[0] "%n 台设备可用"
+
+#: modules/bar/popouts/kblayout/KbLayout.qml
+msgid "Keyboard layouts"
+msgstr "键盘布局"
+
+#: modules/bar/popouts/kblayout/KbLayout.qml
+msgid "XKB limitation: maximum 4 layouts allowed"
+msgstr "XKB 限制：最多允许 4 个布局"
+
+#: modules/bar/popouts/kblayout/KbLayoutModel.qml
+#, qt-format
+msgctxt "keyboard layout code and name"
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+#: modules/bar/popouts/kblayout/KbLayoutModel.qml
+msgid "Keyboard layout limit"
+msgstr "键盘布局数量上限"
+
+#: modules/bar/popouts/kblayout/KbLayoutModel.qml
+msgid "XKB supports only 4 layouts at a time"
+msgstr "XKB 一次仅支持 4 个键盘布局"
+
+#: modules/bar/popouts/LockStatus.qml
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+msgid "Caps lock enabled"
+msgstr "大写锁定已开启"
+
+#: modules/bar/popouts/LockStatus.qml
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+msgid "Caps lock disabled"
+msgstr "大写锁定已关闭"
+
+#: modules/bar/popouts/LockStatus.qml
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+msgid "Num lock enabled"
+msgstr "数字锁定已开启"
+
+#: modules/bar/popouts/LockStatus.qml
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+msgid "Num lock disabled"
+msgstr "数字锁定已关闭"
+
+#: modules/bar/popouts/Network.qml
+msgid "Wireless"
+msgstr "无线网络"
+
+#: modules/bar/popouts/Network.qml
+#, qt-plural-format
+msgid "%n network available"
+msgid_plural "%n networks available"
+msgstr[0] "%n 个网络可用"
+
+#: modules/bar/popouts/Network.qml
+msgid "Rescan networks"
+msgstr "重新扫描网络"
+
+#: modules/bar/popouts/Network.qml modules/nexus/common/EthernetSection.qml
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+msgid "Ethernet"
+msgstr "有线网络"
+
+#: modules/bar/popouts/Network.qml
+msgctxt "unknown network interface"
+msgid "Unknown"
+msgstr "未知"
+
+#: modules/bar/popouts/TrayMenu.qml
+msgctxt "button"
+msgid "Back"
+msgstr "返回"
+
+#: modules/bar/popouts/WirelessPassword.qml
+#: modules/nexus/pages/network/AddNetworkPage.qml
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+msgid "Connect"
+msgstr "连接"
+
+#: modules/bar/popouts/WirelessPassword.qml
+msgid "Enter password"
+msgstr "输入密码"
+
+#. TRANSLATORS: %1 = the network SSID
+#: modules/bar/popouts/WirelessPassword.qml
+#, qt-format
+msgid "Network: %1"
+msgstr "网络：%1"
+
+#: modules/bar/popouts/WirelessPassword.qml
+msgid "Unknown network"
+msgstr "未知网络"
+
+#: modules/bar/popouts/WirelessPassword.qml
+msgid "Connection failed. Please check your password and try again."
+msgstr "连接失败，请检查密码后重试。"
+
+#: modules/bar/popouts/WirelessPassword.qml modules/nexus/pages/NetworkPage.qml
+msgid "Connecting..."
+msgstr "正在连接..."
+
+#: modules/bar/popouts/WirelessPassword.qml
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "Password"
+msgstr "密码"
+
+#: modules/dashboard/Content.qml modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/PanelsPage.qml
+msgid "Dashboard"
+msgstr "仪表盘"
+
+#: modules/dashboard/Content.qml modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Media"
+msgstr "媒体"
+
+#: modules/dashboard/Content.qml modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/PowerPage.qml
+msgid "Performance"
+msgstr "性能"
+
+#: modules/dashboard/Content.qml modules/nexus/pages/LanguageAndRegion.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Weather"
+msgstr "天气"
+
+#: modules/dashboard/dash/Media.qml
+msgid "No media"
+msgstr "无媒体"
+
+#: modules/dashboard/dash/Media.qml
+msgid "Unknown title"
+msgstr "未知标题"
+
+#: modules/dashboard/dash/Media.qml modules/dashboard/media/Details.qml
+msgid "Unknown album"
+msgstr "未知专辑"
+
+#: modules/dashboard/dash/Media.qml modules/dashboard/media/Details.qml
+#: modules/lock/Media.qml
+msgid "Unknown artist"
+msgstr "未知艺人"
+
+#. TRANSLATORS: %1 = system uptime, e.g. "2 days, 3 hours"
+#: modules/dashboard/dash/User.qml
+#, qt-format
+msgctxt "system uptime"
+msgid "up %1"
+msgstr "已运行 %1"
+
+#: modules/dashboard/Media.qml modules/lock/Media.qml
+msgid "Nothing playing"
+msgstr "暂无播放内容"
+
+#: modules/dashboard/Media.qml
+msgid "Play something for it to show up here!"
+msgstr "播放媒体后会显示在这里！"
+
+#: modules/dashboard/media/LyricList.qml
+msgid "Loading lyrics..."
+msgstr "正在加载歌词..."
+
+#: modules/dashboard/media/LyricList.qml modules/dashboard/media/LyricsInfo.qml
+msgid "No lyrics found"
+msgstr "未找到歌词"
+
+#: modules/dashboard/media/LyricsAndSelector.qml
+msgid "Lyrics"
+msgstr "歌词"
+
+#: modules/dashboard/media/LyricsAndSelector.qml
+msgctxt "no media players active"
+msgid "No players"
+msgstr "无播放器"
+
+#. TRANSLATORS: %1 = lyrics backend name, e.g. LRCLIB
+#: modules/dashboard/media/LyricsInfo.qml
+#, qt-format
+msgid "Backend: %1"
+msgstr "后端：%1"
+
+#. TRANSLATORS: %1/%2/%3 = matched track title, artist and album
+#: modules/dashboard/media/LyricsInfo.qml
+#, qt-format
+msgid "Selected candidate: %1 | %2 | %3"
+msgstr "已选匹配：%1 | %2 | %3"
+
+#. TRANSLATORS: %1 = lyric timing offset; ms is the millisecond unit, leave untranslated
+#: modules/dashboard/media/LyricsInfo.qml
+#, qt-format
+msgid "Offset: %1 ms"
+msgstr "偏移：%1 ms"
+
+#: modules/dashboard/media/LyricsInfo.qml modules/dashboard/WeatherTab.qml
+#: modules/lock/center/InputField.qml
+msgid "Loading..."
+msgstr "加载中..."
+
+#: modules/dashboard/Performance.qml
+msgid "No widgets enabled"
+msgstr "未启用小组件"
+
+#: modules/dashboard/Performance.qml
+msgid "Enable widgets in the dashboard settings"
+msgstr "请在仪表盘设置中启用小组件"
+
+#: modules/dashboard/Performance.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "CPU"
+msgstr "处理器"
+
+#: modules/dashboard/Performance.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/ServicesPage.qml
+msgid "GPU"
+msgstr "显卡"
+
+#: modules/dashboard/Performance.qml
+msgid "Detecting GPU..."
+msgstr "正在检测显卡..."
+
+#: modules/dashboard/Performance.qml
+msgctxt "GPU name"
+msgid "None"
+msgstr "无"
+
+#: modules/dashboard/performance/BatteryTank.qml
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Battery"
+msgstr "电池"
+
+#: modules/dashboard/performance/BatteryTank.qml
+msgctxt "battery state"
+msgid "Full"
+msgstr "已充满"
+
+#: modules/dashboard/performance/BatteryTank.qml
+msgctxt "battery state"
+msgid "Charging"
+msgstr "充电中"
+
+#. TRANSLATORS: %1 = hours, %2 = minutes
+#: modules/dashboard/performance/BatteryTank.qml
+#, qt-format
+msgctxt "battery time remaining"
+msgid "%1h %2m"
+msgstr "%1 小时 %2 分钟"
+
+#. TRANSLATORS: %1 = minutes
+#: modules/dashboard/performance/BatteryTank.qml
+#, qt-format
+msgctxt "battery time remaining"
+msgid "%1m"
+msgstr "%1 分钟"
+
+#. TRANSLATORS: labels the CPU or GPU utilisation percentage shown below it
+#: modules/dashboard/performance/HeroCard.qml
+msgctxt "resource usage"
+msgid "Usage"
+msgstr "使用率"
+
+#: modules/dashboard/performance/MemoryCard.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Memory"
+msgstr "内存"
+
+#: modules/dashboard/performance/MemoryCard.qml
+msgctxt "memory used"
+msgid "Used"
+msgstr "已用"
+
+#: modules/dashboard/performance/NetworkCard.qml modules/nexus/PageRegistry.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+#: modules/nexus/pages/NetworkPage.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Network"
+msgstr "网络"
+
+#: modules/dashboard/performance/NetworkCard.qml
+msgid "Collecting data..."
+msgstr "正在采集数据..."
+
+#: modules/dashboard/performance/NetworkCard.qml
+msgctxt "network throughput"
+msgid "Download"
+msgstr "下载"
+
+#: modules/dashboard/performance/NetworkCard.qml
+msgctxt "network throughput"
+msgid "Upload"
+msgstr "上传"
+
+#: modules/dashboard/performance/NetworkCard.qml
+msgctxt "total network data transferred"
+msgid "Total"
+msgstr "总计"
+
+#. TRANSLATORS: %1 = downloaded total, %2 = uploaded total
+#: modules/dashboard/performance/NetworkCard.qml
+#, qt-format
+msgid "↓%1 ↑%2"
+msgstr "↓%1 ↑%2"
+
+#: modules/dashboard/performance/StorageCard.qml
+msgctxt "storage used"
+msgid "Used"
+msgstr "已用"
+
+#: modules/dashboard/performance/StorageCard.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Storage"
+msgstr "存储"
+
+#: modules/dashboard/performance/StorageCard.qml
+msgid "No disks detected"
+msgstr "未检测到磁盘"
+
+#: modules/dashboard/performance/StorageCard.qml
+msgid "No disks"
+msgstr "无磁盘"
+
+#: modules/dashboard/WeatherTab.qml
+msgid "Sunrise"
+msgstr "日出"
+
+#: modules/dashboard/WeatherTab.qml
+msgid "Sunset"
+msgstr "日落"
+
+#: modules/dashboard/WeatherTab.qml
+msgid "Humidity"
+msgstr "湿度"
+
+#: modules/dashboard/WeatherTab.qml
+msgctxt "apparent temperature"
+msgid "Feels like"
+msgstr "体感温度"
+
+#: modules/dashboard/WeatherTab.qml
+msgid "Wind"
+msgstr "风速"
+
+#: modules/dashboard/WeatherTab.qml
+#, qt-format
+msgid "%1 km/h"
+msgstr "%1 km/h"
+
+#: modules/dashboard/WeatherTab.qml
+msgid "7-day forecast"
+msgstr "7 日预报"
+
+#: modules/dashboard/WeatherTab.qml
+msgctxt "forecast column"
+msgid "Today"
+msgstr "今天"
+
+#: modules/dashboard/WeatherTab.qml
+#, qt-format
+msgctxt "min/max temperature"
+msgid "%1 / %2"
+msgstr "%1 / %2"
+
+#: modules/dashboard/Wrapper.qml
+msgid "Select a profile picture"
+msgstr "选择头像"
+
+#. TRANSLATORS: %1 = a file path
+#: modules/dashboard/Wrapper.qml
+#, qt-format
+msgid "Profile picture changed"
+msgstr "头像已更改"
+
+#: modules/dashboard/Wrapper.qml
+#, qt-format
+msgid "Profile picture changed to %1"
+msgstr "头像已更改为 %1"
+
+#. TRANSLATORS: %1 = a file path
+#: modules/dashboard/Wrapper.qml
+#, qt-format
+msgid "Unable to change profile picture"
+msgstr "无法更改头像"
+
+#: modules/dashboard/Wrapper.qml
+#, qt-format
+msgid "Failed to change profile picture to %1"
+msgstr "无法将头像更改为 %1"
+
+#: modules/launcher/Content.qml
+#, qt-format
+msgid "Type \"%1\" for commands"
+msgstr "输入“%1”查看命令"
+
+#: modules/launcher/ContentList.qml
+msgid "No wallpapers found"
+msgstr "未找到壁纸"
+
+#: modules/launcher/ContentList.qml
+msgid "No results"
+msgstr "无结果"
+
+#: modules/launcher/ContentList.qml
+#, qt-format
+msgid "Try putting some wallpapers in %1"
+msgstr "尝试将壁纸放入 %1"
+
+#: modules/launcher/ContentList.qml
+msgid "Try searching for something else"
+msgstr "尝试搜索其他内容"
+
+#: modules/launcher/items/CalcItem.qml
+msgid "Calculating..."
+msgstr "正在计算..."
+
+#: modules/launcher/items/CalcItem.qml
+msgid "Type an expression to calculate"
+msgstr "输入数学表达式进行计算"
+
+#: modules/launcher/items/CalcItem.qml
+msgid "Open in calculator"
+msgstr "在计算器中打开"
+
+#: modules/launcher/services/Actions.qml
+msgctxt "launcher action with no name"
+msgid "Unnamed"
+msgstr "未命名"
+
+#: modules/launcher/services/Actions.qml
+msgctxt "launcher action with no description"
+msgid "No description"
+msgstr "无描述"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Vibrant"
+msgstr "鲜艳"
+
+#: modules/launcher/services/M3Variants.qml
+msgid "A high chroma palette. The primary palette's chroma is at maximum."
+msgstr "高彩度配色方案，主调色板彩度达到最大。"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Tonal Spot"
+msgstr "色调点"
+
+#: modules/launcher/services/M3Variants.qml
+msgid "Default for Material theme colours. A pastel palette with a low chroma."
+msgstr "Material 主题默认方案，低彩度柔和调色板。"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Expressive"
+msgstr "表现力"
+
+#: modules/launcher/services/M3Variants.qml
+msgid "A medium chroma palette. The primary palette's hue is different from the seed colour, for variety."
+msgstr "中等彩度配色方案，主色相与种子色区分以增加变化。"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Fidelity"
+msgstr "高保真"
+
+#: modules/launcher/services/M3Variants.qml
+msgid "Matches the seed colour, even if the seed colour is very bright (high chroma)."
+msgstr "忠实还原种子色，即使种子色非常鲜明。"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Content"
+msgstr "内容"
+
+#: modules/launcher/services/M3Variants.qml
+msgid "Almost identical to fidelity."
+msgstr "与高保真风格相近。"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Fruit Salad"
+msgstr "水果沙拉"
+
+#: modules/launcher/services/M3Variants.qml
+msgid "A playful theme - the seed colour's hue does not appear in the theme."
+msgstr "活泼风格主题，主色调与种子色刻意区分。"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Rainbow"
+msgstr "彩虹"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Neutral"
+msgstr "中性"
+
+#: modules/launcher/services/M3Variants.qml
+msgid "Close to greyscale, a hint of chroma."
+msgstr "接近灰阶，仅保留少量色彩。"
+
+#: modules/launcher/services/M3Variants.qml
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgctxt "M3 scheme variant name"
+msgid "Monochrome"
+msgstr "单色"
+
+#: modules/launcher/services/M3Variants.qml
+msgid "All colours are greyscale, no chroma."
+msgstr "完全灰阶配色，无彩色成分。"
+
+#: modules/lock/center/InputField.qml
+msgid "Scanning face..."
+msgstr "正在识别人脸..."
+
+#: modules/lock/center/InputField.qml
+msgid "Max tries reached"
+msgstr "已达最大尝试次数"
+
+#: modules/lock/center/InputField.qml
+msgid "Enter your password"
+msgstr "请输入密码"
+
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "FP ERROR: %1"
+msgstr "指纹错误：%1"
+
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "FACE ERROR: %1"
+msgstr "人脸错误：%1"
+
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "PW ERROR: %1"
+msgstr "密码错误：%1"
+
+#. TRANSLATORS: %1 = attempts used so far, %2 = maximum attempts allowed
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "Fingerprint not recognised (%1/%2). Please try again or use password."
+msgstr "未能识别指纹 (%1/%2)，请重试或使用密码。"
+
+#. TRANSLATORS: %1 = attempts used so far, %2 = maximum attempts allowed
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "Face not recognised (%1/%2). Please try again or use password."
+msgstr "未能识别人脸 (%1/%2)，请重试或使用密码。"
+
+#. TRANSLATORS: %1 = attempts used so far, %2 = maximum attempts allowed
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "Fingerprint not recognised (%1/%2). Please try again."
+msgstr "未能识别指纹 (%1/%2)，请重试。"
+
+#. TRANSLATORS: %1 = attempts used so far, %2 = maximum attempts allowed
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "Face not recognised (%1/%2). Please try again."
+msgstr "未能识别人脸 (%1/%2)，请重试。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Incorrect password. Please try again or use fingerprint."
+msgstr "密码错误，请重试或使用指纹。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Incorrect password. Please try again or use face."
+msgstr "密码错误，请重试或使用人脸。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Incorrect password. Please try again."
+msgstr "密码错误，请重试。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Maximum password attempts reached. Please use fingerprint."
+msgstr "密码尝试次数已达上限，请使用指纹。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Maximum password attempts reached. Please use face."
+msgstr "密码尝试次数已达上限，请使用人脸。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Maximum attempts for all authentication methods reached."
+msgstr "所有验证方式尝试次数均已达上限。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Maximum password attempts reached."
+msgstr "密码尝试次数已达上限。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Maximum fingerprint attempts reached. Please use password."
+msgstr "指纹尝试次数已达上限，请使用密码。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Maximum face attempts reached. Please use password."
+msgstr "人脸尝试次数已达上限，请使用密码。"
+
+#. TRANSLATORS: %1 = the active keyboard layout name, e.g. "English (US)"
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid ""
+"Caps lock and Num lock are ON.\n"
+"Keyboard layout: %1"
+msgstr "大写锁定和数字锁定已开启。\n键盘布局：%1"
+
+#. TRANSLATORS: %1 = the active keyboard layout name, e.g. "English (US)"
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "Caps lock is ON. Keyboard layout: %1"
+msgstr "大写锁定已开启。键盘布局：%1"
+
+#. TRANSLATORS: %1 = the active keyboard layout name, e.g. "English (US)"
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "Num lock is ON. Keyboard layout: %1"
+msgstr "数字锁定已开启。键盘布局：%1"
+
+#. TRANSLATORS: %1 = the active keyboard layout name, e.g. "English (US)"
+#: modules/lock/center/StateMessage.qml
+#, qt-format
+msgid "Keyboard layout: %1"
+msgstr "键盘布局：%1"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Caps lock and Num lock are ON."
+msgstr "大写锁定和数字锁定已开启。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Caps lock is ON."
+msgstr "大写锁定已开启。"
+
+#: modules/lock/center/StateMessage.qml
+msgid "Num lock is ON."
+msgstr "数字锁定已开启。"
+
+#. TRANSLATORS: keep the label padded to 4 chars so the column stays aligned
+#: modules/lock/Fetch.qml
+#, qt-format
+msgid "OS  : %1"
+msgstr "系统：%1"
+
+#. TRANSLATORS: keep the label padded to 4 chars so the column stays aligned
+#: modules/lock/Fetch.qml
+#, qt-format
+msgid "WM  : %1"
+msgstr "窗口：%1"
+
+#. TRANSLATORS: keep the label padded to 4 chars so the column stays aligned
+#: modules/lock/Fetch.qml
+#, qt-format
+msgid "USER: %1"
+msgstr "用户：%1"
+
+#. TRANSLATORS: keep the label padded to 4 chars so the column stays aligned
+#: modules/lock/Fetch.qml
+#, qt-format
+msgid "UP  : %1"
+msgstr "运行：%1"
+
+#. TRANSLATORS: keep the label padded to 4 chars, (+) marks charging
+#: modules/lock/Fetch.qml
+#, qt-format
+msgid "BATT: (+) %1%"
+msgstr "电池：(+) %1%"
+
+#: modules/lock/Fetch.qml
+#, qt-format
+msgid "BATT: %1%"
+msgstr "电池：%1%"
+
+#: modules/lock/Media.qml
+msgid "Unknown track"
+msgstr "未知曲目"
+
+#: modules/lock/Media.qml
+msgid "Try playing some music!"
+msgstr "试着播放一首音乐吧！"
+
+#: modules/lock/NotifDock.qml
+#, qt-plural-format
+msgid "%n notification"
+msgid_plural "%n notifications"
+msgstr[0] "%n 条通知"
+
+#: modules/lock/NotifDock.qml
+#: modules/nexus/pages/services/NotificationsPage.qml
+#: modules/sidebar/NotifDock.qml
+msgid "Notifications"
+msgstr "通知"
+
+#: modules/lock/NotifDock.qml
+msgid "Unlock for notifications"
+msgstr "解锁后查看通知"
+
+#: modules/lock/NotifDock.qml
+msgid "No notifications"
+msgstr "暂无通知"
+
+#. TRANSLATORS: %1 = apparent temperature, unit already included
+#: modules/lock/weather/BriefInfo.qml
+#, qt-format
+msgid "Feels like %1"
+msgstr "体感温度 %1"
+
+#. TRANSLATORS: %1/%2 = today's max and min temperature, units already included
+#: modules/lock/weather/BriefInfo.qml
+#, qt-format
+msgid "High %1 • Low %2"
+msgstr "最高 %1 • 最低 %2"
+
+#: modules/lock/weather/Forecast.qml
+msgid "Hourly forecast"
+msgstr "逐小时预报"
+
+#: modules/lock/weather/Forecast.qml
+msgctxt "forecast column"
+msgid "Now"
+msgstr "现在"
+
+#: modules/nexus/common/AudioDeviceList.qml
+msgctxt "unknown audio device"
+msgid "Unknown"
+msgstr "未知"
+
+#: modules/nexus/common/EthernetSection.qml
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+msgctxt "ethernet link state"
+msgid "Connected"
+msgstr "已连接"
+
+#: modules/nexus/common/EthernetSection.qml
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+msgctxt "ethernet link state"
+msgid "Not connected"
+msgstr "未连接"
+
+#. TRANSLATORS: %1 = data transferred, already formatted with a unit
+#: modules/nexus/common/EthernetSection.qml
+#, qt-format
+msgid "Data usage: %1"
+msgstr "流量统计：%1"
+
+#: modules/nexus/common/EthernetSection.qml
+msgid "Wired connection"
+msgstr "有线连接"
+
+#: modules/nexus/common/EthernetSection.qml
+#, qt-format
+msgctxt "ethernet link state with interface name"
+msgid "Not connected • %1"
+msgstr "未连接 • %1"
+
+#: modules/nexus/common/EthernetSection.qml
+msgid "Local IP Address"
+msgstr "本机 IP 地址"
+
+#: modules/nexus/common/EthernetSection.qml
+msgid "Primary DNS"
+msgstr "首选 DNS"
+
+#: modules/nexus/common/NetworkList.qml
+msgid "No networks found"
+msgstr "未找到网络"
+
+#: modules/nexus/common/NetworkList.qml
+msgid "Wi-Fi disabled"
+msgstr "Wi-Fi 已关闭"
+
+#: modules/nexus/common/NetworkList.qml
+msgctxt "network connected"
+msgid "Connected"
+msgstr "已连接"
+
+#: modules/nexus/common/NetworkList.qml
+msgctxt "network saved"
+msgid "Saved"
+msgstr "已保存"
+
+#. TRANSLATORS: %1 = security type, %2 = connection status
+#: modules/nexus/common/NetworkList.qml
+#, qt-format
+msgctxt "network security and status"
+msgid "Security: %1 • %2"
+msgstr "安全性：%1 • %2"
+
+#: modules/nexus/common/NetworkList.qml
+#, qt-format
+msgctxt "network security"
+msgid "Security: %1"
+msgstr "安全性：%1"
+
+#: modules/nexus/NavPane.qml
+msgid "Search settings"
+msgstr "搜索设置"
+
+#: modules/nexus/PageCompRegistry.qml
+msgid "Page under construction"
+msgstr "页面建设中"
+
+#: modules/nexus/PageCompRegistry.qml
+msgid "This page will be available in a future update."
+msgstr "此页面将在后续更新中提供。"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Wallpaper & style"
+msgstr "壁纸与外观"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Wallpaper, theme, typography, radius"
+msgstr "壁纸、主题、字体与圆角"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/DisplayPage.qml
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Display & Prism"
+msgstr "显示与 Prism"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Output scale, Prism mode, connected displays"
+msgstr "输出缩放、Prism 渲染模式、已连接显示器"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/DesktopPage.qml
+msgid "Desktop & Flow"
+msgstr "桌面与 Flow"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Column width, gaps, workspace layout"
+msgstr "列宽、间距与工作区布局"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/InputPage.qml
+msgid "Input & IME"
+msgstr "输入与输入法"
+
+#: modules/nexus/PageRegistry.qml
+msgid "fcitx5 Chinese IME, keyboard, pointer"
+msgstr "fcitx5 中文输入法、键盘与指针"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/ShortcutsPage.qml
+msgid "Shortcuts"
+msgstr "快捷键"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Compositor window, Flow, and session keybindings"
+msgstr "合成器窗口、Flow 布局与会话快捷键"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/PowerPage.qml
+msgid "Power & lock"
+msgstr "电源与锁屏"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Power profile, idle lock, sleep lock"
+msgstr "电源模式、空闲锁屏与休眠锁定"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Wi-Fi, ethernet, VPN"
+msgstr "Wi-Fi、有线网络与 VPN"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/BluetoothPage.qml
+msgid "Connected devices"
+msgstr "已连接设备"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Bluetooth, pairing"
+msgstr "蓝牙与设备配对"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/AudioPage.qml
+msgid "Audio"
+msgstr "音频"
+
+#: modules/nexus/PageRegistry.qml
+msgid "App volumes, sound devices"
+msgstr "应用音量与声音设备"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/PanelsPage.qml
+msgid "Panels"
+msgstr "面板"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Dashboard, taskbar, launcher, sidebar"
+msgstr "仪表盘、任务栏、启动器与侧栏"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/AppsPage.qml
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Apps"
+msgstr "应用"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Default apps, favourites, hidden apps"
+msgstr "默认应用、收藏与隐藏应用"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/AboutPage.qml
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Services"
+msgstr "系统服务"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Notifications, clipboard, increments, polling"
+msgstr "通知、剪贴板、步进与轮询"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/LanguageAndRegion.qml
+msgid "Language & region"
+msgstr "语言与地区"
+
+#: modules/nexus/PageRegistry.qml
+msgid "UI language, weather location, display units"
+msgstr "界面语言、天气位置与单位制"
+
+#: modules/nexus/PageRegistry.qml modules/nexus/pages/AboutPage.qml
+msgid "About"
+msgstr "关于"
+
+#: modules/nexus/PageRegistry.qml
+msgid "System information, credits"
+msgstr "系统信息与致谢"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "System"
+msgstr "系统"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Hostname"
+msgstr "主机名"
+
+#: modules/nexus/pages/AboutPage.qml
+msgctxt "system model name"
+msgid "Device"
+msgstr "设备型号"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Distro"
+msgstr "发行版"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Kernel"
+msgstr "内核"
+
+#. TRANSLATORS: BIOS or UEFI firmware version
+#: modules/nexus/pages/AboutPage.qml
+msgid "Firmware"
+msgstr "固件"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Software"
+msgstr "软件"
+
+#: modules/nexus/pages/AboutPage.qml
+msgctxt "the caelestia shell itself, not a unix shell"
+msgid "Shell"
+msgstr "桌面外壳"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Compositor"
+msgstr "合成器"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Plugins"
+msgstr "插件"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Loaded plugins"
+msgstr "已加载插件"
+
+#: modules/nexus/pages/apps/AllApps.qml modules/nexus/pages/AppsPage.qml
+msgid "All apps"
+msgstr "全部应用"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "App info"
+msgstr "应用信息"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+#: modules/nexus/pages/panels/LauncherPanel.qml
+#: modules/nexus/pages/PanelsPage.qml
+msgid "Launcher"
+msgstr "启动器"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "Favourite"
+msgstr "收藏"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "Matched by a regex in favouriteApps — edit the config file to change"
+msgstr "由 favouriteApps 正则匹配——请编辑配置文件修改"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "Pin to the top of the launcher"
+msgstr "固定到启动器顶部"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "Hidden"
+msgstr "已隐藏"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "Matched by a regex in hiddenApps — edit the config file to change"
+msgstr "由 hiddenApps 正则匹配——请编辑配置文件修改"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "Hide from the launcher"
+msgstr "在启动器中隐藏"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "Details"
+msgstr "详细信息"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "App ID"
+msgstr "应用 ID"
+
+#: modules/nexus/pages/apps/AppInfo.qml
+msgid "Command"
+msgstr "启动命令"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Web browser"
+msgstr "网页浏览器"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Email client"
+msgstr "邮件客户端"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "File manager"
+msgstr "文件管理器"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Terminal"
+msgstr "终端"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Text & code editor"
+msgstr "文本与代码编辑器"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Images"
+msgstr "图像查看与编辑"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Video playback"
+msgstr "视频播放"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Audio & music"
+msgstr "音频与音乐"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "PDF & eBooks"
+msgstr "PDF 与电子书"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Office & spreadsheets"
+msgstr "办公文档与表格"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "default app category"
+msgid "Archives & compressed"
+msgstr "压缩归档"
+
+#: modules/nexus/pages/AppsPage.qml
+msgid "Not set"
+msgstr "未设置"
+
+#: modules/nexus/pages/AppsPage.qml
+msgid "Default applications & file associations"
+msgstr "默认应用与文件关联"
+
+#: modules/nexus/pages/AppsPage.qml
+msgctxt "app library"
+msgid "Library"
+msgstr "应用库"
+
+#: modules/nexus/pages/AppsPage.qml
+msgid "Browse installed apps, set favourites and hidden"
+msgstr "浏览已安装应用、管理收藏与隐藏项"
+
+#: modules/nexus/pages/audio/AppVolumes.qml modules/nexus/pages/AudioPage.qml
+msgid "App volumes"
+msgstr "应用音量"
+
+#: modules/nexus/pages/audio/AppVolumes.qml
+msgid "Adjust the volume of individual apps currently playing audio."
+msgstr "单独调节正在播放音频的各应用音量。"
+
+#: modules/nexus/pages/audio/AppVolumes.qml modules/nexus/pages/AudioPage.qml
+msgid "No apps playing audio"
+msgstr "当前没有应用正在播放音频"
+
+#: modules/nexus/pages/AudioPage.qml
+msgctxt "audio output"
+msgid "Output"
+msgstr "输出"
+
+#: modules/nexus/pages/AudioPage.qml
+msgctxt "audio output muted"
+msgid "Muted"
+msgstr "已静音"
+
+#: modules/nexus/pages/AudioPage.qml
+msgctxt "no audio outputs"
+msgid "No output devices"
+msgstr "无输出设备"
+
+#: modules/nexus/pages/AudioPage.qml
+msgctxt "audio input"
+msgid "Input"
+msgstr "输入"
+
+#: modules/nexus/pages/AudioPage.qml
+msgctxt "audio input muted"
+msgid "Muted"
+msgstr "已静音"
+
+#: modules/nexus/pages/AudioPage.qml
+msgctxt "no audio inputs"
+msgid "No input devices"
+msgstr "无输入设备"
+
+#: modules/nexus/pages/AudioPage.qml
+#, qt-plural-format
+msgid "%n app playing audio"
+msgid_plural "%n apps playing audio"
+msgstr[0] "%n 个应用正在播放音频"
+
+#: modules/nexus/pages/bluetooth/BluetoothPairing.qml
+#: modules/nexus/pages/BluetoothPage.qml
+msgid "Pair new device"
+msgstr "配对新设备"
+
+#: modules/nexus/pages/bluetooth/BluetoothPairing.qml
+msgid "Available devices"
+msgstr "可用设备"
+
+#: modules/nexus/pages/bluetooth/BluetoothPairing.qml
+msgid "Searching for devices…"
+msgstr "正在搜索设备…"
+
+#: modules/nexus/pages/bluetooth/BluetoothPairing.qml
+msgid "Unknown device"
+msgstr "未知设备"
+
+#: modules/nexus/pages/bluetooth/BluetoothPairing.qml
+msgid "Pairing..."
+msgstr "正在配对..."
+
+#. TRANSLATORS: %1 = battery level, already formatted as a percentage
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+#: modules/nexus/pages/BluetoothPage.qml
+#, qt-format
+msgctxt "bluetooth device state with battery"
+msgid "Connected • %1"
+msgstr "已连接 • %1"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+#: modules/nexus/pages/BluetoothPage.qml
+msgctxt "bluetooth device state"
+msgid "Connected"
+msgstr "已连接"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "bluetooth device state"
+msgid "Paired"
+msgstr "已配对"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "bluetooth device state"
+msgid "Not paired"
+msgstr "未配对"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "unnamed bluetooth device"
+msgid "Device"
+msgstr "设备"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "button"
+msgid "Forget"
+msgstr "取消配对"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "button"
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "button"
+msgid "Connect"
+msgstr "连接"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "bluetooth device state"
+msgid "Trusted"
+msgstr "已信任"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgid "Allow this device to connect automatically"
+msgstr "允许此设备自动连接"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "bluetooth device state"
+msgid "Blocked"
+msgstr "已屏蔽"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgid "Prevent this device from connecting"
+msgstr "阻止此设备连接"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgid "Wake allowed"
+msgstr "允许唤醒"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgid "Allow this device to wake the system"
+msgstr "允许此设备唤醒系统"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "bluetooth device state"
+msgid "Unavailable"
+msgstr "不可用"
+
+#: modules/nexus/pages/bluetooth/BtDeviceInfo.qml
+msgctxt "bluetooth MAC address"
+msgid "Address"
+msgstr "地址"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgid "No saved devices"
+msgstr "无已保存设备"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgid "Bluetooth disabled"
+msgstr "蓝牙已关闭"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgctxt "unknown bluetooth device"
+msgid "Unknown"
+msgstr "未知"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgctxt "bluetooth device state"
+msgid "Connecting..."
+msgstr "正在连接..."
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgctxt "bluetooth device state"
+msgid "Disconnecting..."
+msgstr "正在断开..."
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgctxt "bluetooth device state"
+msgid "Saved"
+msgstr "已保存"
+
+#. TRANSLATORS: adjective: other devices can find this computer
+#: modules/nexus/pages/BluetoothPage.qml
+msgctxt "bluetooth setting"
+msgid "Discoverable"
+msgstr "可被发现"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgid "Allow nearby devices to find this one"
+msgstr "允许附近设备发现本机"
+
+#. TRANSLATORS: adjective: other devices are allowed to pair with this computer
+#: modules/nexus/pages/BluetoothPage.qml
+msgctxt "bluetooth setting"
+msgid "Pairable"
+msgstr "允许配对"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgid "Allow nearby devices to pair with this one"
+msgstr "允许附近设备与本机配对"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Column behavior"
+msgstr "列布局行为"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Default column width (%)"
+msgstr "默认列宽 (%)"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Percentage of usable screen width for tiled Flow columns (1-100%)"
+msgstr "平铺 Flow 列占可用屏幕宽度的百分比 (1-100%)"
+
+#: modules/nexus/pages/DesktopPage.qml modules/nexus/pages/ShortcutsPage.qml
+msgid "Center focused column"
+msgstr "自动居中聚焦列"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Automatically center the Flow camera when focus moves"
+msgstr "切换窗口焦点时自动将 Flow 视口居中"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Spacing & workspaces"
+msgstr "间距与工作区"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Outer gap"
+msgstr "外边距"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Logical screen edge padding (px)"
+msgstr "逻辑屏幕边缘留白 (px)"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Column gap"
+msgstr "列间距"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Horizontal spacing between columns (px)"
+msgstr "列与列之间的水平间距 (px)"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Row gap"
+msgstr "行间距"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Vertical spacing between stacked windows (px)"
+msgstr "堆叠窗口之间的垂直间距 (px)"
+
+#: modules/nexus/pages/DesktopPage.qml
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Workspaces"
+msgstr "工作区"
+
+#: modules/nexus/pages/DesktopPage.qml
+msgid "Total Flow workspaces configured for the session"
+msgstr "会话配置的 Flow 工作区总数"
+
+#: modules/nexus/pages/DisplayPage.qml
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Auto"
+msgstr "自动"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Native Integer"
+msgstr "原生整数缩放"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Native Fractional"
+msgstr "原生分数缩放"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Supersample"
+msgstr "超采样 (Prism)"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Default output policy"
+msgstr "默认输出策略"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Default scale"
+msgstr "默认缩放倍率"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Logical UI scale for displays without an explicit override"
+msgstr "未单独覆盖时的默认逻辑界面缩放倍率"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Default Prism mode"
+msgstr "默认 Prism 渲染模式"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Per-output rendering strategy (auto, native, or supersample)"
+msgstr "按显示器选择渲染策略（自动、原生或超采样）"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Connected displays & effective Prism state"
+msgstr "已连接显示器与当前 Prism 生效状态"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "No active outputs reported"
+msgstr "未检测到活动显示输出"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Compositor IPC disconnected"
+msgstr "合成器 IPC 未连接"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Services unavailable"
+msgstr "系统服务不可用"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Logical"
+msgstr "逻辑分辨率"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Disabled (none)"
+msgstr "禁用 (无加速)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Very slow (-0.50)"
+msgstr "极慢 (-0.50)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Slow (-0.25)"
+msgstr "较慢 (-0.25)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Default (0.00)"
+msgstr "默认 (0.00)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Fast (+0.25)"
+msgstr "较快 (+0.25)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Faster (+0.50)"
+msgstr "更快 (+0.50)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Fastest (+0.75)"
+msgstr "极快 (+0.75)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Chinese Input Method (fcitx5)"
+msgstr "中文输入法 (fcitx5)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Enable Wayland fcitx5 IME"
+msgstr "启用 Wayland fcitx5 输入法"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Native text-input-v3 / input-method-v2 supervision via veyra-session"
+msgstr "通过 veyra-session 原生托管 text-input-v3 / input-method-v2"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "IME engine"
+msgstr "输入法引擎"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Supervised input method engine"
+msgstr "受托管的输入法引擎"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Keyboard & XKB"
+msgstr "键盘与 XKB"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "XKB layout"
+msgstr "XKB 键盘布局"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Comma-separated layouts (e.g. us or us,cn)"
+msgstr "逗号分隔的布局列表（例如 us 或 us,cn）"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "XKB variant"
+msgstr "XKB 变体"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Optional layout variants"
+msgstr "可选的布局变体"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "XKB options"
+msgstr "XKB 选项"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "E.g. grp:alt_shift_toggle,ctrl:nocaps"
+msgstr "例如 grp:alt_shift_toggle,ctrl:nocaps"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Repeat delay (ms)"
+msgstr "按键重复延迟 (ms)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Delay before key repeat starts"
+msgstr "长按按键开始连续重复前的等待时间"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Repeat rate (Hz)"
+msgstr "按键重复速率 (Hz)"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Characters repeated per second"
+msgstr "每秒重复输入的字符次数"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Pointer & touchpad"
+msgstr "指针与触控板"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Natural scrolling"
+msgstr "自然滚动"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Invert wheel/trackpad scroll direction"
+msgstr "反转滚轮与触控板滚动方向"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Pointer acceleration"
+msgstr "指针加速度"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Compositor pointer speed bias"
+msgstr "合成器指针移动速度偏置"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "°C"
+msgstr "°C"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "°F"
+msgstr "°F"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "K"
+msgstr "K"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Binary (KiB, MiB)"
+msgstr "二进制 (KiB, MiB)"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Decimal (KB, MB)"
+msgstr "十进制 (KB, MB)"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "12-hour"
+msgstr "12 小时制"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "24-hour"
+msgstr "24 小时制"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Language"
+msgstr "语言"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "UI language"
+msgstr "界面语言"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "The language used in the shell UI"
+msgstr "桌面外壳界面显示的语言"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Shell-only locale scope (non-Nadi OS)"
+msgstr "仅限桌面外壳语言与单位（非 Nadi OS 主机）"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "On %1, this changes only Veyra Shell UI language and weather/display units. System-wide timezone and /etc/locale.conf are reserved for Nadi OS."
+msgstr "在 %1 上，此处仅更改 Veyra Shell 的界面语言与天气/显示单位；系统级时区与 /etc/locale.conf 修改为 Nadi OS 专属功能。"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Auto-detect (IP)"
+msgstr "自动定位 (IP)"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Manual coordinates: %1"
+msgstr "手动坐标：%1"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Detected: %1"
+msgstr "自动识别：%1"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Uses approximate IP location"
+msgstr "使用基于 IP 的大致地理位置"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Country / region"
+msgstr "国家 / 地区"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Filter cities by country or search worldwide via Open-Meteo"
+msgstr "先按国家/地区筛选，或直接输入全球城市通过 Open-Meteo 在线检索"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "All countries / regions"
+msgstr "全部国家 / 地区"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Search global city (e.g. 上海, Tokyo, Paris, or any town) or lat,lon"
+msgstr "搜索全球城市（如 上海、Tokyo、Paris 或任意城镇）或 纬度,经度"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Apply"
+msgstr "应用"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Units"
+msgstr "单位"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Temperature"
+msgstr "气温单位"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Units for weather temperatures"
+msgstr "天气预报使用的温度单位"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "System temperatures"
+msgstr "硬件温度单位"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Units for CPU and GPU temperatures"
+msgstr "CPU 与 GPU 传感器温度单位"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Data sizes"
+msgstr "数据大小单位"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Units for data sizes and network speeds"
+msgstr "磁盘容量与网络速率单位"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Time & date"
+msgstr "时间与日期"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Clock format"
+msgstr "时间制式"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "How times are shown across the shell"
+msgstr "桌面各处显示时间的方式"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+#: modules/nexus/pages/NetworkPage.qml
+msgid "Add network"
+msgstr "添加网络"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "Enter the details below to manually connect to a network."
+msgstr "在下方填写详细信息以手动连接无线网络。"
+
+#. TRANSLATORS: SSID is a protocol term, leave it untranslated
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "Network name (SSID)"
+msgstr "网络名称 (SSID)"
+
+#. TRANSLATORS: sample network name, translate the e.g. but the name is a placeholder
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "e.g. MyHiddenNetwork"
+msgstr "例如 MyHiddenNetwork"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "Network name is required"
+msgstr "必须填写网络名称"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "Hidden network"
+msgstr "隐藏网络"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "Actively probe for a network that doesn't broadcast its name"
+msgstr "主动探测未广播名称的无线网络"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Security"
+msgstr "安全类型"
+
+#. TRANSLATORS: WPA/WPA2/WPA3 are protocol names, leave them untranslated
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "WPA/WPA2/WPA3 Personal"
+msgstr "WPA/WPA2/WPA3 个人版"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgctxt "wifi security type"
+msgid "None (open)"
+msgstr "无（开放网络）"
+
+#. TRANSLATORS: WPA is a protocol name, leave it untranslated
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "WPA passwords are at least 8 characters"
+msgstr "WPA 密码至少包含 8 个字符"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "Connection failed — check the password"
+msgstr "连接失败——请检查密码"
+
+#: modules/nexus/pages/network/AddNetworkPage.qml
+msgid "Password must be at least 8 characters"
+msgstr "密码长度至少需要 8 个字符"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Edit VPN provider"
+msgstr "编辑 VPN 提供商"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Add VPN provider"
+msgstr "添加 VPN 提供商"
+
+#. TRANSLATORS: the four names in brackets are provider identifiers, leave them untranslated
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Built-in names (wireguard, warp, tailscale, netbird) auto-fill their commands. For others, provide the connect/disconnect commands."
+msgstr "内置名称（wireguard、warp、tailscale、netbird）会自动填充命令；其他类型请提供连接/断开命令。"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Provider name"
+msgstr "提供商名称"
+
+#. TRANSLATORS: id here means the provider identifier, e.g. wireguard
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Built-in id or a custom name"
+msgstr "内置标识或自定义名称"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Provider name is required"
+msgstr "必须填写提供商名称"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Display name"
+msgstr "显示名称"
+
+#. TRANSLATORS: the name shown in the VPN provider list on the network page
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Shown in the list"
+msgstr "显示在列表中的名称"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/NetworkPage.qml
+msgctxt "network interface"
+msgid "Interface"
+msgstr "网络接口"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Network interface (for WireGuard / status checks)"
+msgstr "网络接口（用于 WireGuard 或状态检测）"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Custom commands (optional)"
+msgstr "自定义命令（可选）"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Connect command"
+msgstr "连接命令"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Leave empty to use the built-in default"
+msgstr "留空则使用内置默认命令"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Disconnect command"
+msgstr "断开命令"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgid "Delete"
+msgstr "删除"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+msgctxt "button"
+msgid "Save"
+msgstr "保存"
+
+#: modules/nexus/pages/network/AddVpnPage.qml
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgctxt "button"
+msgid "Add"
+msgstr "添加"
+
+#: modules/nexus/pages/network/AllNetworksPage.qml
+msgid "All networks"
+msgstr "全部网络"
+
+#: modules/nexus/pages/network/AllNetworksPage.qml
+msgctxt "network filter heading"
+msgid "Filters"
+msgstr "筛选条件"
+
+#: modules/nexus/pages/network/AllNetworksPage.qml
+msgctxt "network filter"
+msgid "Saved"
+msgstr "已保存"
+
+#: modules/nexus/pages/network/AllNetworksPage.qml
+msgctxt "network filter"
+msgid "Secured"
+msgstr "已加密"
+
+#: modules/nexus/pages/network/AllNetworksPage.qml
+msgctxt "network filter"
+msgid "5 GHz"
+msgstr "5 GHz"
+
+#: modules/nexus/pages/network/AllNetworksPage.qml
+msgctxt "network filter"
+msgid "2.4 GHz"
+msgstr "2.4 GHz"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Connection"
+msgstr "连接详情"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+msgid "Status"
+msgstr "状态"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+msgid "Speed"
+msgstr "速率"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "IP address"
+msgstr "IP 地址"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Gateway"
+msgstr "默认网关"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "MAC address"
+msgstr "MAC 地址"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "IPv4"
+msgstr "IPv4"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "IP assignment"
+msgstr "IP 分配方式"
+
+#. TRANSLATORS: DHCP and DNS are protocol names, leave them untranslated
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Automatic (DHCP)"
+msgstr "自动 (DHCP)"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Automatic, DNS only"
+msgstr "自动，仅自定义 DNS"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgctxt "ip configuration method"
+msgid "Manual"
+msgstr "手动"
+
+#. TRANSLATORS: CIDR is a networking term, leave it untranslated
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Address (CIDR)"
+msgstr "地址 (CIDR)"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "IP and prefix, e.g. 192.168.1.50/24"
+msgstr "IP 与前缀，例如 192.168.1.50/24"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Enter a valid address in CIDR notation"
+msgstr "请输入有效的 CIDR 格式地址"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Enter a valid gateway address"
+msgstr "请输入有效的网关地址"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "DNS servers"
+msgstr "DNS 服务器"
+
+#. TRANSLATORS: describes the DNS servers field above: several addresses separated by commas
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Comma-separated"
+msgstr "逗号分隔"
+
+#: modules/nexus/pages/network/EthernetDetailPage.qml
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Enter valid DNS server addresses"
+msgstr "请输入有效的 DNS 服务器地址"
+
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Forget"
+msgstr "忘记网络"
+
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Signal"
+msgstr "信号强度"
+
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+#: modules/nexus/pages/network/SavedNetworksPage.qml services/Nmcli.qml
+msgctxt "wifi security type"
+msgid "Open"
+msgstr "开放"
+
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Frequency"
+msgstr "频段"
+
+#. TRANSLATORS: %1 = channel frequency; MHz is a unit, leave it untranslated
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+#, qt-format
+msgid "%1 MHz"
+msgstr "%1 MHz"
+
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/panels/LauncherPanel.qml
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Behaviour"
+msgstr "连接行为"
+
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Connect automatically"
+msgstr "自动连接"
+
+#: modules/nexus/pages/network/NetworkDetailPage.qml
+msgid "Join this network when it's in range"
+msgstr "在此网络处于覆盖范围内时自动加入"
+
+#: modules/nexus/pages/network/SavedNetworksPage.qml
+#: modules/nexus/pages/NetworkPage.qml
+msgid "Saved networks"
+msgstr "已保存的网络"
+
+#: modules/nexus/pages/network/SavedNetworksPage.qml
+msgid "No saved networks"
+msgstr "无已保存的网络"
+
+#: modules/nexus/pages/network/SavedNetworksPage.qml
+msgctxt "unknown wifi security"
+msgid "Unknown"
+msgstr "未知"
+
+#. TRANSLATORS: %1 = security type
+#: modules/nexus/pages/network/SavedNetworksPage.qml
+#, qt-format
+msgctxt "network connected with security"
+msgid "Connected • %1"
+msgstr "已连接 • %1"
+
+#: modules/nexus/pages/NetworkPage.qml
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#. TRANSLATORS: %1 = number of networks found
+#: modules/nexus/pages/NetworkPage.qml
+#, qt-format
+msgid "Show all networks (%1)"
+msgstr "显示全部网络 (%1)"
+
+#: modules/nexus/pages/NetworkPage.qml
+#: modules/nexus/pages/panels/UtilitiesPanel.qml services/VPN.qml
+msgid "VPN"
+msgstr "VPN"
+
+#: modules/nexus/pages/NetworkPage.qml
+msgid "No VPN providers configured"
+msgstr "尚未配置 VPN 提供商"
+
+#: modules/nexus/pages/NetworkPage.qml
+msgid "Tap to select"
+msgstr "点击选择"
+
+#: modules/nexus/pages/NetworkPage.qml
+msgid "Disconnecting..."
+msgstr "正在断开..."
+
+#: modules/nexus/pages/NetworkPage.qml
+msgctxt "vpn state"
+msgid "Connected"
+msgstr "已连接"
+
+#: modules/nexus/pages/NetworkPage.qml services/VPN.qml
+msgid "Authentication required"
+msgstr "需要身份验证"
+
+#: modules/nexus/pages/NetworkPage.qml
+msgid "An error occurred"
+msgstr "发生错误"
+
+#: modules/nexus/pages/NetworkPage.qml
+msgid "Selected"
+msgstr "当前已选"
+
+#: modules/nexus/pages/NetworkPage.qml
+msgctxt "round-trip latency to the VPN endpoint"
+msgid "Current ping"
+msgstr "当前延迟"
+
+#: modules/nexus/pages/NetworkPage.qml
+#, qt-format
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#: modules/nexus/pages/NetworkPage.qml
+msgid "Add provider"
+msgstr "添加提供商"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/panels/LauncherPanel.qml
+#: modules/nexus/pages/panels/SidebarPanel.qml
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "General"
+msgstr "常规"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/panels/LauncherPanel.qml
+#: modules/nexus/pages/panels/SidebarPanel.qml
+#: modules/nexus/pages/panels/taskbar/BarActiveWindow.qml
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Show on hover"
+msgstr "悬停显示"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/panels/LauncherPanel.qml
+#: modules/nexus/pages/panels/SidebarPanel.qml
+msgid "Reveal when the cursor reaches the screen edge"
+msgstr "光标移至屏幕边缘时显示"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Show clock seconds"
+msgstr "时钟显示秒数"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Display seconds for the clock in the main panel"
+msgstr "在主面板时钟上显示秒数"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Tabs"
+msgstr "选项卡"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Performance widgets"
+msgstr "性能监测组件"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+#: modules/nexus/pages/panels/LauncherPanel.qml
+#: modules/nexus/pages/panels/SidebarPanel.qml
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Drag threshold"
+msgstr "拖拽触发阈值"
+
+#: modules/nexus/pages/panels/DashboardPanel.qml
+msgid "Pixels dragged before the dashboard opens"
+msgstr "打开仪表盘前需要拖拽的像素距离"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Action prefix"
+msgstr "命令前缀"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Prefix used to run actions in the launcher"
+msgstr "在启动器中触发快捷命令的前缀"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Prefix must not be alphanumeric"
+msgstr "前缀不能为字母或数字"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Display"
+msgstr "显示数量"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Max items shown"
+msgstr "最多显示条目数"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Max wallpapers"
+msgstr "最多显示壁纸数"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Pixels dragged before the launcher opens"
+msgstr "打开启动器前需要拖拽的像素距离"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Vim keybinds"
+msgstr "Vim 键位绑定"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Navigate results with Ctrl+hjkl"
+msgstr "使用 Ctrl+hjkl 导航结果列表"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Enable dangerous actions"
+msgstr "启用高危电源操作"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Allow actions that shut down or log out"
+msgstr "允许在启动器中执行关机或注销操作"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Fuzzy search"
+msgstr "模糊搜索"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Actions"
+msgstr "快捷操作"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Schemes"
+msgstr "配色方案"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+msgid "Variants"
+msgstr "风格变体"
+
+#: modules/nexus/pages/panels/LauncherPanel.qml
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Wallpapers"
+msgstr "壁纸"
+
+#: modules/nexus/pages/panels/SidebarPanel.qml
+#: modules/nexus/pages/PanelsPage.qml
+msgid "Sidebar"
+msgstr "侧边栏"
+
+#: modules/nexus/pages/panels/SidebarPanel.qml
+msgid "Pixels dragged before the sidebar opens"
+msgstr "打开侧边栏前需要拖拽的像素距离"
+
+#: modules/nexus/pages/panels/taskbar/BarActiveWindow.qml
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Active window"
+msgstr "活动窗口"
+
+#: modules/nexus/pages/panels/taskbar/BarActiveWindow.qml
+msgctxt "taskbar active window layout"
+msgid "Compact"
+msgstr "紧凑模式"
+
+#: modules/nexus/pages/panels/taskbar/BarActiveWindow.qml
+msgctxt "taskbar active window: swap the title and class order"
+msgid "Inverted"
+msgstr "反转标题与应用名"
+
+#: modules/nexus/pages/panels/taskbar/BarActiveWindow.qml
+msgid "Only show the active window title while hovering"
+msgstr "仅在鼠标悬停时显示活动窗口标题"
+
+#: modules/nexus/pages/panels/taskbar/BarActiveWindow.qml
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+#: modules/nexus/pages/panels/taskbar/BarTray.qml
+msgid "Popout on hover"
+msgstr "悬停弹出预览"
+
+#: modules/nexus/pages/panels/taskbar/BarActiveWindow.qml
+msgid "Show a window details popout when hovering"
+msgstr "悬停时显示窗口详情弹出面板"
+
+#: modules/nexus/pages/panels/taskbar/BarClock.qml
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Clock"
+msgstr "时钟"
+
+#: modules/nexus/pages/panels/taskbar/BarClock.qml
+msgctxt "taskbar clock: draw a background behind the clock"
+msgid "Background"
+msgstr "背景填充"
+
+#: modules/nexus/pages/panels/taskbar/BarClock.qml
+msgid "Show date"
+msgstr "显示日期"
+
+#: modules/nexus/pages/panels/taskbar/BarClock.qml
+msgid "Show icon"
+msgstr "显示图标"
+
+#: modules/nexus/pages/panels/taskbar/BarClock.qml
+msgid "Show seconds"
+msgstr "显示秒数"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Lock keys"
+msgstr "锁定键状态"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Keyboard layout"
+msgstr "键盘布局"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Speakers"
+msgstr "扬声器"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Microphone"
+msgstr "麦克风"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Status icons"
+msgstr "状态图标"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Visible icons"
+msgstr "显示图标"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Add entry"
+msgstr "添加条目"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Add new entry"
+msgstr "添加新条目"
+
+#: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
+msgid "Show a details popout when hovering the status icons"
+msgstr "悬停状态图标时显示详情弹出面板"
+
+#: modules/nexus/pages/panels/taskbar/BarTray.qml
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Tray"
+msgstr "系统托盘"
+
+#: modules/nexus/pages/panels/taskbar/BarTray.qml
+msgctxt "taskbar tray: draw a background behind the tray"
+msgid "Background"
+msgstr "背景填充"
+
+#. TRANSLATORS: tint system tray icons with the theme accent colour
+#: modules/nexus/pages/panels/taskbar/BarTray.qml
+msgid "Recolour icons"
+msgstr "图标着主题色"
+
+#: modules/nexus/pages/panels/taskbar/BarTray.qml
+msgctxt "taskbar tray layout"
+msgid "Compact"
+msgstr "紧凑模式"
+
+#: modules/nexus/pages/panels/taskbar/BarTray.qml
+msgid "Show the tray menu popout when hovering"
+msgstr "悬停时显示托盘菜单弹出面板"
+
+#. TRANSLATORS: the number of workspaces shown on the bar
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Shown"
+msgstr "显示数量"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgid "Number of workspaces displayed"
+msgstr "任务栏上展示的工作区数量"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Active indicator"
+msgstr "当前指示器"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Active trail"
+msgstr "切换轨迹"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Occupied background"
+msgstr "已占用背景"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Show unoccupied"
+msgstr "显示空工作区"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgid "Show workspaces that are inactive and empty"
+msgstr "同时显示未激活且无窗口的工作区"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Per monitor"
+msgstr "按显示器隔离"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgid "Hide workspaces not on the current monitor"
+msgstr "隐藏不属于当前显示器的工作区"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Show windows"
+msgstr "显示窗口图标"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgid "Show icons of open windows on each workspace"
+msgstr "在每个工作区中展示已打开窗口的图标"
+
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Windows on special workspaces"
+msgstr "显示特殊工作区窗口"
+
+#. TRANSLATORS: maximum number of window icons shown per workspace
+#: modules/nexus/pages/panels/taskbar/BarWorkspaces.qml
+msgctxt "bar workspaces"
+msgid "Max window icons"
+msgstr "最多窗口图标数"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+#: modules/nexus/pages/PanelsPage.qml
+msgid "Taskbar"
+msgstr "任务栏"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Persistent"
+msgstr "常驻显示"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Keep the bar visible at all times"
+msgstr "始终保持任务栏可见"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Reveal the bar when the cursor reaches the screen edge"
+msgstr "光标触达屏幕边缘时呼出任务栏"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Pixels dragged before the bar reveals"
+msgstr "呼出任务栏前需要拖拽的像素距离"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Components"
+msgstr "栏内组件"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Indicators, window icons"
+msgstr "指示器、窗口图标"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Title display, popout"
+msgstr "标题展示、悬停弹出"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "System tray icons"
+msgstr "系统托盘图标"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Visible indicators"
+msgstr "可见指示器"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Date, icon, background"
+msgstr "日期、图标与背景"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Scroll actions"
+msgstr "滚轮手势"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Scroll over the workspace indicator to switch workspaces"
+msgstr "在工作区指示器上滚动鼠标滚轮以切换工作区"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Volume"
+msgstr "音量"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Scroll on the top half of the bar to adjust volume"
+msgstr "在任务栏上半部分滚动以调节音量"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Brightness"
+msgstr "亮度"
+
+#: modules/nexus/pages/panels/TaskbarPanel.qml
+msgid "Scroll on the bottom half of the bar to adjust brightness"
+msgstr "在任务栏下半部分滚动以调节亮度"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/nexus/pages/PanelsPage.qml
+msgid "Utilities"
+msgstr "实用工具面板"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Show the utilities panel"
+msgstr "启用实用工具面板"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Cards"
+msgstr "功能卡片"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Keep awake"
+msgstr "保持唤醒"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Show the idle inhibitor card"
+msgstr "显示防休眠卡片"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/utilities/cards/Record.qml
+msgid "Screen recorder"
+msgstr "屏幕录制"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Show the screen recorder card"
+msgstr "显示录屏卡片"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/utilities/cards/Toggles.qml
+msgid "Quick toggles"
+msgstr "快捷开关"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Show the quick toggles card"
+msgstr "显示快捷开关卡片"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Toggle wireless networking"
+msgstr "开关无线网络"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Toggle the Bluetooth adapter"
+msgstr "开关蓝牙适配器"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Mute or unmute the default source"
+msgstr "静音或取消静音默认麦克风"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Settings"
+msgstr "设置"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Open the settings window"
+msgstr "打开设置窗口"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Game mode"
+msgstr "游戏模式"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Toggle game mode"
+msgstr "开关游戏模式"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Do not disturb"
+msgstr "勿扰模式"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Silence notifications"
+msgstr "静默弹窗通知"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Connect or disconnect the VPN"
+msgstr "连接或断开 VPN"
+
+#: modules/nexus/pages/PanelsPage.qml
+msgctxt "panel status"
+msgid "Enabled"
+msgstr "已启用"
+
+#: modules/nexus/pages/PanelsPage.qml
+msgctxt "panel status"
+msgid "Disabled"
+msgstr "已禁用"
+
+#: modules/nexus/pages/PanelsPage.qml
+msgid "Always visible"
+msgstr "始终可见"
+
+#: modules/nexus/pages/PanelsPage.qml
+msgid "Reveal on hover"
+msgstr "悬停呼出"
+
+#: modules/nexus/pages/PanelsPage.qml
+msgid "Reveal on drag"
+msgstr "拖拽呼出"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Power Saver"
+msgstr "节能模式"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Balanced"
+msgstr "平衡模式"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Never"
+msgstr "永不"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "1 minute"
+msgstr "1 分钟"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "2 minutes"
+msgstr "2 分钟"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "5 minutes"
+msgstr "5 分钟"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "10 minutes"
+msgstr "10 分钟"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "15 minutes"
+msgstr "15 分钟"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "30 minutes"
+msgstr "30 分钟"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "1 hour"
+msgstr "1 小时"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "20 minutes"
+msgstr "20 分钟"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "2 hours"
+msgstr "2 小时"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Lock Screen & Screen Saver"
+msgstr "锁屏与屏幕保护"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Lock screen after inactivity"
+msgstr "无操作后自动锁屏"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Engage compositor session lock after idle time"
+msgstr "空闲超时后由合成器激活会话锁屏"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Turn display off when inactive"
+msgstr "无操作后关闭显示器"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Put displays to DPMS sleep after inactivity"
+msgstr "空闲超时后通过 DPMS 熄屏省电"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Put computer to sleep when inactive"
+msgstr "无操作后使系统睡眠"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Suspend the system automatically after inactivity"
+msgstr "空闲超时后自动挂起系统"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Lock screen before sleep"
+msgstr "睡眠前锁定屏幕"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Require password immediately after display or system wakes"
+msgstr "显示器或系统唤醒后立即要求输入密码"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Energy Mode"
+msgstr "能耗模式"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Power profile"
+msgstr "电源配置文件"
+
+#: modules/nexus/pages/PowerPage.qml
+msgid "Synchronized with top/left Battery popout via org.veyra.Services1"
+msgstr "通过 org.veyra.Services1 与电池弹出面板同步"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgctxt "show notifications over fullscreen apps"
+msgid "On"
+msgstr "开启"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgctxt "show notifications over fullscreen apps"
+msgid "Off"
+msgstr "关闭"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgctxt "show toasts over fullscreen apps"
+msgid "Off"
+msgstr "关闭"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgctxt "show toasts over fullscreen apps: important ones only"
+msgid "Important"
+msgstr "仅重要通知"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgctxt "show toasts over fullscreen apps"
+msgid "On"
+msgstr "开启"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Show in fullscreen"
+msgstr "全屏时显示"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Whether notifications appear over fullscreen apps"
+msgstr "通知是否覆盖全屏应用显示"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Expire automatically"
+msgstr "自动过期清除"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Dismiss notifications after their timeout"
+msgstr "超时后自动收起通知弹窗"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Open expanded"
+msgstr "默认展开"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Show notifications expanded by default"
+msgstr "默认以展开形态显示通知内容"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Default timeout"
+msgstr "默认停留时间"
+
+#. TRANSLATORS: ms is the millisecond unit, leave it untranslated
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Time before a notification dismisses (ms)"
+msgstr "通知弹窗自动收起前的等待时间 (ms)"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Group preview count"
+msgstr "分组预览数量"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Notifications shown per group before collapsing"
+msgstr "通知分组折叠前显示的条数"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Toasts"
+msgstr "浮窗提醒 (Toasts)"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Whether toasts appear over fullscreen apps"
+msgstr "浮窗提醒是否显示在全屏应用上方"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Visible toasts"
+msgstr "同时可见数量"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Maximum number of toasts shown at once"
+msgstr "同时在屏幕上显示的最大浮窗提醒数"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Toast events"
+msgstr "事件提醒开关"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Charging changes"
+msgstr "充电状态变化"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Game mode changes"
+msgstr "游戏模式切换"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Do not disturb changes"
+msgstr "勿扰模式切换"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Audio output changes"
+msgstr "音频输出切换"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Audio input changes"
+msgstr "音频输入切换"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Caps lock changes"
+msgstr "大写锁定变化"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Num lock changes"
+msgstr "数字锁定变化"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Keyboard layout changes"
+msgstr "键盘布局切换"
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "VPN changes"
+msgstr "VPN 状态变化"
+
+#: modules/nexus/pages/services/NotificationsPage.qml services/Players.qml
+msgid "Now playing"
+msgstr "正在播放提醒"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgctxt "lyrics backend"
+msgid "Auto"
+msgstr "自动"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgctxt "lyrics backend"
+msgid "Local"
+msgstr "仅本地"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgctxt "gpu type"
+msgid "Auto"
+msgstr "自动检测"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgctxt "gpu type"
+msgid "Generic"
+msgstr "通用"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgctxt "gpu type"
+msgid "None"
+msgstr "无"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Notifications & Veyra Services"
+msgstr "通知与 Veyra 服务"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Suppress toast popups across the session"
+msgstr "在当前会话中屏蔽通知浮窗"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Notification timeout (ms)"
+msgstr "通知超时时间 (ms)"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Default popup auto-dismiss duration"
+msgstr "默认弹窗自动消失时长"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Clipboard history"
+msgstr "剪贴板历史"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Retain clipboard history inside veyra-services"
+msgstr "在 veyra-services 中保留剪贴板历史记录"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Default audio step"
+msgstr "默认音量步进"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Canonical volume increment synced to veyra-services"
+msgstr "同步至 veyra-services 的标准音量调节步进"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Notification presentation"
+msgstr "通知展示设置"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Notifications, toasts, timeouts"
+msgstr "通知中心、浮窗与超时设置"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Polling"
+msgstr "轮询频率"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Media refresh"
+msgstr "媒体状态刷新"
+
+#. TRANSLATORS: ms is the millisecond unit, leave it untranslated
+#: modules/nexus/pages/ServicesPage.qml
+msgid "How often the media position updates (ms)"
+msgstr "媒体播放进度的刷新周期 (ms)"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "System stats refresh"
+msgstr "系统统计刷新"
+
+#. TRANSLATORS: CPU and GPU are hardware abbreviations, leave them untranslated
+#: modules/nexus/pages/ServicesPage.qml
+msgid "CPU, memory and GPU update interval (seconds)"
+msgstr "CPU、内存与 GPU 采集间隔（秒）"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Wi-Fi rescan"
+msgstr "Wi-Fi 自动扫描"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "How often available networks are rescanned (seconds)"
+msgstr "重新扫描可用无线网络的间隔（秒）"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Media & lyrics"
+msgstr "媒体与歌词"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Lyrics backend"
+msgstr "歌词来源"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Source used to fetch synced lyrics"
+msgstr "用于获取同步歌词的后端服务"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Default player"
+msgstr "默认播放器"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Preferred media player when several are open"
+msgstr "打开多个播放器时优先控制的播放器"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgctxt "default media player"
+msgid "Auto"
+msgstr "自动"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Input increments"
+msgstr "滚轮步进"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Volume step"
+msgstr "音量步进"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Amount the volume changes per scroll (%)"
+msgstr "每次滚动调节音量的百分比 (%)"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Brightness step"
+msgstr "亮度步进"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Amount the brightness changes per scroll (%)"
+msgstr "每次滚动调节亮度的百分比 (%)"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Max volume"
+msgstr "最大音量上限"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Upper limit for output volume (%)"
+msgstr "输出音量的允许上限 (%)"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Service tuning"
+msgstr "高级参数"
+
+#. TRANSLATORS: bars of a spectrum analyser, not the taskbar
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Visualiser bars"
+msgstr "频谱柱数量"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Number of bars in the audio visualisers"
+msgstr "音频频谱可视化显示的柱状数量"
+
+#: modules/nexus/pages/ServicesPage.qml
+#, qt-format
+msgid "Monitoring: %1"
+msgstr "当前监控：%1"
+
+#: modules/nexus/pages/ServicesPage.qml
+msgid "Override for GPU type"
+msgstr "手动覆盖检测到的 GPU 类型"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "veyra-services unavailable; cannot save shortcut"
+msgstr "veyra-services 不可用，无法保存快捷键"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+#, qt-format
+msgid "Invalid or conflicting shortcut: %1"
+msgstr "快捷键无效或与现有绑定冲突：%1"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Unsupported key for shortcut"
+msgstr "不支持用作快捷键的按键"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Shortcut must include Ctrl, Alt, Super, or a function key"
+msgstr "快捷键必须包含 Ctrl、Alt、Super 或功能键 (F1–F12)"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Press keys… (Esc cancel)"
+msgstr "请按下组合键… (Esc 取消)"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Cancel"
+msgstr "取消"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Edit"
+msgstr "修改"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Session & Launcher"
+msgstr "会话与启动器"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Toggle launcher"
+msgstr "打开 / 关闭启动器"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Lock session"
+msgstr "锁定当前会话"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Exit compositor session"
+msgstr "退出合成器会话"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Note: Ctrl+Alt+F1..F12 remain reserved for TTY VT switching"
+msgstr "说明：Ctrl+Alt+F1..F12 为系统 TTY 切换保留快捷键，不可覆盖"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Windows"
+msgstr "窗口操作"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Close focused window"
+msgstr "关闭当前窗口"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Maximize / restore window"
+msgstr "最大化 / 还原窗口"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Toggle fullscreen"
+msgstr "切换全屏模式"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Toggle floating mode"
+msgstr "切换浮动 / 平铺状态"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Flow Columns & Workspaces"
+msgstr "Flow 列布局与工作区"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Focus column left"
+msgstr "向左聚焦列"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Focus column right"
+msgstr "向右聚焦列"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Focus window up"
+msgstr "向上聚焦窗口"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Focus window down"
+msgstr "向下聚焦窗口"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Move column left"
+msgstr "向左移动列"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Move column right"
+msgstr "向右移动列"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Cycle column width preset"
+msgstr "轮换列宽预设"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Stack / expel with left column"
+msgstr "与左侧列堆叠 / 拆出"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Move window to previous workspace"
+msgstr "将窗口移至上一工作区"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Move window to next workspace"
+msgstr "将窗口移至下一工作区"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Cycle active display"
+msgstr "切换活动显示器"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Toggle Prism supersampling A/B"
+msgstr "切换 Prism 超采样 A/B 对比"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Restore all compositor shortcuts to Veyra defaults"
+msgstr "将全部合成器快捷键恢复为 Veyra 默认绑定"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Reset defaults"
+msgstr "恢复默认"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Colours"
+msgstr "色彩主题"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgid "Monet dynamic colour"
+msgstr "莫奈动态取色"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Dynamic wallpaper colours"
+msgstr "跟随壁纸自动取色"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgid "Extract dominant wallpaper tone automatically via Material 3 Monet"
+msgstr "通过 Material 3 Monet 算法自动提取当前壁纸主色调"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgid "Wallpaper seed tone"
+msgstr "壁纸种子色调"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgid "Palette variant"
+msgstr "调色板变体"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgid "Chroma & tonal contrast style for generated colours"
+msgstr "生成色彩的饱和度与明暗对比风格"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgid "Built-in palettes"
+msgstr "内置预设配色"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgid "Active"
+msgstr "使用中"
+
+#: modules/nexus/pages/wallandstyle/ColourSelect.qml
+msgid "Click to apply"
+msgstr "点击应用"
+
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Browse"
+msgstr "浏览"
+
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Select an image"
+msgstr "选择图片"
+
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Random"
+msgstr "随机壁纸"
+
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Featured wallpaper"
+msgstr "当前推荐壁纸"
+
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Local wallpapers"
+msgstr "本地壁纸库"
+
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "No local wallpapers found"
+msgstr "未找到本地壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Wallpaper disabled"
+msgstr "壁纸显示已关闭"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Display wallpaper"
+msgstr "显示桌面壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Transparency"
+msgstr "界面透明度"
+
+#. TRANSLATORS: %1/%2 = opacity values from 0 to 1 for the base surface and layered surfaces
+#: modules/nexus/pages/WallpaperAndStyle.qml
+#, qt-format
+msgid "Base %1, layers %2"
+msgstr "底栏 %1，浮层 %2"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Dark theme"
+msgstr "深色模式"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Generate Material 3 Monet palette from current wallpaper"
+msgstr "从当前壁纸生成 Material 3 Monet 配色"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Scheduled light / dark mode"
+msgstr "按时间自动切换浅色 / 深色模式"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Automatically switch theme, light/dark wallpapers, and browser color-scheme on schedule"
+msgstr "按本地时间自动切换浅/深色主题、浅/深色壁纸及系统颜色方案（网页 prefers-color-scheme）"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Light mode start"
+msgstr "浅色模式开始时间"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Local time to switch to light theme and light wallpaper"
+msgstr "每天自动切换为浅色主题与浅色壁纸的本地时间"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Dark mode start"
+msgstr "深色模式开始时间"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Local time to switch to dark theme and dark wallpaper"
+msgstr "每天自动切换为深色主题与深色壁纸的本地时间"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "On non-Nadi OS distros, scheduled & portal color-scheme sync relies on gsettings and active xdg-desktop-portal-veyra registration for browser prefers-color-scheme."
+msgstr "在非 Nadi OS 发行版上，自动定时切换与浏览器 prefers-color-scheme 同步依赖 gsettings 及已激活的 xdg-desktop-portal-veyra 门户；在 Nadi OS 上由系统集成开箱提供。"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Window & typography"
+msgstr "窗口与字体排印"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Background blur"
+msgstr "背景毛玻璃模糊"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Compositor surface blur behind translucent layers"
+msgstr "合成器在半透明窗口与面板后方应用背景模糊"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Window corner radius (px)"
+msgstr "窗口圆角半径 (px)"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Rounded corner radius applied by veyra-compositor"
+msgstr "veyra-compositor 统一的窗口圆角大小"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "UI font family"
+msgstr "界面字体"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Primary desktop font"
+msgstr "系统界面主字体"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Monospace font family"
+msgstr "等宽字体"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Terminal & code font"
+msgstr "终端与代码显示字体"
+
+#: modules/nexus/WindowFactory.qml
+#, qt-format
+msgid "Settings — %1"
+msgstr "设置 — %1"
+
+#: modules/sidebar/Notif.qml
+msgid "No body here! :/"
+msgstr "无正文内容"
+
+#. TRANSLATORS: the count itself is rendered separately, immediately to the left
+#: modules/sidebar/NotifDock.qml
+msgctxt "notification count label, number shown separately"
+msgid "notification"
+msgid_plural "notifications"
+msgstr[0] "条通知"
+
+#: modules/sidebar/NotifDock.qml
+msgid "All up to date!"
+msgstr "没有待处理的通知！"
+
+#: modules/utilities/cards/IdleInhibit.qml
+msgctxt "idle inhibitor"
+msgid "Keep awake"
+msgstr "保持唤醒"
+
+#: modules/utilities/cards/IdleInhibit.qml
+msgctxt "idle inhibitor"
+msgid "Preventing sleep mode"
+msgstr "已阻止系统进入睡眠"
+
+#: modules/utilities/cards/IdleInhibit.qml
+msgctxt "idle inhibitor"
+msgid "Normal power management"
+msgstr "正常电源管理策略"
+
+#. TRANSLATORS: %1 = a clock time, e.g. 14:30
+#: modules/utilities/cards/IdleInhibit.qml
+#, qt-format
+msgid "Active since %1"
+msgstr "自 %1 起保持激活"
+
+#: modules/utilities/cards/Record.qml
+msgctxt "recorder state"
+msgid "Paused"
+msgstr "已暂停"
+
+#: modules/utilities/cards/Record.qml
+msgctxt "recorder state"
+msgid "Running..."
+msgstr "录制中..."
+
+#: modules/utilities/cards/Record.qml
+msgctxt "recorder state"
+msgid "Ready"
+msgstr "就绪"
+
+#: modules/utilities/cards/Record.qml
+msgid "Record fullscreen"
+msgstr "录制全屏"
+
+#: modules/utilities/cards/Record.qml
+msgctxt "recording mode"
+msgid "Fullscreen"
+msgstr "全屏"
+
+#: modules/utilities/cards/Record.qml
+msgid "Record region"
+msgstr "录制区域"
+
+#: modules/utilities/cards/Record.qml
+msgctxt "recording mode"
+msgid "Region"
+msgstr "区域"
+
+#: modules/utilities/cards/Record.qml
+msgid "Record fullscreen with sound"
+msgstr "录制全屏（含音频）"
+
+#: modules/utilities/cards/Record.qml
+msgid "Record region with sound"
+msgstr "录制区域（含音频）"
+
+#: modules/utilities/cards/Record.qml
+msgctxt "recording status"
+msgid "PAUSED"
+msgstr "已暂停"
+
+#: modules/utilities/cards/Record.qml
+msgctxt "recording status"
+msgid "REC"
+msgstr "录制中"
+
+#. TRANSLATORS: %1 = elapsed recording duration, e.g. 01:23
+#: modules/utilities/cards/Record.qml
+#, qt-format
+msgid "Recording for %1"
+msgstr "已录制 %1"
+
+#: modules/utilities/cards/RecordingList.qml
+msgid "Recordings"
+msgstr "录屏文件"
+
+#. TRANSLATORS: %1 = date, %2 = time
+#: modules/utilities/cards/RecordingList.qml
+#, qt-format
+msgid "Recording at %1 %2"
+msgstr "录制于 %1 %2"
+
+#: modules/utilities/cards/RecordingList.qml
+msgid "No recordings found"
+msgstr "暂无录屏文件"
+
+#: modules/utilities/RecordingDeleteModal.qml
+msgid "Delete recording?"
+msgstr "确认删除录屏？"
+
+#: modules/utilities/RecordingDeleteModal.qml
+#, qt-format
+msgid "Recording '%1' will be permanently deleted."
+msgstr "录屏文件“%1”将被永久删除。"
+
+#: modules/utilities/RecordingDeleteModal.qml
+msgctxt "button"
+msgid "Delete"
+msgstr "删除"
+
+#: modules/windowinfo/Buttons.qml
+msgid "Move to workspace"
+msgstr "移动到工作区"
+
+#: modules/windowinfo/Buttons.qml
+msgid "Tile"
+msgstr "平铺"
+
+#: modules/windowinfo/Buttons.qml
+msgid "Float"
+msgstr "浮动"
+
+#: modules/windowinfo/Buttons.qml
+msgid "Unpin"
+msgstr "取消置顶"
+
+#: modules/windowinfo/Buttons.qml
+msgid "Pin"
+msgstr "置顶"
+
+#: modules/windowinfo/Buttons.qml
+msgid "Kill"
+msgstr "强制结束"
+
+#: modules/windowinfo/Details.qml modules/windowinfo/Preview.qml
+msgid "No active client"
+msgstr "无活动窗口"
+
+#: modules/windowinfo/Details.qml
+#, qt-format
+msgctxt "window address"
+msgid "Address: %1"
+msgstr "地址：%1"
+
+#: modules/windowinfo/Details.qml
+msgctxt "window address"
+msgid "Address: unknown"
+msgstr "地址：未知"
+
+#. TRANSLATORS: %1/%2 = x and y position in pixels
+#: modules/windowinfo/Details.qml
+#, qt-format
+msgid "Position: %1, %2"
+msgstr "位置：%1, %2"
+
+#. TRANSLATORS: %1/%2 = width and height in pixels; the x is a multiplication sign
+#: modules/windowinfo/Details.qml
+#, qt-format
+msgid "Size: %1 x %2"
+msgstr "尺寸：%1 × %2"
+
+#. TRANSLATORS: %1 = workspace name, %2 = workspace id
+#: modules/windowinfo/Details.qml
+#, qt-format
+msgid "Workspace: %1 (%2)"
+msgstr "工作区：%1 (%2)"
+
+#. TRANSLATORS: %1 = monitor name, %2 = monitor id, %3/%4 = x/y position in pixels
+#: modules/windowinfo/Details.qml
+#, qt-format
+msgid "Monitor: %1 (%2) at %3, %4"
+msgstr "显示器：%1 (%2) 位于 %3, %4"
+
+#: modules/windowinfo/Details.qml
+msgid "Monitor: unknown"
+msgstr "显示器：未知"
+
+#: modules/windowinfo/Details.qml
+#, qt-format
+msgid "Initial title: %1"
+msgstr "初始标题：%1"
+
+#: modules/windowinfo/Details.qml
+msgid "Initial title: unknown"
+msgstr "初始标题：未知"
+
+#: modules/windowinfo/Details.qml
+#, qt-format
+msgid "Initial class: %1"
+msgstr "初始类名：%1"
+
+#: modules/windowinfo/Details.qml
+msgid "Initial class: unknown"
+msgstr "初始类名：未知"
+
+#. TRANSLATORS: %1 = process id
+#: modules/windowinfo/Details.qml
+#, qt-format
+msgid "Process id: %1"
+msgstr "进程 PID：%1"
+
+#: modules/windowinfo/Details.qml
+msgid "Floating: yes"
+msgstr "浮动状态：是"
+
+#: modules/windowinfo/Details.qml
+msgid "Floating: no"
+msgstr "浮动状态：否"
+
+#: modules/windowinfo/Details.qml
+msgid "Xwayland: yes"
+msgstr "Xwayland：是"
+
+#: modules/windowinfo/Details.qml
+msgid "Xwayland: no"
+msgstr "Xwayland：否"
+
+#: modules/windowinfo/Details.qml
+msgid "Pinned: yes"
+msgstr "置顶：是"
+
+#: modules/windowinfo/Details.qml
+msgid "Pinned: no"
+msgstr "置顶：否"
+
+#: modules/windowinfo/Details.qml
+msgid "Fullscreen state: off"
+msgstr "全屏状态：关闭"
+
+#: modules/windowinfo/Details.qml
+msgid "Fullscreen state: maximised"
+msgstr "全屏状态：最大化"
+
+#: modules/windowinfo/Details.qml
+msgid "Fullscreen state: on"
+msgstr "全屏状态：开启"
+
+#: modules/windowinfo/Details.qml
+msgid "Fullscreen state: unknown"
+msgstr "全屏状态：未知"
+
+#: modules/windowinfo/Preview.qml
+msgid "Try switching to a window"
+msgstr "尝试切换到一个窗口"
+
+#. TRANSLATORS: %1 = window title, %2 = monitor name, %3/%4 = x/y position in pixels
+#: modules/windowinfo/Preview.qml
+#, qt-format
+msgid "%1 on monitor %2 at %3, %4"
+msgstr "%1（显示器 %2 位于 %3, %4）"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgctxt "temperature"
+msgid "%1°"
+msgstr "%1°"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgctxt "temperature"
+msgid "%1°F"
+msgstr "%1°F"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgctxt "temperature"
+msgid "%1 K"
+msgstr "%1 K"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgctxt "temperature"
+msgid "%1°C"
+msgstr "%1°C"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 B"
+msgstr "%1 B"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 KB"
+msgstr "%1 KB"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 MB"
+msgstr "%1 MB"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 GB"
+msgstr "%1 GB"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 TB"
+msgstr "%1 TB"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 KiB"
+msgstr "%1 KiB"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 MiB"
+msgstr "%1 MiB"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 GiB"
+msgstr "%1 GiB"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 TiB"
+msgstr "%1 TiB"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 B/s"
+msgstr "%1 B/s"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 KB/s"
+msgstr "%1 KB/s"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 MB/s"
+msgstr "%1 MB/s"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 GB/s"
+msgstr "%1 GB/s"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 TB/s"
+msgstr "%1 TB/s"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 KiB/s"
+msgstr "%1 KiB/s"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 MiB/s"
+msgstr "%1 MiB/s"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 GiB/s"
+msgstr "%1 GiB/s"
+
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgid "%1 TiB/s"
+msgstr "%1 TiB/s"
+
+#. TRANSLATORS: %1 = used amount, %2 = total amount with unit
+#: plugin/src/Caelestia/I18n/Units.qml
+#, qt-format
+msgctxt "used / total amount"
+msgid "%1 / %2"
+msgstr "%1 / %2"
+
+#: services/Audio.qml
+msgctxt "unknown audio stream"
+msgid "Unknown"
+msgstr "未知"
+
+#: services/Audio.qml
+msgctxt "unknown application audio stream"
+msgid "Unknown application"
+msgstr "未知应用"
+
+#: services/Audio.qml
+msgctxt "unknown audio device"
+msgid "Unknown device"
+msgstr "未知设备"
+
+#: services/Audio.qml
+msgid "Audio output changed"
+msgstr "音频输出已切换"
+
+#: services/Audio.qml
+#, qt-format
+msgid "Now using: %1"
+msgstr "当前正在使用：%1"
+
+#: services/Audio.qml
+msgid "Audio input changed"
+msgstr "音频输入已切换"
+
+#: services/Hypr.qml
+msgctxt "keyboard layout"
+msgid "Default"
+msgstr "默认"
+
+#: services/Nmcli.qml
+msgid "Enterprise"
+msgstr "企业版"
+
+#: services/Nmcli.qml
+msgid "Enhanced Open"
+msgstr "增强开放网络"
+
+#. TRANSLATORS: %1 = a number
+#: services/Nmcli.qml
+#, qt-format
+msgid "%1 Gbps"
+msgstr "%1 Gbps"
+
+#. TRANSLATORS: %1 = a number
+#: services/Nmcli.qml
+#, qt-format
+msgid "%1 Mbps"
+msgstr "%1 Mbps"
+
+#: services/NotifData.qml
+msgid "now"
+msgstr "刚刚"
+
+#: services/NotifData.qml
+#, qt-format
+msgctxt "abbreviated notification age, days"
+msgid "%1d"
+msgstr "%1天"
+
+#: services/NotifData.qml
+#, qt-format
+msgctxt "abbreviated notification age, hours"
+msgid "%1h"
+msgstr "%1小时"
+
+#: services/NotifData.qml
+#, qt-format
+msgctxt "abbreviated notification age, minutes"
+msgid "%1m"
+msgstr "%1分钟"
+
+#: services/Notifs.qml
+msgid "Do not disturb enabled"
+msgstr "勿扰模式已开启"
+
+#: services/Notifs.qml
+msgid "Popup notifications are now disabled"
+msgstr "弹窗通知已静默"
+
+#: services/Notifs.qml
+msgid "Do not disturb disabled"
+msgstr "勿扰模式已关闭"
+
+#: services/Notifs.qml
+msgid "Popup notifications are now enabled"
+msgstr "弹窗通知已恢复"
+
+#: services/Players.qml
+#, qt-format
+msgctxt "track artist and title"
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+#: services/Recorder.qml
+msgid "Screen recording unavailable"
+msgstr "屏幕录制不可用"
+
+#: services/Recorder.qml
+msgid "Requires Veyra screencast portal (planned for Phase 5)"
+msgstr "需要 Veyra 录屏门户支持（阶段 5）"
+
+#: services/VPN.qml
+msgid "VPN connection failed"
+msgstr "VPN 连接失败"
+
+#: services/VPN.qml
+msgid "VPN disconnection failed"
+msgstr "VPN 断开失败"
+
+#: services/VPN.qml
+msgid "Login required"
+msgstr "需要登录"
+
+#: services/VPN.qml
+msgid "Machine authorisation required"
+msgstr "需要设备授权"
+
+#: services/VPN.qml
+msgid "Tailscale may not be running"
+msgstr "Tailscale 服务可能未运行"
+
+#: services/VPN.qml
+msgid "Failed to parse status"
+msgstr "无法解析状态"
+
+#: services/VPN.qml
+msgid "WARP registration required"
+msgstr "需要注册 WARP"
+
+#: services/VPN.qml
+msgid "Unknown WARP status"
+msgstr "未知 WARP 状态"
+
+#: services/VPN.qml
+msgid "VPN connected"
+msgstr "VPN 已连接"
+
+#: services/VPN.qml
+#, qt-format
+msgid "Connected to %1"
+msgstr "已连接到 %1"
+
+#: services/VPN.qml
+msgid "VPN disconnected"
+msgstr "VPN 已断开"
+
+#: services/VPN.qml
+#, qt-format
+msgid "Disconnected from %1"
+msgstr "已从 %1 断开"
+
+#: services/VPN.qml
+msgid "VPN authentication required"
+msgstr "VPN 需要身份验证"
+
+#: services/VPN.qml
+#, qt-format
+msgctxt "vpn name and reason"
+msgid "%1: %2"
+msgstr "%1：%2"
+
+#: services/VPN.qml
+msgid "Unknown error"
+msgstr "未知错误"
+
+#: services/VPN.qml
+msgid "VPN error"
+msgstr "VPN 错误"
+
+#. TRANSLATORS: %1 = a shell command, leave it untranslated
+#: services/VPN.qml
+#, qt-format
+msgid "WireGuard module not loaded. Run: %1"
+msgstr "WireGuard 内核模块未加载。请运行：%1"
+
+#. TRANSLATORS: %1 = a shell command, leave it untranslated
+#: services/VPN.qml
+#, qt-format
+msgid "Permission denied. Run in terminal: %1"
+msgstr "权限不足。请在终端运行：%1"
+
+#. TRANSLATORS: %1 = a shell command, leave it untranslated
+#: services/VPN.qml
+#, qt-format
+msgid "Service not running (run: %1)"
+msgstr "服务未运行（请运行：%1）"
+
+#: services/VPN.qml
+#, qt-format
+msgid "Could not start %1. Is it installed?"
+msgstr "无法启动 %1，请确认是否已安装。"
+
+#: services/VPN.qml
+#, qt-format
+msgid "Could not connect to %1"
+msgstr "无法连接到 %1"
+
+#: services/Weather.qml
+msgid "No weather"
+msgstr "无天气数据"
+
+#: services/Weather.qml
+msgctxt "weather location unavailable"
+msgid "Unknown city"
+msgstr "未知城市"
+
+#: services/Weather.qml
+msgid "Clear"
+msgstr "晴"
+
+#: services/Weather.qml
+msgid "Partly cloudy"
+msgstr "多云"
+
+#: services/Weather.qml
+msgid "Overcast"
+msgstr "阴"
+
+#: services/Weather.qml
+msgid "Fog"
+msgstr "雾"
+
+#: services/Weather.qml
+msgid "Drizzle"
+msgstr "毛毛雨"
+
+#: services/Weather.qml
+msgid "Freezing drizzle"
+msgstr "冻毛毛雨"
+
+#: services/Weather.qml
+msgid "Light rain"
+msgstr "小雨"
+
+#: services/Weather.qml
+msgid "Rain"
+msgstr "中雨"
+
+#: services/Weather.qml
+msgid "Heavy rain"
+msgstr "大雨"
+
+#: services/Weather.qml
+msgid "Light snow"
+msgstr "小雪"
+
+#: services/Weather.qml
+msgid "Snow"
+msgstr "中雪"
+
+#: services/Weather.qml
+msgid "Heavy snow"
+msgstr "大雪"
+
+#: services/Weather.qml
+msgid "Light snow showers"
+msgstr "小阵雪"
+
+#: services/Weather.qml
+msgid "Heavy snow showers"
+msgstr "强阵雪"
+
+#: services/Weather.qml
+msgid "Thunderstorm"
+msgstr "雷暴"
+
+#: services/Weather.qml
+msgid "Thunderstorm with hail"
+msgstr "雷暴伴冰雹"
+
+#: services/Weather.qml
+msgctxt "weather condition"
+msgid "Unknown"
+msgstr "未知"
+
+#. TRANSLATORS: %1 = a number
+#: utils/Strings.qml
+#, qt-format
+msgid "%1%"
+msgstr "%1%"
+
+#. TRANSLATORS: joins uptime components, e.g. "2 days, 3 hours"
+#: utils/SysInfo.qml
+msgctxt "uptime component separator"
+msgid ", "
+msgstr " "
+
+#: utils/SysInfo.qml
+#, qt-plural-format
+msgid "%n minute"
+msgid_plural "%n minutes"
+msgstr[0] "%n 分钟"
+
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+#, qt-plural-format
+msgid "Config loaded with %n issue."
+msgid_plural "Config loaded with %n issues."
+msgstr[0] "配置已加载，存在 %n 处问题。"
+
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+msgid "Config loaded successfully!"
+msgstr "配置加载成功！"
+
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+msgid "Config loaded"
+msgstr "配置已加载"
+
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+msgid "Failed to parse token config"
+msgstr "解析外观令牌配置失败"
+
+#. TRANSLATORS: %1 = a monitor name
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+#, qt-format
+msgid "Failed to parse token config for %1"
+msgstr "解析 %1 的外观令牌配置失败"
+
+#. TRANSLATORS: %1 = a monitor name
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+#, qt-format
+msgid "Failed to parse config"
+msgstr "解析配置文件失败"
+
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+#, qt-format
+msgid "Failed to parse config for %1"
+msgstr "解析 %1 的配置文件失败"
+
+#. TRANSLATORS: %1 = a monitor name
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+#, qt-format
+msgid "Failed to save config"
+msgstr "保存配置文件失败"
+
+#: plugin/src/Caelestia/Config/rootnodes.cpp
+#, qt-format
+msgid "Failed to save config for %1"
+msgstr "保存 %1 的配置文件失败"
+
+#. TRANSLATORS: %1 = a message from Qalculate, we don't translate it
+#: plugin/src/Caelestia/qalculator.cpp
+#, qt-format
+msgid "error: %1"
+msgstr "错误：%1"
+
+#. TRANSLATORS: %1 = a message from Qalculate, we don't translate it
+#: plugin/src/Caelestia/qalculator.cpp
+#, qt-format
+msgid "warning: %1"
+msgstr "警告：%1"
+
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+msgid "Caps lock is currently enabled"
+msgstr "当前大写锁定已开启"
+
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+msgid "Caps lock is currently disabled"
+msgstr "当前大写锁定已关闭"
+
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+msgid "Num lock is currently enabled"
+msgstr "当前数字锁定已开启"
+
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+msgid "Num lock is currently disabled"
+msgstr "当前数字锁定已关闭"
+
+#. TRANSLATORS: %1 = an XKB keyboard layout name, e.g. English (US)
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+#, qt-format
+msgid "Keyboard layout changed"
+msgstr "键盘布局已切换"
+
+#: plugin/src/Caelestia/Services/hyprdevices.cpp
+#, qt-format
+msgid "Layout changed to: %1"
+msgstr "当前布局：%1"
+
+#: plugin/src/Caelestia/Services/sessionmanager.cpp
+msgid "Hibernate failed"
+msgstr "休眠失败"
+
+#: plugin/src/Caelestia/Services/sessionmanager.cpp
+msgid "Enable hibernation to use this feature."
+msgstr "请启用系统休眠以使用此功能。"
+
+#. TRANSLATORS: %1 = the non-integer number that was found
+#: plugin/src/Caelestia/Settings/codecs.cpp
+#, qt-format
+msgid "Expected an integer, got the real %1"
+msgstr "期望整数，实际得到浮点数 %1"
+
+#. TRANSLATORS: %1 = the value given, %2/%3 = the allowed minimum and maximum
+#: plugin/src/Caelestia/Settings/codecs.cpp
+#, qt-format
+msgid "Integer %1 is out of range, expected between %2 and %3"
+msgstr "整数 %1 超出允许范围（应在 %2 到 %3 之间）"
+
+#. TRANSLATORS: %1 = a config key name, %2 = a C++ type name; both are untranslated identifiers
+#: plugin/src/Caelestia/Settings/codecs.cpp
+#, qt-format
+msgid "Could not convert %1 to %2"
+msgstr "无法将 %1 转换为 %2"
+
+#. TRANSLATORS: %1 = a config key name, %2 = a comma-separated list of allowed values; both untranslated
+#: plugin/src/Caelestia/Settings/codecs.cpp
+#, qt-format
+msgid "Invalid enum value %1. Expected one of %2"
+msgstr "无效的枚举值 %1，期望为：%2"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "expected type"
+msgid "a boolean"
+msgstr "布尔值"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "expected type"
+msgid "an integer"
+msgstr "整数"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "expected type"
+msgid "a number"
+msgstr "数字"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "expected type"
+msgid "a string"
+msgstr "字符串"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "expected type"
+msgid "an array"
+msgstr "数组"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "expected type"
+msgid "an object"
+msgstr "对象"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "received type"
+msgid "null"
+msgstr "null"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "received type"
+msgid "a boolean"
+msgstr "布尔值"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "received type"
+msgid "a number"
+msgstr "数字"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "received type"
+msgid "a string"
+msgstr "字符串"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "received type"
+msgid "an array"
+msgstr "数组"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "received type"
+msgid "an object"
+msgstr "对象"
+
+#: plugin/src/Caelestia/Settings/common.cpp
+msgctxt "received type"
+msgid "nothing"
+msgstr "空"
+
+#. TRANSLATORS: %1/%2 = the allowed types, %3 = the type that was found; all nouns such as "a string"
+#: plugin/src/Caelestia/Settings/common.cpp
+#, qt-format
+msgid "Expected %1 or %2, got %3"
+msgstr "期望 %1 或 %2，实际得到 %3"
+
+#. TRANSLATORS: %1-%3 = the allowed types, %4 = the type that was found; all nouns such as "a string"
+#: plugin/src/Caelestia/Settings/common.cpp
+#, qt-format
+msgid "Expected %1, %2 or %3, got %4"
+msgstr "期望 %1、%2 或 %3，实际得到 %4"
+
+#. TRANSLATORS: %1-%4 = the allowed types, %5 = the type that was found; all nouns such as "a string"
+#: plugin/src/Caelestia/Settings/common.cpp
+#, qt-format
+msgid "Expected one of: %1, %2, %3, %4; got %5"
+msgstr "期望以下类型之一：%1、%2、%3、%4；实际得到 %5"
+
+#. TRANSLATORS: %1 = the expected type, %2 = the type that was found; both nouns such as "a string"
+#: plugin/src/Caelestia/Settings/common.cpp
+#, qt-format
+msgid "Expected %1, got %2"
+msgstr "期望 %1，实际得到 %2"
+
+#: plugin/src/Caelestia/Settings/node.cpp
+msgid "Global options should not be defined in overlay files"
+msgstr "全局配置项不应定义在覆盖配置文件中"
+
+#. TRANSLATORS: %1 = a config key name
+#: plugin/src/Caelestia/Settings/objectnode.cpp
+#, qt-format
+msgid "Unknown option %1"
+msgstr "未知配置项 %1"
+
+#: plugin/src/Caelestia/Settings/settingsfile.cpp
+#, qt-format
+msgid "Failed to open: %1"
+msgstr "无法打开：%1"
+
+#: plugin/src/Caelestia/Settings/settingsfile.cpp
+#, qt-format
+msgid "Failed to parse: %1"
+msgstr "无法解析：%1"
+
+#: plugin/src/Caelestia/Settings/settingsfile.cpp
+msgid "Failed to create parent directory"
+msgstr "创建父目录失败"
+
+#: plugin/src/Caelestia/Settings/settingsfile.cpp
+#, qt-format
+msgid "Failed to write: %1"
+msgstr "写入失败：%1"
+
+#: plugin/src/Caelestia/Config/generalconfig.hpp
+msgid "Low battery"
+msgstr "电池电量低"
+
+#: plugin/src/Caelestia/Config/generalconfig.hpp
+msgid "You might want to plug in a charger"
+msgstr "建议尽快接入电源适配器"
+
+#: plugin/src/Caelestia/Config/generalconfig.hpp
+msgid "Did you see the previous message?"
+msgstr "请注意刚才的电量警告"
+
+#: plugin/src/Caelestia/Config/generalconfig.hpp
+msgid "You should probably plug in a charger <b>now</b>"
+msgstr "请<b>立即</b>接入电源适配器"
+
+#: plugin/src/Caelestia/Config/generalconfig.hpp
+msgid "Critical battery level"
+msgstr "电池电量严重不足"
+
+#: plugin/src/Caelestia/Config/generalconfig.hpp
+msgid "PLUG THE CHARGER RIGHT NOW!!"
+msgstr "请马上接入电源！！"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Calculator"
+msgstr "计算器"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Do simple maths equations (powered by Qalc)"
+msgstr "进行数学表达式计算（由 Qalculate 驱动）"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Wallpaper"
+msgstr "切换壁纸"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Change the current wallpaper"
+msgstr "更换当前桌面壁纸"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Random"
+msgstr "随机壁纸"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Switch to a random wallpaper"
+msgstr "随机切换一张壁纸"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Light"
+msgstr "浅色模式"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Change the scheme to light mode"
+msgstr "将系统配色切换为浅色模式"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Dark"
+msgstr "深色模式"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Change the scheme to dark mode"
+msgstr "将系统配色切换为深色模式"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Shutdown"
+msgstr "关机"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Shutdown the system"
+msgstr "关闭计算机"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Reboot"
+msgstr "重启"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Reboot the system"
+msgstr "重新启动计算机"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Logout"
+msgstr "注销"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Log out of the current session"
+msgstr "注销当前桌面会话"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Lock"
+msgstr "锁屏"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Lock the current session"
+msgstr "锁定当前会话"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Sleep"
+msgstr "睡眠"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Suspend then hibernate"
+msgstr "挂起并在超时后休眠"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Settings"
+msgstr "设置"
+
+#: plugin/src/Caelestia/Config/launcherconfig.hpp
+msgid "Open Veyra Settings"
+msgstr "打开 Veyra 系统设置"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "System core, custom.nix overrides & system rollback"
+msgstr "系统核心、custom.nix 覆盖检查与系统回滚"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "System Status"
+msgstr "系统状态"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "System daemon"
+msgstr "系统配置守护进程"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Connected (org.nadios.System1)"
+msgstr "已连接（org.nadios.System1）"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Polkit-protected declarative Nadi OS configuration manager"
+msgstr "受 Polkit 保护的声明式 Nadi OS 系统配置管理器"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Active generation"
+msgstr "当前系统代"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Rebuild transaction"
+msgstr "系统重构事务"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Running"
+msgstr "正在执行"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Succeeded (reboot recommended)"
+msgstr "已完成（建议重启）"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Succeeded"
+msgstr "已完成"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Failed (state restored)"
+msgstr "失败（已自动回滚 state.json）"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Idle"
+msgstr "空闲"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Declarative OS Core"
+msgstr "声明式系统核心"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Search city (e.g. Shanghai, Tokyo) or lat,lon"
+msgstr "搜索城市（如 Shanghai、Tokyo）或 纬度,经度"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Simplified Chinese"
+msgstr "简体中文"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Region"
+msgstr "地区"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Active profile: %1 (preset updates timezone, date format & units)"
+msgstr "当前组合：%1（切换地区将自动更新时区、日期格式与单位）"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Updating Nadi OS system generation..."
+msgstr "正在更新 Nadi OS 系统代以应用全局语言环境..."
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Failed to update system locale generation"
+msgstr "更新系统语言环境代失败"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "System generation update required for global locale"
+msgstr "需要更新系统代以使系统级语言环境全局生效"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Desktop already uses %1. Current system locale is %2; rebuild generation to apply %3 globally."
+msgstr "桌面已切换到 %1。当前系统语言环境为 %2；更新系统代后将把 %3 应用到全局系统。"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Update generation"
+msgstr "更新系统代"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Desktop-only language & region scope (non-Nadi OS)"
+msgstr "仅限 Veyra 桌面语言与地区（非 Nadi OS）"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Global system locale and timezone switching are reserved for Nadi OS. On %1, changes only affect Veyra Desktop's language, region formats, and units."
+msgstr "此功能的全局系统设置仅适用于 Nadi OS；在 %1 上，仅支持更改 Veyra 桌面的语言、地区格式与单位，不支持修改全局系统。"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Timezone"
+msgstr "时区"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "System timezone via systemd-timedated (takes effect immediately)"
+msgstr "通过 systemd-timedated 切换系统时区（立即生效，可按喜好微调）"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Current: %1 (system-wide changes reserved for Nadi OS)"
+msgstr "当前：%1（修改全局系统时区仅适用于 Nadi OS）"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Date format"
+msgstr "日期格式"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Preview: %1"
+msgstr "预览：%1"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Year-Month-Day"
+msgstr "年-月-日"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Day/Month/Year"
+msgstr "日/月/年"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Month/Day/Year"
+msgstr "月/日/年"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Update Nadi OS system generation?"
+msgstr "是否更新 Nadi OS 系统代以全局生效？"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Desktop-only language & region change"
+msgstr "仅更改 Veyra 桌面语言与地区"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Selected \"%1\" (%2). Desktop language, timezone (%3), date format (%4), and units have been updated immediately, while global OS locale is pinned in custom.nix (%5)."
+msgstr "已选择“%1”（%2）。桌面语言、时区（%3）、日期格式（%4）与单位已立即更新；但全局系统 locale 已由 custom.nix 锁定（%5）。"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Selected \"%1\". Veyra Desktop has switched timezone (%2), date format (%3), and weather units immediately. To apply locale %4 globally across Nadi OS, update the system generation now."
+msgstr "已选择“%1”。Veyra 桌面已立即更新时区（%2）、日期格式（%3）与天气单位；若要将系统语言环境 %4 应用到全局 Nadi OS，请立即更新系统代。"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+#, qt-format
+msgid "Selected \"%1\". Global OS locale and system timezone switching apply exclusively to Nadi OS. On %2, this updates only Veyra Desktop's language, regional date/clock formats (%3), and weather units."
+msgstr "已选择“%1”。此功能的全局系统设置仅适用于 Nadi OS；在 %2 上仅支持更改 Veyra 桌面的语言、地区日期/时钟格式（%3）与天气单位，不支持修改全局系统。"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Desktop only"
+msgstr "仅桌面生效"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Update system generation"
+msgstr "更新系统代以生效"
+
+#: modules/nexus/pages/LanguageAndRegion.qml
+msgid "Got it"
+msgstr "知道了"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Authorization or D-Bus request failed"
+msgstr "权限校验或系统总线请求失败"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Preparing Nadi OS configuration..."
+msgstr "正在准备 Nadi OS 系统配置..."
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Evaluating system configuration..."
+msgstr "正在解析系统配置..."
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Building system derivations..."
+msgstr "正在构建新系统代派生包..."
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Activating new system generation..."
+msgstr "正在激活新的系统代..."
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Switching system generation profile..."
+msgstr "正在切换系统代配置..."
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "System generation activated"
+msgstr "新系统代已激活生效"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Transaction failed; previous configuration restored"
+msgstr "系统更新失败，已自动恢复原系统配置"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Working..."
+msgstr "正在处理..."
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "System generation update failed"
+msgstr "系统代更新失败"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "System generation updated"
+msgstr "系统代已更新"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Rolling back Nadi OS system generation"
+msgstr "正在回滚 Nadi OS 系统代"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Updating Nadi OS system generation"
+msgstr "正在更新 Nadi OS 系统代"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Please wait while the new system generation is built and activated. System input is locked until the update completes."
+msgstr "正在构建并激活新的系统代，请稍候。更新完成前已暂时锁定系统操作。"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "The new generation is ready, and a reboot is recommended for kernel/driver changes to take effect."
+msgstr "新系统代已就绪，建议重启以使内核或驱动变更完全生效。"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "The new generation has been activated across Nadi OS."
+msgstr "新系统代已在 Nadi OS 全局激活生效。"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "No permanent changes were left broken. Review the transaction log below for details."
+msgstr "未破坏原有系统配置，可查看下方事务日志排查详情。"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Reboot now"
+msgstr "立即重启"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Close"
+msgstr "关闭"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Done"
+msgstr "完成"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Managed by custom.nix"
+msgstr "由 custom.nix 手动托管"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "System locale"
+msgstr "系统语言环境"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "XWayland compatibility"
+msgstr "XWayland 兼容层"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Enable legacy X11 client translation via XWayland"
+msgstr "启用 XWayland 以支持传统 X11 图形应用"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Flatpak sandboxed apps"
+msgstr "Flatpak 沙盒应用生态"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Enable system-wide Flatpak portal integration for GUI apps"
+msgstr "启用系统级 Flatpak 与 Veyra Portal 集成"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "NVIDIA Open Kernel Driver"
+msgstr "NVIDIA 开源内核驱动"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Requires updating the boot generation and rebooting for kernel/DRM KMS switch"
+msgstr "变更需写入启动系统代并重启后生效"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Greeter mode"
+msgstr "登录管理器模式"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Veyra-Greeter DRM continuity strategy at boot"
+msgstr "开机启动时 Veyra-Greeter 的 DRM 连续渲染策略"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "System Generations & Rollback"
+msgstr "系统代与一键回滚"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "No system generations detected"
+msgstr "未检测到系统代"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Generation"
+msgstr "系统代"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Rollback"
+msgstr "回滚到此代"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Build version"
+msgstr "构建版本"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Veyra version"
+msgstr "Veyra 版本"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Open terminal"
+msgstr "打开终端"
+
+#: services/Recorder.qml
+msgid "Recording saved"
+msgstr "录屏已保存"
+
+#: services/Recorder.qml
+msgid "Screen recording failed"
+msgstr "录屏失败"
+
+#: services/Recorder.qml
+msgid "wf-recorder is not installed"
+msgstr "未安装 wf-recorder"
+
+#: services/Recorder.qml
+msgid "slurp is not installed"
+msgstr "未安装 slurp"
+
+#: services/Recorder.qml
+msgid "Recorder exited with code %1"
+msgstr "录屏进程异常退出（退出码 %1）"
+
+#: services/Wallpapers.qml
+msgid "Veyra Prism (Dark)"
+msgstr "Veyra 棱镜（深色）"
+
+#: services/Wallpapers.qml
+msgid "Veyra Prism (Light)"
+msgstr "Veyra 棱镜（浅色）"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Light wallpaper"
+msgstr "浅色壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Dark wallpaper"
+msgstr "深色壁纸"
+
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Both modes"
+msgstr "浅深通用"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "In use"
+msgstr "当前使用"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Select light mode wallpaper"
+msgstr "选择浅色模式壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Select dark mode wallpaper"
+msgstr "选择深色模式壁纸"
+
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Built-in wallpapers"
+msgstr "内置壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "All wallpapers"
+msgstr "全部壁纸"
+
+#: services/Wallpapers.qml
+#: modules/nexus/pages/WallpaperAndStyle.qml
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Light / dark wallpaper sets"
+msgstr "成套明暗壁纸"
+
+#: services/Wallpapers.qml
+msgid "Nadi"
+msgstr "Nadi"
+
+#: services/Wallpapers.qml
+msgid "Nadi (Light)"
+msgstr "Nadi（浅色）"
+
+#: services/Wallpapers.qml
+msgid "Nadi (Dark)"
+msgstr "Nadi（深色）"
+
+#: services/Wallpapers.qml
+msgid "Nadi Landscape"
+msgstr "Nadi 山海"
+
+#: services/Wallpapers.qml
+msgid "Nadi Landscape (Light)"
+msgstr "Nadi 山海（浅色）"
+
+#: services/Wallpapers.qml
+msgid "Nadi Landscape (Dark)"
+msgstr "Nadi 山海（深色）"
+
+#: services/Wallpapers.qml
+msgid "Veyra Prism"
+msgstr "Veyra 棱镜"
+
+#: services/Recorder.qml
+msgid "Recording started"
+msgstr "开始录屏"
+
+#: services/Recorder.qml
+msgid "Recording fullscreen"
+msgstr "正在录制全屏画面"
+
+#: services/Recorder.qml
+msgid "Recording fullscreen with audio"
+msgstr "正在录制全屏画面（含音频）"
+
+#: services/Recorder.qml
+msgid "Recording selected region"
+msgstr "正在录制选定区域"
+
+#: services/Recorder.qml
+msgid "Recording selected region with audio"
+msgstr "正在录制选定区域（含音频）"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "NVIDIA official nvidia-open kernel modules + proprietary userspace (RTX 20–50 / GTX 16, not nouveau); requires reboot"
+msgstr "启用 NVIDIA 官方 nvidia-open 开源内核模块 + 闭源用户态驱动（适用于 RTX 20–50 / GTX 16 系，非 nouveau）；变更需重启后生效"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Acknowledgements"
+msgstr "致谢与许可"
+
+#: modules/nexus/pages/AboutPage.qml
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Open-source licences & credits"
+msgstr "开源项目致谢与许可证"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Open-source projects and licences used in Veyra Desktop and Nadi OS"
+msgstr "查看 Veyra 桌面与 Nadi OS 所使用的开源项目及许可证列表"
+
+#: modules/nexus/pages/AboutPage.qml
+msgid "Open-source projects and licences used in Veyra Desktop"
+msgstr "查看 Veyra 桌面所使用的开源项目及许可证列表"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Nadi OS and Veyra Desktop are built upon the open-source projects below. We gratefully acknowledge every upstream maintainer and contributor."
+msgstr "Nadi OS 与 Veyra 桌面构建于以下优秀开源项目之上，谨向所有上游维护者与贡献者致谢。"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Veyra Desktop is built upon the open-source projects below. We gratefully acknowledge every upstream maintainer and contributor."
+msgstr "Veyra 桌面构建于以下优秀开源项目之上，谨向所有上游维护者与贡献者致谢。"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Own licensing: veyra-shell (GPL-3.0-only), compositor / services / apps / Prism / Nadi sysd (MIT / Apache-2.0), brand & assets (CC0-1.0)."
+msgstr "自有组件许可：veyra-shell（GPL-3.0-only），合成器 / 系统服务 / 第一方应用 / Prism / Nadi sysd（MIT / Apache-2.0），品牌标志与图标壁纸（CC0-1.0）。"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Own licensing: veyra-shell (GPL-3.0-only), compositor / services / apps / Prism (MIT / Apache-2.0), brand & assets (CC0-1.0)."
+msgstr "自有组件许可：veyra-shell（GPL-3.0-only），合成器 / 系统服务 / 第一方应用 / Prism（MIT / Apache-2.0），品牌标志与图标壁纸（CC0-1.0）。"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Filter projects or licences..."
+msgstr "筛选项目名称、用途或许可证..."
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "No matching projects"
+msgstr "未找到匹配的开源项目"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Veyra Desktop & Shell"
+msgstr "Veyra 桌面与交互外壳"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Upstream desktop shell foundation modified for Veyra"
+msgstr "作为 Veyra 外壳基础并经深度适配修改的上游桌面壳层"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "QtQuick Wayland shell runtime powering bars, drawers and Settings"
+msgstr "驱动状态栏、抽屉面板与设置界面的 QtQuick Wayland 运行时"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Cross-platform UI framework, QML, Wayland, SVG and multimedia"
+msgstr "跨平台 UI 框架，提供 QML 引擎、Wayland 集成、SVG 与多媒体能力"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Qt Wayland wlr-layer-shell integration powering Veyra Capture overlays"
+msgstr "驱动 Veyra 截图遮罩层与屏幕选区的 Qt Wayland wlr-layer-shell 集成库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Material 3 expressive polygon and shape library for QtQuick"
+msgstr "面向 QtQuick 的 Material 3 表现力多边形与动态形状库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "High-performance texture compressor used by shell image caching"
+msgstr "用于外壳图像与缩略图缓存的高性能纹理压缩库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Vector desktop application icon theme used by the launcher and shell"
+msgstr "应用启动器与桌面外壳使用的矢量应用程序图标主题包"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Variable UI typography and Material Design vector icon font"
+msgstr "界面可变字体及 Material Design 矢量图标字体"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "System sans-serif, CJK, color emoji and terminal monospace fonts"
+msgstr "系统默认无衬线、中日韩文字、彩色表情与终端等宽字体集"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Compositor & Graphics"
+msgstr "合成器与图形栈"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Rust Wayland compositor library backing veyra-compositor"
+msgstr "支撑 veyra-compositor 的 Rust Wayland 合成器核心库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Core display protocol and wlr/xdg/staging protocol extensions"
+msgstr "Wayland 核心显示协议及 wlr / xdg / staging 协议扩展"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Callback-based event loop and XCursor theme loading for the compositor"
+msgstr "驱动合成器输入与 DRM 调度的回调事件循环及 XCursor 光标加载库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "OpenGL ES, GBM, EGL, DRM/KMS and pixel compositing libraries"
+msgstr "OpenGL ES、GBM、EGL、DRM/KMS 接口及底层像素合成图形库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Input device handling and unprivileged DRM/VT session switching"
+msgstr "输入设备抽象及无特权 DRM / 虚拟终端会话管理库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Keyboard layout definitions and keymap state compilation"
+msgstr "键盘布局描述数据库与 XKB 键位状态编译库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Optional X11 compatibility layer for legacy desktop applications"
+msgstr "面向传统 X11 桌面应用的可选 Wayland 兼容层"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Services & Portals"
+msgstr "后台服务与桌面门户"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Asynchronous Rust runtime and structured diagnostics framework"
+msgstr "支撑系统服务、门户与守护进程的异步 Rust 运行时及结构化日志框架"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Pure-Rust D-Bus library backing org.veyra.Services1 and portals"
+msgstr "驱动 org.veyra.Services1 与系统门户接口的纯 Rust D-Bus 库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Structured TOML/JSON configuration serialization and IPC schemas"
+msgstr "结构化 TOML / JSON 配置序列化与 IPC 协议解析库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "CLI parsing, error handling and POSIX FFI Rust crates"
+msgstr "命令行参数解析、错误处理与 POSIX 系统接口 Rust 基础库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Sandboxed file chooser, screencast and appearance portal backends"
+msgstr "沙盒文件选择器、录屏授权与外观偏好设置桌面门户后端"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Apps, Media & Capture"
+msgstr "应用、媒体与录屏工具"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Local music player UI base and Material 3 shape definitions behind Veyra Music"
+msgstr "支撑 Veyra 音乐的本地播放器界面基础与 Material 3 几何形状定义"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Video player UI base and Flutter libmpv binding behind Veyra Video"
+msgstr "支撑 Veyra 视频的视频播放器界面基础与 Flutter libmpv 绑定层"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Application runtime, Linux Wayland host, GL dispatch and allocator for Veyra Video"
+msgstr "支撑 Veyra 视频的应用运行时、Linux Wayland 宿主、GL 调度与内存分配器"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Media playback, decoding and metadata probing engines for Music and Video"
+msgstr "为 Veyra 音乐与视频提供播放、解码及媒体元数据探测的核心引擎"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Fast, lightweight native Wayland terminal engine behind Veyra Terminal"
+msgstr "驱动 Veyra 终端的高性能原生 Wayland 终端引擎"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Preinstalled terminal text editor and distributed version control system"
+msgstr "系统预装的终端文本编辑器与分布式版本控制系统"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Audio routing, session policy and screencast video stream plumbing"
+msgstr "现代音频路由、会话策略及屏幕共享视频流管道"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Wayland screen recording over zwlr-screencopy-unstable-v1"
+msgstr "基于 zwlr-screencopy-unstable-v1 协议的 Wayland 录屏工具"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Wayland region selection, image capture and clipboard utilities"
+msgstr "Wayland 区域框选、屏幕像素捕获与系统剪贴板工具集"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Audio spectrum visualizer, beat detection and calculator backend"
+msgstr "音频频谱可视化、节拍检测与快速计算器计算引擎"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Desktop notification CLI and standard MIME/URI helpers"
+msgstr "桌面通知命令行工具与标准 MIME / URI 打开辅助工具"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "System Services & Input"
+msgstr "系统基础服务与输入法"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Modular input method framework, Chinese engines and Wayland text-input v3 support"
+msgstr "支持 Wayland text-input v3 的模块化输入法框架与中文输入引擎"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Wi-Fi, Ethernet, VPN and Bluetooth device management daemons"
+msgstr "Wi-Fi、有线网络、VPN 与蓝牙设备管理守护进程"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Privilege authorization framework and Qt agent library behind veyra-polkit-agent"
+msgstr "权限提权校验框架及驱动原生 veyra-polkit-agent 的 Qt 认证代理库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Battery telemetry, removable storage mounting and virtual filesystem trash"
+msgstr "电源电池遥测、可移动存储挂载与虚拟文件系统回收站服务"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "System power profile switching service (power-saver, balanced, performance)"
+msgstr "系统电源性能模式切换守护进程（省电、平衡、性能）"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "External monitor DDC/CI and laptop backlight brightness control utilities"
+msgstr "外接显示器 DDC/CI 协议及笔记本内建背光亮度控制工具"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Sandboxed application runtime and distribution ecosystem"
+msgstr "沙盒化桌面应用运行时与分发容器生态"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Hardware temperature and fan telemetry reader"
+msgstr "硬件温度、风扇与传感器状态读取库"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Base Operating System"
+msgstr "基础操作系统层"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Operating system kernel, DRM/KMS display stack and hardware drivers"
+msgstr "操作系统内核、DRM/KMS 显示子系统与底层硬件驱动"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Declarative atomic system builds, generations and package recipes"
+msgstr "声明式原子系统代构建、回滚管理与软件仓库配方"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Service manager, udev, logind, timedated and high-speed message bus"
+msgstr "系统与用户服务管理、udev、会话电源管理与高性能消息总线"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Minimal login greeter daemon and smooth graphical boot splash"
+msgstr "轻量登录会话管理器与无黑屏启动过渡画面"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Core system utilities, POSIX shell runtime and i18n translation toolchain"
+msgstr "核心命令行基础工具集、POSIX Shell 运行时及国际化工具链"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Filesystem, GPT partitioning, EFI system volume and UEFI boot management tools"
+msgstr "Btrfs 文件系统、GPT 分区、EFI 系统卷与 UEFI 启动项管理工具"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Installer/greeter scripting runtime and realtime audio scheduling daemon"
+msgstr "驱动安装器与登录器的脚本运行时及实时音频线程调度服务"
+
+#: modules/utilities/cards/Record.qml
+msgctxt "recorder state"
+msgid "Selecting region..."
+msgstr "正在选择区域..."
+
+#: services/Recorder.qml
+msgid "Select recording region"
+msgstr "请选择录制区域"
+
+#: services/Recorder.qml
+msgid "Drag to select an area, press Esc to cancel"
+msgstr "拖拽框选录制区域，按 Esc 取消"
+
+#: services/Recorder.qml
+msgid "No video frames were captured"
+msgstr "未捕获到任何视频帧"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Open-source web browser preinstalled on Nadi OS with native Wayland support"
+msgstr "预装于 Nadi OS 的开源网页浏览器，支持原生 Wayland"
+
+#: modules/nexus/pages/CreditsPage.qml
+msgid "Material Design 3 tonal XCursor and SVG cursor pack derived from Bibata Cursor"
+msgstr "基于 Bibata Cursor 衍生的 Material Design 3 色调 XCursor 与 SVG 光标包"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Open file manager"
+msgstr "打开文件管理器"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Toggle clipboard history"
+msgstr "切换剪贴板历史"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Region screenshot"
+msgstr "区域截图"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Fullscreen screenshot"
+msgstr "全屏截图"
+
+#: modules/clipboard/Content.qml
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#: modules/clipboard/Content.qml
+msgid "Clipboard History"
+msgstr "剪贴板历史"
+
+#: modules/clipboard/Content.qml
+msgid "Clipboard history is paused"
+msgstr "剪贴板历史记录已暂停"
+
+#: modules/clipboard/Content.qml
+msgid "Clear unpinned"
+msgstr "清空未置顶"
+
+#: modules/clipboard/Content.qml
+msgid "Clear all"
+msgstr "全部清空"
+
+#: modules/clipboard/Content.qml
+msgid "All"
+msgstr "全部"
+
+#: modules/clipboard/Content.qml
+msgid "Text"
+msgstr "文本"
+
+#: modules/clipboard/Content.qml
+msgid "Images"
+msgstr "图片"
+
+#: modules/clipboard/Content.qml
+msgid "Pinned"
+msgstr "已置顶"
+
+#: modules/clipboard/Content.qml
+msgid "Just now"
+msgstr "刚刚"
+
+#: modules/clipboard/Content.qml
+#, qt-format
+msgid "%1 min ago"
+msgstr "%1 分钟前"
+
+#: modules/clipboard/Content.qml
+#, qt-format
+msgid "%1 hr ago"
+msgstr "%1 小时前"
+
+#: modules/clipboard/Content.qml
+#, qt-format
+msgid "%1 d ago"
+msgstr "%1 天前"
+
+#: modules/clipboard/Content.qml
+msgid "Image"
+msgstr "图片"
+
+#: modules/clipboard/Content.qml
+msgid "Copied to clipboard"
+msgstr "已复制到剪贴板"
+
+#: modules/clipboard/Content.qml
+msgid "Failed copying clipboard entry"
+msgstr "写入剪贴板失败"
+
+#: modules/clipboard/Content.qml
+#, qt-format
+msgid "%1 chars"
+msgstr "%1 字符"
+
+#: modules/clipboard/Content.qml
+#, qt-format
+msgid "%1 lines"
+msgstr "%1 行"
+
+#: modules/clipboard/Content.qml
+msgid "No clipboard history yet"
+msgstr "暂无剪贴板历史记录"
+
+#: modules/clipboard/Content.qml
+msgid "No matching entries"
+msgstr "没有匹配的记录"
+
+#: modules/clipboard/Content.qml
+msgid "Copy text or images anywhere on the desktop to save them here"
+msgstr "在桌面任意位置复制文本或图片后将自动记录在此"
+
+#: modules/clipboard/Content.qml
+msgid "Try clearing your search or filter"
+msgstr "请尝试清空搜索词或切换筛选"
+
+#: modules/clipboard/Content.qml
+msgid "Search clipboard history…"
+msgstr "搜索剪贴板历史…"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Update system generation?"
+msgstr "确认更新系统代？"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Rebuild and activate a new Nadi OS system generation from /etc/nadi. Administrator authentication will be required, and system input will be locked while applying."
+msgstr "将从 /etc/nadi 重新构建并激活新的 Nadi OS 系统代。此操作需要管理员授权，并在应用期间锁定桌面输入。"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "System daemon (org.nadios.System1) is currently unavailable."
+msgstr "系统配置守护进程（org.nadios.System1）当前不可用。"
+
+#: modules/sysupdate/SystemUpdateOverlay.qml
+msgid "Update now"
+msgstr "立即更新"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Enable Num Lock by default"
+msgstr "默认开启数字键盘"
+
+#: modules/nexus/pages/InputPage.qml
+msgid "Keep numeric keypad active from the login screen through the desktop session"
+msgstr "从登录界面到桌面会话默认开启数字小键盘"
+
+#: services/Wallpapers.qml
+msgid "Set name is required"
+msgstr "请输入壁纸套装名称"
+
+#: services/Wallpapers.qml
+msgid "Light image is required"
+msgstr "请选择浅色模式壁纸"
+
+#: services/Wallpapers.qml
+msgid "Dark image is required"
+msgstr "请选择深色模式壁纸"
+
+#: services/Wallpapers.qml
+msgid "Wallpapers directory is unavailable"
+msgstr "壁纸目录不可用"
+
+#: services/Wallpapers.qml
+msgid "Failed to save wallpaper set: %1"
+msgstr "保存壁纸套装失败：%1"
+
+#: services/Wallpapers.qml
+msgid "Refusing to remove files outside %1"
+msgstr "已拒绝删除 %1 目录之外的文件"
+
+#: services/Wallpapers.qml
+msgid "Failed to remove wallpaper set: %1"
+msgstr "删除壁纸套装失败：%1"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Select light image"
+msgstr "选择浅色壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Select dark image"
+msgstr "选择深色壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Add set"
+msgstr "添加套装"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Custom light / dark sets are saved in %1"
+msgstr "自定义明暗壁纸套装将保存至 %1"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Set name"
+msgstr "套装名称"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Light image"
+msgstr "浅色壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Dark image"
+msgstr "深色壁纸"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Save & apply"
+msgstr "保存并应用"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "User"
+msgstr "自定义"
+
+#: modules/nexus/pages/WallpaperAndStyle.qml
+msgid "Confirm delete"
+msgstr "确认删除"
+
+#: modules/sidebar/NotifDock.qml
+msgid "Notification center"
+msgstr "通知中心"
+
+#: modules/nexus/PageRegistry.qml
+#: modules/nexus/pages/LinkPage.qml
+msgid "Link to Nadi OS"
+msgstr "连接到 Nadi OS"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Cross-device clipboard, file transfer & pairing"
+msgstr "跨设备剪贴板、文件传输与配对"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Android (Root)"
+msgstr "Android（Root）"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Transferring"
+msgstr "传输中"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Completed"
+msgstr "已完成"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Failed"
+msgstr "失败"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Cancelled"
+msgstr "已取消"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Send file to %1"
+msgstr "发送文件到 %1"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Select file to send"
+msgstr "选择要发送的文件"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Service & Device Identity"
+msgstr "服务状态与本机标识"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Link daemon"
+msgstr "互联守护进程"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Connected (org.nadios.Link1)"
+msgstr "已连接 (org.nadios.Link1)"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Fingerprint"
+msgstr "指纹"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "mTLS cross-device discovery, clipboard & file transfer daemon"
+msgstr "基于 mTLS 的局域网设备发现、剪贴板与文件传输守护进程"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Enable Link to Nadi OS"
+msgstr "启用连接到 Nadi OS"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Advertise this PC on the local network and accept paired transfers"
+msgstr "在局域网广播本机并接收已配对设备的文件与剪贴板"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Pause clipboard sync"
+msgstr "暂停剪贴板同步"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Temporarily stop sending or applying remote clipboard updates"
+msgstr "临时停止发送或写入远程剪贴板更新"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Device name"
+msgstr "设备名称"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Download folder"
+msgstr "接收文件保存目录"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Open folder"
+msgstr "打开文件夹"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Pair Device"
+msgstr "配对设备"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "No QR"
+msgstr "无二维码"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Offline"
+msgstr "离线"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Scan QR code from Nadi Link on Android"
+msgstr "在 Android 端「连接到 Nadi OS」中扫描此二维码"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "LAN address"
+msgstr "局域网地址"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Listening port"
+msgstr "监听端口"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Verify the 6-digit SAS code on both screens before approving."
+msgstr "批准前请确认两端屏幕显示的 6 位安全校验码一致。"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Peer IP address (e.g. 192.168.1.42)"
+msgstr "对端 IP 地址（例如 192.168.1.42）"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Port"
+msgstr "端口"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Pair"
+msgstr "配对"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Pairing Requests"
+msgstr "配对请求"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Reject"
+msgstr "拒绝"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Approve"
+msgstr "同意配对"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Nearby Devices"
+msgstr "附近设备"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Rescan"
+msgstr "重新扫描"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "No nearby unpaired devices"
+msgstr "未发现附近的未配对设备"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Listening"
+msgstr "监听中"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Ensure both devices are on the same LAN or pair via IP above."
+msgstr "请确保两台设备在同一局域网内，或通过上方 IP 手动配对。"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Paired Devices"
+msgstr "已配对设备"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "No paired devices yet"
+msgstr "暂无已配对设备"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Scan the QR code above or click Pair on a nearby device."
+msgstr "扫描上方二维码，或在附近设备列表中点击配对。"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "No IP"
+msgstr "无 IP"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Online"
+msgstr "在线"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Send File"
+msgstr "发送文件"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Unpair"
+msgstr "取消配对"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Clipboard sync with this device"
+msgstr "与此设备同步剪贴板"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Remote root shell command (e.g. id)"
+msgstr "远程 Root Shell 指令（例如 id）"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Running…"
+msgstr "执行中…"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Run"
+msgstr "执行"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Recent Transfers"
+msgstr "近期传输记录"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Clear history"
+msgstr "清空记录"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "No file transfers yet"
+msgstr "暂无文件传输记录"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "Send files from here or right-click any file in Files → Send to Device…"
+msgstr "可在此点击发送文件，或在「文件」中右键任意文件 → 发送到设备…"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "To"
+msgstr "发送至"
+
+#: modules/nexus/pages/LinkPage.qml
+msgid "From"
+msgstr "来自"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Toggle Link to Nadi OS"
+msgstr "开关连接到 Nadi OS"
+
+#: modules/bar/popouts/NadiLinkPopout.qml
+msgid "No devices connected"
+msgstr "暂无已连接设备"
+
+#: modules/bar/popouts/NadiLinkPopout.qml
+msgid "Service unavailable"
+msgstr "服务不可用"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Move window to next display"
+msgstr "将窗口移至下一显示器"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "0° (Normal)"
+msgstr "0°（横向）"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "90° (Clockwise)"
+msgstr "90°（顺时针）"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "180° (Inverted)"
+msgstr "180°（上下翻转）"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "270° (Counter-clockwise)"
+msgstr "270°（逆时针）"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Keep these display settings?"
+msgstr "是否保留当前显示设置？"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Reverting to previous layout in %1s (press Esc to revert now)"
+msgstr "将在 %1 秒后自动恢复先前布局（按 Esc 立即恢复）"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Revert now"
+msgstr "立即恢复"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Keep changes"
+msgstr "保留更改"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Display arrangement"
+msgstr "显示器排列"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Side-by-side"
+msgstr "水平并排"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Stacked"
+msgstr "垂直堆叠"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Unsaved display layout changes"
+msgstr "有未应用的显示器布局更改"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Discard"
+msgstr "放弃"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Apply changes"
+msgstr "应用更改"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Failed to apply display configuration"
+msgstr "应用显示配置失败"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Display settings"
+msgstr "显示器设置"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Enable display"
+msgstr "启用显示器"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Turn this output on or off (at least one display must remain active)"
+msgstr "开启或关闭此显示输出（至少需保留一个活动显示器）"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Cannot disable the only active display"
+msgstr "无法关闭唯一处于启用状态的显示器"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Resolution & refresh rate"
+msgstr "分辨率与刷新率"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Rotation"
+msgstr "屏幕方向"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Logical screen orientation (0°, 90°, 180°, 270°)"
+msgstr "逻辑屏幕旋转方向（0°、90°、180°、270°）"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Scale"
+msgstr "缩放倍率"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Logical UI scale for this display"
+msgstr "此显示器的逻辑界面缩放倍率"
+
+#: modules/nexus/pages/DisplayPage.qml
+msgid "Prism mode"
+msgstr "Prism 渲染模式"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Remote Desktop"
+msgstr "远程桌面"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Native virtual display & remote access (in development)"
+msgstr "原生虚拟屏幕与远程桌面（开发中）"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "In Development"
+msgstr "开发中"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Native remote desktop streaming is currently under development. Native dynamic virtual displays are already built into Veyra compositor."
+msgstr "Nadi OS 原生远程桌面功能正在开发中。Veyra 合成器已内置可调分辨率的原生虚拟屏幕能力，后续将接入自研远程桌面协议。"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Capabilities"
+msgstr "已就绪底座"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Virtual display engine"
+msgstr "原生虚拟屏幕引擎"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Ready"
+msgstr "已就绪"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Dynamic resolution, refresh rate, Prism HiDPI scaling, exclusive physical display blanking, and zero-copy DMABUF frame export"
+msgstr "支持动态分辨率、刷新率、Prism 缩放、独占物理息屏及零拷贝 DMABUF 帧导出"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Linyaps sandboxed apps"
+msgstr "如意玲珑（Linyaps）沙盒应用"
+
+#: modules/nexus/pages/NadiPage.qml
+msgid "Enable system-wide Linyaps (Linglong) sandboxed desktop applications"
+msgstr "启用系统级如意玲珑（Linyaps）沙盒桌面应用支持"

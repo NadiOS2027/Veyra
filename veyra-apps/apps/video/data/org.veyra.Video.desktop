@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Videos
+Name[zh_CN]=视频
+GenericName=Local Video Player
+GenericName[zh_CN]=本地视频播放器
+Comment=Play local video files and manage your video library
+Comment[zh_CN]=播放本地视频与管理影片媒体库
+Exec=veyra-video %U
+Icon=org.veyra.Video
+Terminal=false
+Categories=AudioVideo;Video;Player;GTK;
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/ogg;video/x-flv;video/x-ms-wmv;video/mp2t;video/3gpp;
+StartupNotify=true
+StartupWMClass=org.veyra.Video
+SingleMainWindow=false

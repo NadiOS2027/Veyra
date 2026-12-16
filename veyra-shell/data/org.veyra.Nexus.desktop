@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[zh_CN]=设置
+Comment=Configure desktop, appearance, hardware, and system settings
+Comment[zh_CN]=配置桌面、外观、硬件与系统设置
+Icon=org.veyra.Settings
+Exec=veyra-open-settings
+Terminal=false
+Categories=Settings;DesktopSettings;System;
+Keywords=settings;preferences;nexus;display;prism;nadi;network;bluetooth;audio;设置;系统设置;显示;网络;蓝牙;外观;
+StartupNotify=false
+DBusActivatable=false

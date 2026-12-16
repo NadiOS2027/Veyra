@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Nadi Play
+Name[zh_CN]=Nadi Play
+GenericName=App Store
+GenericName[zh_CN]=应用商店
+Comment=Discover, install, and manage Flatpak and Linyaps apps on Nadi OS
+Comment[zh_CN]=探索、安装并管理 Nadi OS 上的 Flatpak 与如意玲珑应用
+Icon=software-store
+Exec=nadi-play %U
+Terminal=false
+Categories=System;PackageManager;Qt;
+Keywords=store;play;appstore;software;flatpak;flathub;linyaps;linglong;install;update;应用商店;软件商店;商店;玲珑;
+StartupNotify=true
+StartupWMClass=org.nadios.Play
+DBusActivatable=false

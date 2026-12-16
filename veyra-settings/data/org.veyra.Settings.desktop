@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Veyra Settings
+Name[zh_CN]=Veyra 设置
+Comment=Configure Veyra Desktop display, input, appearance, and services
+Comment[zh_CN]=配置 Veyra 桌面显示、输入法、外观与系统服务
+Icon=org.veyra.Settings
+Exec=veyra-settings
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;
+Keywords=settings;preferences;display;prism;veyra;设置;显示;外观;
+StartupNotify=true
+DBusActivatable=false
+NoDisplay=true

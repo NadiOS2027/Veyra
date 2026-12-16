@@ -1,0 +1,27 @@
+Veyra Video (`veyra-video`)
+===========================
+
+This application is adapted for Veyra Desktop / Nadi OS from:
+
+1. Playboy (https://github.com/Playboy-Player/Playboy)
+   Copyright (c) Playboy contributors
+   Licensed under the Apache License, Version 2.0 (see `LICENSE`).
+   Modifications in this tree:
+   - Removed all online services and network dependencies (update checks,
+     network stream URLs, Whisper model downloads / inference, external
+     contributor/GitHub web links).
+   - Replaced desktop window/file-picker plugins with a native Wayland
+     GTK3 / XDG Desktop Portal / org.veyra.Services1 integration bridge.
+   - Integrated Veyra Monet dynamic colors, system light/dark theme mode,
+     and live system language synchronization (`shell.language`), plus
+     complete English/Simplified Chinese localization.
+
+2. media_kit / media_cat (https://github.com/Playboy-Player/media_cat,
+   derived from https://github.com/media-kit/media-kit)
+   Copyright (c) 2021 & onwards Hitesh Kumar Saini <saini123hitesh@gmail.com>
+   and Playboy-Player/media_cat contributors.
+   Licensed under the MIT License (see `licenses/media_kit-LICENSE`).
+   Modification in this tree:
+   - Configured `media_kit_libs_linux/linux/CMakeLists.txt` to link against
+     the system `libmimalloc.so` instead of downloading mimalloc sources
+     during offline builds.

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Veyra Viewer
+Name[zh_CN]=Veyra 图像查看器
+Comment=View images, inspect EXIF, and set desktop wallpaper on Veyra
+Comment[zh_CN]=查看图片、检查 EXIF 信息并一键设为 Veyra 桌面壁纸
+Icon=org.veyra.Viewer
+Exec=veyra-viewer %U
+Terminal=false
+Categories=Graphics;Viewer;2DGraphics;
+MimeType=image/png;image/jpeg;image/webp;image/bmp;image/gif;image/svg+xml;image/avif;
+Keywords=image;photo;picture;viewer;exif;wallpaper;veyra;图片;图像;看图;壁纸;
+StartupNotify=true

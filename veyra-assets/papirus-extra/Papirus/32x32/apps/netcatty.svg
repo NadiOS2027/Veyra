@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 48 48" version="1.1">
+ <defs>
+  <linearGradient id="screen" x2="0" y2="1">
+   <stop offset="0" stop-color="#395975"/>
+   <stop offset="1" stop-color="#192f45"/>
+  </linearGradient>
+  <linearGradient id="brass" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffdc7d"/>
+   <stop offset="1" stop-color="#dc912e"/>
+  </linearGradient>
+ </defs>
+ <path opacity="0.25" transform="translate(0 1.5)" d="M 8,7 H 40 A 4,4 0 0 1 44,11 V 34 A 4,4 0 0 1 40,38 H 8 A 4,4 0 0 1 4,34 V 11 A 4,4 0 0 1 8,7 Z"/>
+ <path fill="url(#screen)" d="M 8,7 H 40 A 4,4 0 0 1 44,11 V 34 A 4,4 0 0 1 40,38 H 8 A 4,4 0 0 1 4,34 V 11 A 4,4 0 0 1 8,7 Z"/>
+ <path fill="#ffffff" opacity="0.18" d="M 8,7 H 40 A 4,4 0 0 1 44,11 V 12 A 4,4 0 0 0 40,8 H 8 A 4,4 0 0 0 4,12 V 11 A 4,4 0 0 1 8,7 Z"/>
+ <path fill="#9ef3ce" d="M 11,16 L 14,13 L 22,21 L 14,29 L 11,26 L 16,21 Z M 23,25 H 31 V 29 H 23 Z"/>
+ <path opacity="0.27" fill-rule="evenodd" transform="translate(0 1.5)" d="M 35,25 A 6,6 0 0 1 39,35.5 L 39,39 H 35 V 43 H 30 V 35 L 31,34 A 6,6 0 0 1 35,25 Z M 35,28 A 2,2 0 1 0 35,32 2,2 0 0 0 35,28 Z"/>
+ <path fill="url(#brass)" fill-rule="evenodd" d="M 35,25 A 6,6 0 0 1 39,35.5 L 39,39 H 35 V 43 H 30 V 35 L 31,34 A 6,6 0 0 1 35,25 Z M 35,28 A 2,2 0 1 0 35,32 2,2 0 0 0 35,28 Z"/>
+</svg>

@@ -1,0 +1,15 @@
+[Unit]
+Description=Veyra Configuration Authority and System Adapter Daemon
+PartOf=veyra-session.target
+Requisite=veyra-compositor.service
+After=veyra-compositor.service
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/veyra-services
+Restart=on-failure
+RestartSec=1s
+StartLimitBurst=5
+StartLimitIntervalSec=60
+TimeoutStartSec=15s
+TimeoutStopSec=5s

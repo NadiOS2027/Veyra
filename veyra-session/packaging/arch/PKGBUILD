@@ -1,0 +1,148 @@
+# Arch Linux split package recipe for Veyra Desktop (Phase 7 M7.1).
+# Isolates GPL-3.0-or-later `veyra-shell` from non-GPL components (ADR-012 / ADR-017).
+
+pkgbase=veyra-desktop
+pkgname=(veyra-core veyra-shell veyra-apps veyra-assets)
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Veyra Wayland Desktop Environment, Prism compositor, services, portal, shell, and apps'
+arch=('x86_64')
+url='https://nadios.org/veyra'
+license=('MIT' 'GPL-3.0-or-later' 'CC0-1.0')
+makedepends=(
+    'cargo'
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'qt6-base'
+    'qt6-declarative'
+    'qt6-svg'
+    'wayland-protocols'
+)
+
+_veyra_root="${VEYRA_ROOT:-${PWD}/../..}"
+
+build() {
+    for rmod in veyra-compositor veyra-services veyra-session veyra-portal; do
+        (cd "${_veyra_root}/${rmod}" && cargo build --release --offline --locked)
+    done
+
+    cmake -S "${_veyra_root}/veyra-ui" -B "${srcdir}/build-ui" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib
+    cmake --build "${srcdir}/build-ui"
+
+    cmake -S "${_veyra_root}/veyra-assets" -B "${srcdir}/build-assets" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "${srcdir}/build-assets"
+
+    cmake -S "${_veyra_root}/veyra-settings" -B "${srcdir}/build-settings" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "${srcdir}/build-settings"
+
+    cmake -S "${_veyra_root}/veyra-apps" -B "${srcdir}/build-apps" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "${srcdir}/build-apps"
+
+    cmake -S "${_veyra_root}/veyra-shell" -B "${srcdir}/build-shell" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DINSTALL_LIBDIR=lib/caelestia \
+        -DINSTALL_QMLDIR=lib/qt6/qml \
+        -DINSTALL_QSCONFDIR=/etc/xdg/quickshell/caelestia \
+        -DENABLE_MODULES='extras;plugin;shell'
+    cmake --build "${srcdir}/build-shell"
+
+    cmake -S "${_veyra_root}/veyra-portal/helpers/screencast" -B "${srcdir}/build-screencast" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib
+    cmake --build "${srcdir}/build-screencast"
+}
+
+package_veyra-core() {
+    pkgdesc='Veyra compositor, configuration daemon, session supervisor, portal backend, UI kit, and settings'
+    license=('MIT' 'Apache-2.0')
+    depends=(
+        'libinput'
+        'seatd'
+        'mesa'
+        'qt6-base'
+        'qt6-declarative'
+        'fcitx5'
+        'grim'
+        'slurp'
+        'pipewire'
+        'xdg-desktop-portal'
+        'veyra-assets'
+    )
+
+    install -Dm755 "${_veyra_root}/veyra-compositor/target/release/veyra-compositor" \
+        "${pkgdir}/usr/bin/veyra-compositor"
+    install -Dm755 "${_veyra_root}/veyra-services/target/release/veyra-services" \
+        "${pkgdir}/usr/bin/veyra-services"
+    install -Dm755 "${_veyra_root}/veyra-session/target/release/veyra-session" \
+        "${pkgdir}/usr/bin/veyra-session"
+    install -Dm755 "${_veyra_root}/veyra-portal/target/release/xdg-desktop-portal-veyra" \
+        "${pkgdir}/usr/lib/xdg-desktop-portal-veyra"
+
+    install -Dm644 "${_veyra_root}/veyra-session/data/veyra.desktop" \
+        "${pkgdir}/usr/share/wayland-sessions/veyra.desktop"
+    for unit in "${_veyra_root}"/veyra-session/systemd/*; do
+        install -Dm644 "${unit}" "${pkgdir}/usr/lib/systemd/user/$(basename -- "${unit}")"
+    done
+
+    for helper in veyra-consent-dialog veyra-file-chooser; do
+        install -Dm755 "${_veyra_root}/veyra-portal/helpers/${helper}" \
+            "${pkgdir}/usr/lib/veyra-portal/${helper}"
+    done
+    for qml_helper in consent_dialog.qml file_chooser.qml; do
+        install -Dm644 "${_veyra_root}/veyra-portal/helpers/${qml_helper}" \
+            "${pkgdir}/usr/lib/veyra-portal/${qml_helper}"
+    done
+    install -Dm644 "${_veyra_root}/veyra-portal/data/veyra.portal" \
+        "${pkgdir}/usr/share/xdg-desktop-portal/portals/veyra.portal"
+    install -Dm644 "${_veyra_root}/veyra-portal/data/veyra-portals.conf" \
+        "${pkgdir}/usr/share/xdg-desktop-portal/veyra-portals.conf"
+    install -Dm644 "${_veyra_root}/veyra-portal/data/org.freedesktop.impl.portal.desktop.veyra.service" \
+        "${pkgdir}/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.veyra.service"
+    install -Dm644 "${_veyra_root}/veyra-portal/systemd/xdg-desktop-portal-veyra.service" \
+        "${pkgdir}/usr/lib/systemd/user/xdg-desktop-portal-veyra.service"
+
+    DESTDIR="${pkgdir}" cmake --install "${srcdir}/build-ui" --prefix /usr
+    DESTDIR="${pkgdir}" cmake --install "${srcdir}/build-settings" --prefix /usr
+    DESTDIR="${pkgdir}" cmake --install "${srcdir}/build-screencast" --prefix /usr
+}
+
+package_veyra-shell() {
+    pkgdesc='Out-of-process GPL-3.0 Veyra Desktop shell derived from caelestia-shell'
+    license=('GPL-3.0-or-later')
+    depends=('quickshell' 'qt6-base' 'qt6-declarative' 'veyra-core' 'veyra-assets')
+
+    DESTDIR="${pkgdir}" cmake --install "${srcdir}/build-shell" --prefix /usr
+    install -Dm755 "${_veyra_root}/veyra-session/packaging/veyra-shell-launcher.sh" \
+        "${pkgdir}/usr/bin/veyra-shell"
+    install -Dm644 "${_veyra_root}/veyra-shell/LICENSE" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 "${_veyra_root}/veyra-shell/NOTICE" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
+}
+
+package_veyra-apps() {
+    pkgdesc='Clean-room Qt 6 / Veyra.UI desktop utilities (Files, Viewer, Capture)'
+    license=('MIT' 'Apache-2.0')
+    depends=('veyra-core' 'veyra-assets' 'qt6-base' 'qt6-declarative' 'qt6-svg')
+
+    DESTDIR="${pkgdir}" cmake --install "${srcdir}/build-apps" --prefix /usr
+}
+
+package_veyra-assets() {
+    pkgdesc='CC0-1.0 icons, logo, and 4K dark/light Prism wallpapers for Veyra Desktop'
+    license=('CC0-1.0')
+
+    DESTDIR="${pkgdir}" cmake --install "${srcdir}/build-assets" --prefix /usr
+}

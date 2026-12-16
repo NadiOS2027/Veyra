@@ -1,0 +1,6 @@
+[Unit]
+Description=Veyra Wayland Desktop Session Target
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target
+Wants=veyra-compositor.service veyra-services.service veyra-shell.service veyra-fcitx5.service

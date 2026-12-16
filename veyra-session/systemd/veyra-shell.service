@@ -1,0 +1,14 @@
+[Unit]
+Description=Veyra Desktop Shell (Out-of-process GPL-3.0 Wayland Client)
+PartOf=veyra-session.target
+Requisite=veyra-compositor.service
+After=veyra-compositor.service veyra-services.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/veyra-shell
+Restart=on-failure
+RestartSec=1s
+StartLimitBurst=5
+StartLimitIntervalSec=60
+TimeoutStopSec=5s

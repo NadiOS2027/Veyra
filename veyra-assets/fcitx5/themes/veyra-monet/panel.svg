@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <filter id="panelShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.2"/>
+      <feOffset dx="0" dy="2"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.34"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect x="8.5" y="6.5" width="47" height="47" rx="13.5" ry="13.5" fill="#000000" filter="url(#panelShadow)"/>
+  <rect x="8.5" y="6.5" width="47" height="47" rx="13.5" ry="13.5" fill="#31282a" fill-opacity="0.96" stroke="#514347" stroke-opacity="0.88" stroke-width="1"/>
+</svg>

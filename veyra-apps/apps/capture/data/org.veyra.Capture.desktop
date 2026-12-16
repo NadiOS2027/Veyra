@@ -1,0 +1,25 @@
+[Desktop Entry]
+Type=Application
+Name=Capture
+Name[zh_CN]=截图
+GenericName=Screenshot & Annotation
+GenericName[zh_CN]=截图与标注
+Comment=Instant Wayland region capture, annotation, and desktop pinning
+Comment[zh_CN]=即时区域截图、画笔批注与桌面贴图工具
+Exec=veyra-capture
+Icon=org.veyra.Capture
+Terminal=false
+Categories=Utility;Graphics;
+StartupNotify=true
+X-GNOME-UsesNotifications=true
+Actions=Region;Fullscreen;
+
+[Desktop Action Region]
+Name=Region Capture
+Name[zh_CN]=区域截图
+Exec=veyra-capture --region
+
+[Desktop Action Fullscreen]
+Name=Fullscreen Capture
+Name[zh_CN]=全屏截图
+Exec=veyra-capture --fullscreen

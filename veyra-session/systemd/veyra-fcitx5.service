@@ -1,0 +1,16 @@
+[Unit]
+Description=Fcitx5 Wayland Input Method Engine for Veyra
+PartOf=veyra-session.target
+Requisite=veyra-compositor.service
+After=veyra-compositor.service veyra-services.service
+
+[Service]
+Type=simple
+Environment=XMODIFIERS=@im=fcitx
+Environment="QT_IM_MODULES=wayland;fcitx;ibus"
+ExecStart=/usr/bin/fcitx5 -D -r
+Restart=on-failure
+RestartSec=1s
+StartLimitBurst=5
+StartLimitIntervalSec=60
+TimeoutStopSec=5s

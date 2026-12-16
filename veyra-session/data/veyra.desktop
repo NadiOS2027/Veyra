@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Veyra
+Comment=Veyra Wayland Desktop Session
+Exec=veyra-session
+Type=Application
+DesktopNames=Veyra
