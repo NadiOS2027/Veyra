@@ -17,18 +17,27 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@main
         with:
           extra-conf: |
-            extra-substituters = https://cache.garnix.io
-            extra-trusted-public-keys = cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g=
+            extra-substituters = https://nadios.cachix.org
+            extra-trusted-public-keys = nadios.cachix.org-1:eCTV3wz0gKzJ8rsEp0Hd6UvzoBgi05co8cG5Hq0xB8o=
 
       - name: Setup Magic Nix Cache
         uses: DeterminateSystems/magic-nix-cache-action@main
 
+      - name: Setup Cachix (nadios)
+        uses: cachix/cachix-action@v18
+        with:
+          name: nadios
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+          skipPush: true
+
       - name: Check Flake Evaluation
         run: nix flake show --no-write-lock-file
 
-      - name: Build Core Clean-Room Packages
+      - name: Build Veyra Packages & Push Outputs to Cachix
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
         run: |
-          nix build --no-link --no-write-lock-file \
+          CORE_PATHS="$(nix build --no-link --print-out-paths --no-write-lock-file \
             .#veyra-assets \
             .#veyra-ui \
             .#veyra-compositor \
@@ -37,7 +46,9 @@ jobs:
             .#veyra-portal \
             .#veyra-link \
             .#veyra-settings \
-            .#veyra-apps
-
-      - name: Build Out-of-Process Shell
-        run: nix build --no-link --no-write-lock-file .#veyra-shell
+            .#veyra-apps \
+            .#veyra-papirus-icon-theme)"
+          SHELL_PATH="$(nix build --no-link --print-out-paths --no-write-lock-file .#veyra-shell)"
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && [ -n "${CACHIX_AUTH_TOKEN:-}" ]; then
+            printf '%s\n%s\n' "$CORE_PATHS" "$SHELL_PATH" | xargs cachix push nadios
+          fi

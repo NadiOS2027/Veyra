@@ -5826,8 +5826,8 @@ msgid "Update channel"
 msgstr "更新通道"
 
 #: modules/nexus/pages/NadiPage.qml
-msgid "Source channel used when updating Nadi OS declarations and binaries (Garnix binary cache)"
-msgstr "更新 Nadi OS 系统声明与预编译二进制（Garnix 缓存）所使用的分支通道"
+msgid "Source channel used when updating Nadi OS declarations and binaries (Cachix binary cache)"
+msgstr "更新 Nadi OS 系统声明与预编译二进制（Cachix 缓存）所使用的分支通道"
 
 #: modules/nexus/pages/NadiPage.qml
 msgid "Stable (Releases)"

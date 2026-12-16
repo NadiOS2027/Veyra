@@ -127,7 +127,7 @@ PageBase {
             first: true
             menuOnTop: true
             label: Tr.tr("Update channel")
-            subtext: root.rowSubtext("otaChannel", Tr.tr("Source channel used when updating Nadi OS declarations and binaries (Garnix binary cache)"))
+            subtext: root.rowSubtext("otaChannel", Tr.tr("Source channel used when updating Nadi OS declarations and binaries (Cachix binary cache)"))
             menuItems: root.otaChannelItems
             disabled: !NadiSystem.available || NadiSystem.busy || NadiSystem.isOverridden("otaChannel")
             onSelected: item => {
