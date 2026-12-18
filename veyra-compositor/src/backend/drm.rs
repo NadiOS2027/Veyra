@@ -1883,9 +1883,7 @@ fn fulfill_pending_dmabuf_screencopies_drm(drm: &mut DrmBackendState, state: &mu
             continue;
         }
         let out_name = req.output.name();
-        let lock_blocked = state.is_session_locked()
-            && !(state.allow_remote_lock_screen && state.virtual_outputs.contains(&out_name));
-        if lock_blocked {
+        if crate::wayland::screencopy::is_screencopy_lock_blocked(state, &out_name) {
             req.frame.failed();
             continue;
         }

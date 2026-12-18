@@ -37,6 +37,7 @@ use smithay::{
         wayland_protocols_wlr::{
             export_dmabuf::v1::server::zwlr_export_dmabuf_manager_v1::ZwlrExportDmabufManagerV1,
             screencopy::v1::server::zwlr_screencopy_manager_v1::ZwlrScreencopyManagerV1,
+            virtual_pointer::v1::server::zwlr_virtual_pointer_manager_v1::ZwlrVirtualPointerManagerV1,
         },
         wayland_server::{
             Display, DisplayHandle, ListeningSocket, Resource,
@@ -317,6 +318,7 @@ pub struct VeyraState {
     pub text_input_manager_state: TextInputManagerState,
     pub input_method_manager_state: InputMethodManagerState,
     pub virtual_keyboard_manager_state: VirtualKeyboardManagerState,
+    pub virtual_pointer_global: GlobalId,
     pub screencopy_global: GlobalId,
     pub pending_screencopies: Vec<PendingScreencopy>,
     pub export_dmabuf_global: GlobalId,
@@ -414,6 +416,8 @@ impl VeyraState {
             InputMethodManagerState::new::<Self, _>(&display_handle, |_| true);
         let virtual_keyboard_manager_state =
             VirtualKeyboardManagerState::new::<Self, _>(&display_handle, |_| true);
+        let virtual_pointer_global =
+            display_handle.create_global::<Self, ZwlrVirtualPointerManagerV1, _>(2, ());
         let screencopy_global =
             display_handle.create_global::<Self, ZwlrScreencopyManagerV1, _>(3, ());
         let export_dmabuf_global =
@@ -517,6 +521,7 @@ impl VeyraState {
             text_input_manager_state,
             input_method_manager_state,
             virtual_keyboard_manager_state,
+            virtual_pointer_global,
             screencopy_global,
             pending_screencopies: Vec::new(),
             export_dmabuf_global,
@@ -760,16 +765,13 @@ impl VeyraState {
     /// Non-floating windows stay strictly bound to their owning output so wide tiled columns
     /// cannot inherit an adjacent display's DPI; floating windows use geometric overlap.
     pub fn outputs_for_window(&self, window: &Window) -> Vec<Output> {
-        let owner = self
-            .layout
-            .output_name_for_window(window)
-            .and_then(|name| {
-                self.layout
-                    .space()
-                    .outputs()
-                    .find(|o| o.name() == name)
-                    .cloned()
-            });
+        let owner = self.layout.output_name_for_window(window).and_then(|name| {
+            self.layout
+                .space()
+                .outputs()
+                .find(|o| o.name() == name)
+                .cloned()
+        });
         if self.layout.window_layer(window) != Some(WindowLayer::Floating)
             && let Some(owner_out) = owner
         {
@@ -1781,10 +1783,9 @@ impl VeyraState {
                 ResizeEdge::Left | ResizeEdge::TopLeft | ResizeEdge::BottomLeft => {
                     (crate::grabs::ResizeMode::TiledHorizontal, ResizeEdge::Left)
                 }
-                ResizeEdge::Right | ResizeEdge::TopRight | ResizeEdge::BottomRight => (
-                    crate::grabs::ResizeMode::TiledHorizontal,
-                    ResizeEdge::Right,
-                ),
+                ResizeEdge::Right | ResizeEdge::TopRight | ResizeEdge::BottomRight => {
+                    (crate::grabs::ResizeMode::TiledHorizontal, ResizeEdge::Right)
+                }
                 _ => return false,
             },
             WindowLayer::Maximized | WindowLayer::Fullscreen => return false,
@@ -2086,12 +2087,7 @@ impl VeyraState {
             return Err("empty_outputs");
         }
 
-        let mapped_names: Vec<String> = self
-            .layout
-            .space()
-            .outputs()
-            .map(Output::name)
-            .collect();
+        let mapped_names: Vec<String> = self.layout.space().outputs().map(Output::name).collect();
 
         let is_known_output = |name: &str| {
             self.connector_infos.contains_key(name)
@@ -2367,11 +2363,7 @@ impl VeyraState {
             let candidate = format!("VIRTUAL-{idx}");
             let used = self.virtual_outputs.contains(&candidate)
                 || self.connector_infos.contains_key(&candidate)
-                || self
-                    .layout
-                    .space()
-                    .outputs()
-                    .any(|o| o.name() == candidate);
+                || self.layout.space().outputs().any(|o| o.name() == candidate);
             if !used {
                 return candidate;
             }
@@ -3548,9 +3540,12 @@ fn resolve_user_config_path() -> Option<PathBuf> {
     {
         return Some(PathBuf::from(xdg).join("veyra").join("config.toml"));
     }
-    std::env::var_os("HOME")
-        .filter(|h| !h.is_empty())
-        .map(|h| PathBuf::from(h).join(".config").join("veyra").join("config.toml"))
+    std::env::var_os("HOME").filter(|h| !h.is_empty()).map(|h| {
+        PathBuf::from(h)
+            .join(".config")
+            .join("veyra")
+            .join("config.toml")
+    })
 }
 
 /// Resolve startup Num Lock policy across greeter and desktop sessions.

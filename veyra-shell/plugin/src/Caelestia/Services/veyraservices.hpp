@@ -40,6 +40,9 @@ public:
     Q_INVOKABLE QVariantMap previewDisplayConfig(const QVariantMap& patch);
     Q_INVOKABLE bool confirmDisplayConfig(const QString& token = {});
     Q_INVOKABLE bool revertDisplayConfig();
+    Q_INVOKABLE QVariantMap createVirtualOutput(const QString& name, int width, int height, int refreshMhz, double scale, bool exclusive);
+    Q_INVOKABLE QVariantMap destroyVirtualOutput(const QString& name);
+    Q_INVOKABLE QVariantMap setRemoteConfig(int physicalDpmsOff, int allowLockScreen);
     Q_INVOKABLE bool openSettings(const QString& page = {});
     Q_INVOKABLE QString queryDefaultApp(const QString& mimeType) const;
     Q_INVOKABLE QVariantMap queryDefaultApps(const QStringList& mimeTypes) const;
@@ -79,6 +82,7 @@ private:
     void setClipboardHistory(const QVariantList& next);
     void setSystemTimezoneValue(const QString& tz);
     void reloadFcitx5ClassicUi() const;
+    QVariantMap callSystemMethod(const QString& method, const QVariantList& args);
 
     bool m_available = false;
     bool m_fcitx5ThemeSynced = false;

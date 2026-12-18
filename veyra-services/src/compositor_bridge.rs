@@ -58,6 +58,10 @@ struct CompositorStateWire {
     keyboard: Option<EffectiveKeyboardState>,
     #[serde(default)]
     input: Option<EffectiveInputState>,
+    #[serde(default)]
+    remote_physical_dpms_off: Option<bool>,
+    #[serde(default)]
+    allow_remote_lock_screen: Option<bool>,
 }
 
 /// Build the sequence of NDJSON IPC v1 commands reflecting compositor-owned sections.
@@ -253,7 +257,78 @@ pub fn build_sync_commands(cfg: &VeyraConfig, known_outputs: &[String]) -> Vec<J
         "quit_compositor": cfg.keybindings.quit_compositor,
     }));
 
+    cmds.push(json!({
+        "version": 1,
+        "cmd": "set_remote_config",
+        "allow_lock_screen": cfg.remote.allow_lock_screen,
+    }));
+
     cmds
+}
+
+async fn exchange_compositor_message(
+    cmd: JsonValue,
+    expected_type: &str,
+) -> Result<JsonValue, String> {
+    let sock_path =
+        resolve_ipc_socket_path(None).ok_or_else(|| "compositor IPC socket unavailable".to_string())?;
+    let mut cmd_obj = cmd;
+    if let Some(obj) = cmd_obj.as_object_mut() {
+        obj.entry("version".to_string()).or_insert_with(|| json!(1));
+    }
+    let payload = serde_json::to_string(&cmd_obj).map_err(|e| e.to_string())?;
+
+    let io_future = async {
+        let stream = UnixStream::connect(&sock_path)
+            .await
+            .map_err(|e| format!("failed connecting to compositor IPC: {e}"))?;
+        let (read_half, write_half) = stream.into_split();
+        let mut reader = BufReader::new(read_half);
+        let mut writer = BufWriter::new(write_half);
+        writer
+            .write_all(payload.as_bytes())
+            .await
+            .map_err(|e| format!("failed writing compositor IPC command: {e}"))?;
+        writer
+            .write_all(b"\n")
+            .await
+            .map_err(|e| format!("failed flushing compositor IPC command: {e}"))?;
+        writer
+            .flush()
+            .await
+            .map_err(|e| format!("failed flushing compositor IPC command: {e}"))?;
+
+        let mut line = String::new();
+        loop {
+            line.clear();
+            let n = reader
+                .read_line(&mut line)
+                .await
+                .map_err(|e| format!("failed reading compositor IPC reply: {e}"))?;
+            if n == 0 {
+                return Err("compositor closed IPC socket before replying".to_string());
+            }
+            if let Ok(val) = serde_json::from_str::<JsonValue>(line.trim())
+                && val.get("type").and_then(JsonValue::as_str) == Some(expected_type)
+            {
+                return Ok(val);
+            }
+        }
+    };
+
+    tokio::time::timeout(Duration::from_secs(2), io_future)
+        .await
+        .map_err(|_| "timed out waiting for compositor IPC reply".to_string())?
+}
+
+/// Send one synchronous-style NDJSON IPC v1 command and await its `"type":"reply"` line.
+pub async fn send_compositor_command(cmd: JsonValue) -> Result<JsonValue, String> {
+    exchange_compositor_message(cmd, "reply").await
+}
+
+/// Query a fresh `"type":"state"` snapshot directly from `veyra-compositor`.
+pub async fn query_compositor_state() -> Result<JsonValue, String> {
+    exchange_compositor_message(json!({ "version": 1, "cmd": "get_state" }), "state").await
 }
 
 const DEFAULT_DARK_CURSOR_THEME: &str = "Bibata-Material-Pink-Pastel";
@@ -590,6 +665,12 @@ async fn handle_compositor_line(
                 guard.effective.flow = wire.flow;
                 guard.effective.keyboard = wire.keyboard;
                 guard.effective.input = wire.input;
+                if let Some(dpms) = wire.remote_physical_dpms_off {
+                    guard.effective.remote_physical_dpms_off = dpms;
+                }
+                if let Some(allow) = wire.allow_remote_lock_screen {
+                    guard.effective.allow_remote_lock_screen = allow;
+                }
                 if guard.effective.rejected_changes.is_empty() {
                     guard.effective.apply_status = "applied".to_string();
                 }

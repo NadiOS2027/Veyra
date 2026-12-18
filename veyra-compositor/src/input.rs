@@ -475,19 +475,6 @@ fn evaluate_keyboard_shortcut(
     {
         return Some(ShortcutAction::MoveToWorkspace(ws));
     }
-    if mods.ctrl && mods.shift && !mods.alt && !mods.logo {
-        let action = match sym {
-            Keysym::D | Keysym::d => Some(ShortcutAction::ToggleLauncher),
-            Keysym::Left => Some(ShortcutAction::FocusDir(FocusDirection::Left)),
-            Keysym::Right => Some(ShortcutAction::FocusDir(FocusDirection::Right)),
-            Keysym::Up => Some(ShortcutAction::FocusDir(FocusDirection::Up)),
-            Keysym::Down => Some(ShortcutAction::FocusDir(FocusDirection::Down)),
-            _ => workspace_index_for_keysym(sym, true).map(ShortcutAction::SwitchWorkspace),
-        };
-        if action.is_some() {
-            return action;
-        }
-    }
 
     None
 }
@@ -667,11 +654,28 @@ fn keysym_vt_target(sym: Keysym, ctrl_alt: bool) -> Option<i32> {
 }
 
 fn handle_pointer_motion<B: InputBackend>(state: &mut VeyraState, event: B::PointerMotionEvent) {
+    process_pointer_motion_relative(
+        state,
+        event.delta(),
+        event.delta_unaccel(),
+        event.time_msec(),
+        event.time(),
+    );
+}
+
+/// Apply a relative pointer displacement in global logical coordinates, updating
+/// hover focus, emitting motion + relative_motion + frame, and marking cursor state dirty.
+pub fn process_pointer_motion_relative(
+    state: &mut VeyraState,
+    delta: Point<f64, Logical>,
+    delta_unaccel: Point<f64, Logical>,
+    time_msec: u32,
+    utime: u64,
+) {
     let Some(pointer) = state.seat.get_pointer() else {
         return;
     };
 
-    let delta = event.delta();
     let cur = pointer.current_location();
     let new_pos = state.clamp_point_to_outputs(Point::from((cur.x + delta.x, cur.y + delta.y)));
 
@@ -683,7 +687,7 @@ fn handle_pointer_motion<B: InputBackend>(state: &mut VeyraState, event: B::Poin
         &MotionEvent {
             location: new_pos,
             serial,
-            time: event.time_msec(),
+            time: time_msec,
         },
     );
     pointer.relative_motion(
@@ -691,8 +695,8 @@ fn handle_pointer_motion<B: InputBackend>(state: &mut VeyraState, event: B::Poin
         under,
         &RelativeMotionEvent {
             delta,
-            delta_unaccel: event.delta_unaccel(),
-            utime: event.time(),
+            delta_unaccel,
+            utime,
         },
     );
     pointer.frame(state);
@@ -717,11 +721,7 @@ fn handle_pointer_motion_absolute<B: InputBackend>(
 }
 
 /// Move the seat pointer to global logical `pos`, updating hover focus and emitting a frame.
-pub fn process_pointer_motion_at(
-    state: &mut VeyraState,
-    pos: Point<f64, Logical>,
-    time_msec: u32,
-) {
+pub fn process_pointer_motion_at(state: &mut VeyraState, pos: Point<f64, Logical>, time_msec: u32) {
     let Some(pointer) = state.seat.get_pointer() else {
         return;
     };
@@ -980,6 +980,18 @@ fn handle_pointer_axis<B: InputBackend>(state: &mut VeyraState, event: B::Pointe
     pointer.frame(state);
 }
 
+/// Deliver a pre-assembled scroll axis frame from a virtual pointer without
+/// applying local touchpad `natural_scroll` inversion.
+pub fn process_virtual_pointer_axis(state: &mut VeyraState, frame: AxisFrame) {
+    let Some(pointer) = state.seat.get_pointer() else {
+        return;
+    };
+
+    pointer.axis(state, frame);
+    pointer.frame(state);
+    state.cursor_dirty = true;
+}
+
 enum PointerHit {
     Window(SurfaceFocus, Point<f64, Logical>, Window),
     Layer(SurfaceFocus, Point<f64, Logical>, bool),
@@ -1009,9 +1021,7 @@ fn hit_target_under_point(state: &VeyraState, pos: Point<f64, Logical>) -> Optio
         .layout
         .output_for_point(pos)
         .is_some_and(|out| state.layout.has_active_fullscreen_on(&out));
-    if point_has_fullscreen
-        && let Some((surf, loc, win)) = state.layout.surface_under(pos)
-    {
+    if point_has_fullscreen && let Some((surf, loc, win)) = state.layout.surface_under(pos) {
         return Some(PointerHit::Window(SurfaceFocus(surf), loc, win));
     }
 
@@ -1128,7 +1138,7 @@ mod tests {
     }
 
     #[test]
-    fn super_and_ctrl_shift_switch_workspaces_up_to_ten() {
+    fn super_switches_and_moves_workspaces_without_hijacking_ctrl_shift() {
         let kb = KeybindTable::default();
         let _ = evaluate_keyboard_shortcut(
             Keysym::Super_L,
@@ -1158,31 +1168,26 @@ mod tests {
         );
         assert_eq!(action, None);
 
-        let action = evaluate_keyboard_shortcut(
+        for sym in [
+            Keysym::Left,
+            Keysym::Right,
+            Keysym::D,
             Keysym::percent,
-            KeyState::Pressed,
-            ModifierSnapshot {
-                ctrl: true,
-                shift: true,
-                ..Default::default()
-            },
-            false,
-            &kb,
-        );
-        assert_eq!(action, Some(ShortcutAction::SwitchWorkspace(4)));
-
-        let action = evaluate_keyboard_shortcut(
             Keysym::_0,
-            KeyState::Pressed,
-            ModifierSnapshot {
-                ctrl: true,
-                shift: true,
-                ..Default::default()
-            },
-            false,
-            &kb,
-        );
-        assert_eq!(action, Some(ShortcutAction::SwitchWorkspace(9)));
+        ] {
+            let ctrl_shift_action = evaluate_keyboard_shortcut(
+                sym,
+                KeyState::Pressed,
+                ModifierSnapshot {
+                    ctrl: true,
+                    shift: true,
+                    ..Default::default()
+                },
+                false,
+                &kb,
+            );
+            assert_eq!(ctrl_shift_action, None);
+        }
 
         // Super + Shift + 1..0 moves focused window to workspace 0..9
         let move_ws1 = evaluate_keyboard_shortcut(
@@ -1317,7 +1322,10 @@ mod tests {
             false,
             &kb,
         );
-        assert_eq!(focus_right_action, Some(ShortcutAction::FocusDir(FocusDirection::Right)));
+        assert_eq!(
+            focus_right_action,
+            Some(ShortcutAction::FocusDir(FocusDirection::Right))
+        );
 
         let action = evaluate_keyboard_shortcut(
             Keysym::q,

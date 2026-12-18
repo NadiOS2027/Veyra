@@ -49,6 +49,7 @@ pub struct VeyraConfig {
     pub power: PowerConfig,
     pub keybindings: KeybindingsConfig,
     pub services: ServicesSectionConfig,
+    pub remote: RemoteConfig,
 }
 
 impl Default for VeyraConfig {
@@ -63,6 +64,7 @@ impl Default for VeyraConfig {
             power: PowerConfig::default(),
             keybindings: KeybindingsConfig::default(),
             services: ServicesSectionConfig::default(),
+            remote: RemoteConfig::default(),
         }
     }
 }
@@ -410,6 +412,32 @@ impl Default for ServicesSectionConfig {
             notifications_timeout_ms: 5000,
             clipboard_history_enabled: true,
             audio_default_step: 0.05,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct RemoteConfig {
+    pub virtual_display_enabled: bool,
+    pub virtual_width: i32,
+    pub virtual_height: i32,
+    pub virtual_refresh_hz: u32,
+    pub virtual_scale: f64,
+    pub exclusive_physical_dpms: bool,
+    pub allow_lock_screen: bool,
+}
+
+impl Default for RemoteConfig {
+    fn default() -> Self {
+        Self {
+            virtual_display_enabled: true,
+            virtual_width: 1920,
+            virtual_height: 1200,
+            virtual_refresh_hz: 60,
+            virtual_scale: 1.0,
+            exclusive_physical_dpms: false,
+            allow_lock_screen: true,
         }
     }
 }
@@ -902,6 +930,25 @@ impl VeyraConfig {
                 self.services.audio_default_step
             )));
         }
+        if !(640..=7680).contains(&self.remote.virtual_width) {
+            return Err(ConfigError::Validation(format!(
+                "remote.virtual_width must be within [640, 7680] (got {})",
+                self.remote.virtual_width
+            )));
+        }
+        if !(480..=4320).contains(&self.remote.virtual_height) {
+            return Err(ConfigError::Validation(format!(
+                "remote.virtual_height must be within [480, 4320] (got {})",
+                self.remote.virtual_height
+            )));
+        }
+        if !(24..=240).contains(&self.remote.virtual_refresh_hz) {
+            return Err(ConfigError::Validation(format!(
+                "remote.virtual_refresh_hz must be within [24, 240] (got {})",
+                self.remote.virtual_refresh_hz
+            )));
+        }
+        validate_scale(self.remote.virtual_scale, "remote.virtual_scale")?;
 
         let mut seen_combos: BTreeMap<String, &'static str> = BTreeMap::new();
         for (action, raw_spec) in self.keybindings.action_entries() {
@@ -1658,6 +1705,55 @@ prism_mode = "native-integer"
         assert!(
             parsed2
                 .set_value_json("display.outputs.HDMI-A-3.mode", serde_json::json!("1920x1080"))
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn remote_config_defaults_roundtrip_and_validates() {
+        let cfg = VeyraConfig::default();
+        assert!(cfg.remote.virtual_display_enabled);
+        assert_eq!(cfg.remote.virtual_width, 1920);
+        assert_eq!(cfg.remote.virtual_height, 1200);
+        assert_eq!(cfg.remote.virtual_refresh_hz, 60);
+        assert!((cfg.remote.virtual_scale - 1.0).abs() < 1e-6);
+        assert!(!cfg.remote.exclusive_physical_dpms);
+        assert!(cfg.remote.allow_lock_screen);
+
+        let updated = cfg
+            .set_value_json("remote.virtual_width", serde_json::json!(2560))
+            .expect("set remote.virtual_width")
+            .set_value_json("remote.virtual_height", serde_json::json!(1600))
+            .expect("set remote.virtual_height")
+            .set_value_json("remote.virtual_scale", serde_json::json!(2.0))
+            .expect("set remote.virtual_scale");
+        let toml_str = updated.to_toml_string().expect("serialize");
+        let reparsed = VeyraConfig::parse_and_validate_toml(&toml_str).expect("reparse");
+        assert_eq!(reparsed.remote.virtual_width, 2560);
+        assert_eq!(reparsed.remote.virtual_height, 1600);
+        assert!((reparsed.remote.virtual_scale - 2.0).abs() < 1e-6);
+
+        assert!(
+            updated
+                .clone()
+                .set_value_json("remote.virtual_width", serde_json::json!(320))
+                .is_err()
+        );
+        assert!(
+            updated
+                .clone()
+                .set_value_json("remote.virtual_height", serde_json::json!(5000))
+                .is_err()
+        );
+        assert!(
+            updated
+                .clone()
+                .set_value_json("remote.virtual_refresh_hz", serde_json::json!(10))
+                .is_err()
+        );
+        assert!(
+            updated
+                .set_value_json("remote.virtual_scale", serde_json::json!(8.0))
                 .is_err()
         );
     }

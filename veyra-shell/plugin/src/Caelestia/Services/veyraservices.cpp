@@ -37,6 +37,8 @@ namespace {
 constexpr auto kBusName = "org.veyra.Services1";
 constexpr auto kConfigPath = "/org/veyra/Services1/Config";
 constexpr auto kConfigIface = "org.veyra.Services1.Config";
+constexpr auto kSystemPath = "/org/veyra/Services1/System";
+constexpr auto kSystemIface = "org.veyra.Services1.System";
 constexpr auto kClipboardPath = "/org/veyra/Services1/Clipboard";
 constexpr auto kClipboardIface = "org.veyra.Services1.Clipboard";
 
@@ -822,6 +824,59 @@ bool VeyraServices::revertDisplayConfig() {
         setEffectiveState(map.value(u"effective"_s).toMap());
     setAvailable(true);
     return map.value(u"ok"_s).toBool();
+}
+
+QVariantMap VeyraServices::callSystemMethod(const QString& method, const QVariantList& args) {
+    QVariantMap result {
+        { u"ok"_s, false },
+        { u"error"_s, QString() }
+    };
+    auto bus = QDBusConnection::sessionBus();
+    if (!bus.isConnected()) {
+        result.insert(u"error"_s, u"Session D-Bus unavailable"_s);
+        return result;
+    }
+
+    QDBusInterface iface(
+        QString::fromLatin1(kBusName),
+        QString::fromLatin1(kSystemPath),
+        QString::fromLatin1(kSystemIface),
+        bus);
+    if (!iface.isValid()) {
+        setAvailable(false);
+        result.insert(u"error"_s, u"org.veyra.Services1 unavailable"_s);
+        return result;
+    }
+
+    QDBusReply<QString> reply = iface.callWithArgumentList(QDBus::Block, method, args);
+    if (!reply.isValid()) {
+        result.insert(u"error"_s, reply.error().message());
+        return result;
+    }
+
+    bool ok = false;
+    const QVariantMap map = parseJsonMap(reply.value(), &ok);
+    if (!ok) {
+        result.insert(u"error"_s, u"Invalid JSON reply from veyra-services"_s);
+        return result;
+    }
+
+    setAvailable(true);
+    if (map.value(u"ok"_s).toBool())
+        refresh();
+    return map;
+}
+
+QVariantMap VeyraServices::createVirtualOutput(const QString& name, int width, int height, int refreshMhz, double scale, bool exclusive) {
+    return callSystemMethod(u"CreateVirtualOutput"_s, { name, width, height, refreshMhz, scale, exclusive });
+}
+
+QVariantMap VeyraServices::destroyVirtualOutput(const QString& name) {
+    return callSystemMethod(u"DestroyVirtualOutput"_s, { name });
+}
+
+QVariantMap VeyraServices::setRemoteConfig(int physicalDpmsOff, int allowLockScreen) {
+    return callSystemMethod(u"SetRemoteConfig"_s, { physicalDpmsOff, allowLockScreen });
 }
 
 bool VeyraServices::openSettings(const QString& page) {

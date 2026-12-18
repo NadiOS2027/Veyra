@@ -152,6 +152,10 @@ pub struct EffectiveStateSnapshot {
     pub keyboard: Option<EffectiveKeyboardState>,
     pub input: Option<EffectiveInputState>,
     #[serde(default)]
+    pub remote_physical_dpms_off: bool,
+    #[serde(default = "default_true_state")]
+    pub allow_remote_lock_screen: bool,
+    #[serde(default)]
     pub display_confirmation: DisplayConfirmationState,
     pub rejected_changes: Vec<String>,
     pub last_error: Option<String>,
@@ -166,6 +170,8 @@ impl Default for EffectiveStateSnapshot {
             flow: None,
             keyboard: None,
             input: None,
+            remote_physical_dpms_off: false,
+            allow_remote_lock_screen: true,
             display_confirmation: DisplayConfirmationState::default(),
             rejected_changes: Vec::new(),
             last_error: None,

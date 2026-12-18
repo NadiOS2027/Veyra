@@ -81,7 +81,7 @@ QtObject {
             key: "remote_desktop",
             label: Tr.tr("Remote Desktop"),
             icon: "cast_connected",
-            description: Tr.tr("Native virtual display & remote access (in development)"),
+            description: Tr.tr("Virtual displays, privacy blanking & remote access"),
             category: "connectivity"
         },
         {

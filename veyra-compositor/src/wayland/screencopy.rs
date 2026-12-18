@@ -177,6 +177,12 @@ impl Dispatch<ZwlrScreencopyFrameV1, ScreencopyFrameData> for VeyraState {
     }
 }
 
+/// Return whether screencopy requests targeting `output_name` must fail closed while locked.
+pub(crate) fn is_screencopy_lock_blocked(state: &VeyraState, output_name: &str) -> bool {
+    state.is_session_locked()
+        && !(state.allow_remote_lock_screen && state.virtual_outputs.contains(output_name))
+}
+
 fn queue_screencopy_copy(
     state: &mut VeyraState,
     frame: &ZwlrScreencopyFrameV1,
@@ -192,11 +198,7 @@ fn queue_screencopy_copy(
         return;
     }
     let dmabuf_opt = get_dmabuf(&buffer).ok().cloned();
-    let lock_blocked = state.is_session_locked()
-        && !(dmabuf_opt.is_some()
-            && state.allow_remote_lock_screen
-            && state.virtual_outputs.contains(&data.output.name()));
-    if !data.valid || lock_blocked {
+    if !data.valid || is_screencopy_lock_blocked(state, &data.output.name()) {
         frame.failed();
         return;
     }
@@ -253,9 +255,9 @@ fn init_screencopy_frame(
     rect: Rectangle<i32, Physical>,
     overlay_cursor: bool,
 ) {
-    let lock_ok = !state.is_session_locked()
-        || (state.allow_remote_lock_screen && state.virtual_outputs.contains(&output.name()));
-    let valid = lock_ok && rect.size.w > 0 && rect.size.h > 0;
+    let valid = !is_screencopy_lock_blocked(state, &output.name())
+        && rect.size.w > 0
+        && rect.size.h > 0;
     let stride = (rect.size.w.max(0) as u32) * 4;
     let frame = data_init.init(
         frame_new,
@@ -369,11 +371,7 @@ pub fn fulfill_pending_screencopies_gles(
             continue;
         }
         let out_name = req.output.name();
-        let lock_blocked = state.is_session_locked()
-            && !(matches!(req.target, ScreencopyTarget::Dmabuf(_))
-                && state.allow_remote_lock_screen
-                && state.virtual_outputs.contains(&out_name));
-        if lock_blocked {
+        if is_screencopy_lock_blocked(state, &out_name) {
             req.frame.failed();
             continue;
         }
@@ -419,7 +417,7 @@ pub fn fulfill_pending_screencopies_gles(
             continue;
         };
 
-        if state.idle.dpms_off {
+        if state.idle.dpms_off && !state.virtual_outputs.contains(&out_name) {
             write_solid_argb_to_shm(&req, buffer, [0, 0, 0, 255], ts);
             continue;
         }
@@ -521,7 +519,12 @@ pub fn fulfill_pending_screencopies_gles(
             }
         });
         match write_res {
-            Ok(()) => finish_screencopy_frame(&req, ts),
+            Ok(()) => {
+                finish_screencopy_frame(&req, ts);
+                if state.virtual_outputs.contains(&out_name) {
+                    state.send_frame_callbacks(&req.output);
+                }
+            }
             Err(err) => {
                 warn!(?err, "with_buffer_contents_mut failed for screencopy");
                 req.frame.failed();
@@ -537,23 +540,22 @@ pub fn fulfill_pending_screencopies_headless(state: &mut VeyraState) {
     if pending.is_empty() {
         return;
     }
-    if state.is_session_locked() {
-        for req in pending {
-            req.frame.failed();
-        }
-        return;
-    }
     let ts = timestamp_parts(state);
-    let bgra = if state.idle.dpms_off {
-        [0u8, 0, 0, 255]
-    } else {
-        // Non-zero BGRA pixel matching clear color aesthetic
-        [41u8, 31, 25, 255]
-    };
     for req in pending {
         if !req.frame.is_alive() {
             continue;
         }
+        let out_name = req.output.name();
+        if is_screencopy_lock_blocked(state, &out_name) {
+            req.frame.failed();
+            continue;
+        }
+        let bgra = if state.idle.dpms_off && !state.virtual_outputs.contains(&out_name) {
+            [0u8, 0, 0, 255]
+        } else {
+            // Non-zero BGRA pixel matching clear color aesthetic
+            [41u8, 31, 25, 255]
+        };
         match req.target {
             ScreencopyTarget::Shm(ref buffer) => write_solid_argb_to_shm(&req, buffer, bgra, ts),
             ScreencopyTarget::Dmabuf(_) => req.frame.failed(),

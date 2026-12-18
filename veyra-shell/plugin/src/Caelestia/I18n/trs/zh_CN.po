@@ -5782,32 +5782,124 @@ msgid "Remote Desktop"
 msgstr "远程桌面"
 
 #: modules/nexus/PageRegistry.qml
-msgid "Native virtual display & remote access (in development)"
-msgstr "原生虚拟屏幕与远程桌面（开发中）"
+msgid "Virtual displays, privacy blanking & remote access"
+msgstr "虚拟屏幕、硬件防窥息屏与远程桌面策略"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Virtual Display Active"
+msgstr "虚拟屏幕运行中"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Virtual Display Idle"
+msgstr "虚拟屏幕未开启"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Physical display blanked"
+msgstr "物理屏已防窥熄灭"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Ready for UU Remote Unofficial & native virtual displays"
+msgstr "已就绪：UU 远程与原生远程桌面可直接调度动态虚拟屏幕"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Create Test Virtual Display"
+msgstr "开启测试虚拟屏"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Destroy Virtual Display"
+msgstr "关闭虚拟屏并救回窗口"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Failed to apply remote display preset"
+msgstr "应用虚拟屏幕预设失败"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Failed to create virtual display"
+msgstr "创建虚拟屏幕失败"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Failed to destroy virtual display"
+msgstr "关闭虚拟屏幕失败"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Device Resolution Presets"
+msgstr "常用控制端设备预设"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Virtual Display Settings"
+msgstr "虚拟屏幕参数"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Auto-create virtual display on remote connect"
+msgstr "远控连入时自动启用虚拟屏幕"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Automatically creates a matched virtual screen when UU Remote connects and rescues windows on disconnect"
+msgstr "UU 远程建立桌面连接时自动创建匹配分辨率的虚拟屏，断开后自动销毁并将窗口救回物理屏"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Virtual width (px)"
+msgstr "虚拟屏宽度 (px)"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Logical pixel width when virtual display starts (640-7680)"
+msgstr "创建虚拟屏幕时的物理像素宽度（640-7680）"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Virtual height (px)"
+msgstr "虚拟屏高度 (px)"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Logical pixel height when virtual display starts (480-4320)"
+msgstr "创建虚拟屏幕时的物理像素高度（480-4320）"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Virtual refresh rate (Hz)"
+msgstr "虚拟屏刷新率 (Hz)"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Target compositor frame cadence for the virtual display (24-240 Hz)"
+msgstr "合成器为虚拟屏幕渲染的目标帧率（24-240 Hz）"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Virtual display scale (%)"
+msgstr "虚拟屏缩放比例 (%)"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "HiDPI scaling factor in percent (50-400%, e.g. 200 = 2.0×)"
+msgstr "百分比形式的 HiDPI 缩放倍数（50-400%，例如 200 表示 2.0×）"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Privacy & Security"
+msgstr "防窥与安全边界"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Blank physical monitors during remote session"
+msgstr "远控期间独占熄灭物理显示器（硬件防窥）"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Turns off local physical screens via DRM DPMS while keeping the virtual display streaming"
+msgstr "通过 DRM DPMS 熄灭本地物理显示器，同时保持虚拟屏幕继续高帧率推流"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Allow remote desktop on lock screen"
+msgstr "允许在锁屏界面进行远程控制"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Permits remote virtual display capture and input while the session is locked"
+msgstr "启用后，锁屏状态下仍允许授权的远控虚拟屏采集与键鼠输入（便于远程输入密码解锁）"
+
+#: modules/nexus/pages/RemoteDesktopPage.qml
+msgid "Native Nadi OS streaming"
+msgstr "Nadi OS 原生串流协议"
 
 #: modules/nexus/pages/RemoteDesktopPage.qml
 msgid "In Development"
 msgstr "开发中"
 
 #: modules/nexus/pages/RemoteDesktopPage.qml
-msgid "Native remote desktop streaming is currently under development. Native dynamic virtual displays are already built into Veyra compositor."
-msgstr "Nadi OS 原生远程桌面功能正在开发中。Veyra 合成器已内置可调分辨率的原生虚拟屏幕能力，后续将接入自研远程桌面协议。"
-
-#: modules/nexus/pages/RemoteDesktopPage.qml
-msgid "Capabilities"
-msgstr "已就绪底座"
-
-#: modules/nexus/pages/RemoteDesktopPage.qml
-msgid "Virtual display engine"
-msgstr "原生虚拟屏幕引擎"
-
-#: modules/nexus/pages/RemoteDesktopPage.qml
-msgid "Ready"
-msgstr "已就绪"
-
-#: modules/nexus/pages/RemoteDesktopPage.qml
-msgid "Dynamic resolution, refresh rate, Prism HiDPI scaling, exclusive physical display blanking, and zero-copy DMABUF frame export"
-msgstr "支持动态分辨率、刷新率、Prism 缩放、独占物理息屏及零拷贝 DMABUF 帧导出"
+msgid "Veyra virtual displays and privacy blanking already power UU Remote Unofficial and will back the built-in Nadi OS remote protocol."
+msgstr "Veyra 虚拟屏幕与硬件防窥已率先赋能 UU 远程（非官方），后续 Nadi OS 原生远程协议也将直接复用本页配置。"
 
 #: modules/nexus/pages/NadiPage.qml
 msgid "Linyaps sandboxed apps"

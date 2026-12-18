@@ -67,6 +67,7 @@ use wayland_protocols_wlr::{
     export_dmabuf::v1::client::{zwlr_export_dmabuf_frame_v1, zwlr_export_dmabuf_manager_v1},
     layer_shell::v1::client::{zwlr_layer_shell_v1, zwlr_layer_surface_v1},
     screencopy::v1::client::{zwlr_screencopy_frame_v1, zwlr_screencopy_manager_v1},
+    virtual_pointer::v1::client::{zwlr_virtual_pointer_manager_v1, zwlr_virtual_pointer_v1},
 };
 
 #[derive(Default)]
@@ -76,6 +77,7 @@ struct TestClientState {
     shm: Option<wl_shm::WlShm>,
     seat: Option<wl_seat::WlSeat>,
     output: Option<wl_output::WlOutput>,
+    all_outputs: Vec<(wl_output::WlOutput, Option<String>)>,
     wm_base: Option<xdg_wm_base::XdgWmBase>,
     layer_shell: Option<zwlr_layer_shell_v1::ZwlrLayerShellV1>,
     session_lock_mgr: Option<ext_session_lock_manager_v1::ExtSessionLockManagerV1>,
@@ -85,6 +87,7 @@ struct TestClientState {
     text_input_mgr: Option<zwp_text_input_manager_v3::ZwpTextInputManagerV3>,
     input_method_mgr: Option<zwp_input_method_manager_v2::ZwpInputMethodManagerV2>,
     virtual_kb_mgr: Option<zwp_virtual_keyboard_manager_v1::ZwpVirtualKeyboardManagerV1>,
+    virtual_pointer_mgr: Option<zwlr_virtual_pointer_manager_v1::ZwlrVirtualPointerManagerV1>,
     screencopy_mgr: Option<zwlr_screencopy_manager_v1::ZwlrScreencopyManagerV1>,
     screencopy_buffer_spec: Option<(wl_shm::Format, u32, u32, u32)>,
     screencopy_buffer_done: bool,
@@ -97,6 +100,7 @@ struct TestClientState {
     text_input_done_count: usize,
     pointer_entered: bool,
     pointer_buttons_pressed: Vec<u32>,
+    pointer_axis_values: Vec<(wl_pointer::Axis, f64)>,
     im_activated: bool,
     im_deactivated: bool,
     im_done_count: usize,
@@ -160,14 +164,16 @@ impl Dispatch<wl_registry::WlRegistry, ()> for TestClientState {
                     }
                 }
                 "wl_output" => {
+                    let bound = registry.bind::<wl_output::WlOutput, _, _>(
+                        name,
+                        version.min(4),
+                        qh,
+                        (),
+                    );
                     if state.output.is_none() {
-                        state.output = Some(registry.bind::<wl_output::WlOutput, _, _>(
-                            name,
-                            version.min(4),
-                            qh,
-                            (),
-                        ));
+                        state.output = Some(bound.clone());
                     }
+                    state.all_outputs.push((bound, None));
                 }
                 "xdg_wm_base" => {
                     state.wm_base = Some(registry.bind::<xdg_wm_base::XdgWmBase, _, _>(
@@ -275,6 +281,17 @@ impl Dispatch<wl_registry::WlRegistry, ()> for TestClientState {
                             .bind::<zwp_virtual_keyboard_manager_v1::ZwpVirtualKeyboardManagerV1, _, _>(
                                 name,
                                 version.min(1),
+                                qh,
+                                (),
+                            ),
+                    );
+                }
+                "zwlr_virtual_pointer_manager_v1" => {
+                    state.virtual_pointer_mgr = Some(
+                        registry
+                            .bind::<zwlr_virtual_pointer_manager_v1::ZwlrVirtualPointerManagerV1, _, _>(
+                                name,
+                                version.min(2),
                                 qh,
                                 (),
                             ),
@@ -517,13 +534,18 @@ impl Dispatch<wp_viewport::WpViewport, ()> for TestClientState {
 
 impl Dispatch<wl_output::WlOutput, ()> for TestClientState {
     fn event(
-        _: &mut Self,
-        _: &wl_output::WlOutput,
-        _: wl_output::Event,
+        state: &mut Self,
+        proxy: &wl_output::WlOutput,
+        event: wl_output::Event,
         _: &(),
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+        if let wl_output::Event::Name { name } = event {
+            if let Some(entry) = state.all_outputs.iter_mut().find(|(out, _)| out == proxy) {
+                entry.1 = Some(name);
+            }
+        }
     }
 }
 
@@ -644,8 +666,41 @@ impl Dispatch<wl_pointer::WlPointer, ()> for TestClientState {
                     state.pointer_buttons_pressed.push(button);
                 }
             }
+            wl_pointer::Event::Axis {
+                axis: wayland_client::WEnum::Value(axis),
+                value,
+                ..
+            } => {
+                state.pointer_axis_values.push((axis, value));
+            }
             _ => {}
         }
+    }
+}
+
+impl Dispatch<zwlr_virtual_pointer_manager_v1::ZwlrVirtualPointerManagerV1, ()>
+    for TestClientState
+{
+    fn event(
+        _: &mut Self,
+        _: &zwlr_virtual_pointer_manager_v1::ZwlrVirtualPointerManagerV1,
+        _: zwlr_virtual_pointer_manager_v1::Event,
+        _: &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+    }
+}
+
+impl Dispatch<zwlr_virtual_pointer_v1::ZwlrVirtualPointerV1, ()> for TestClientState {
+    fn event(
+        _: &mut Self,
+        _: &zwlr_virtual_pointer_v1::ZwlrVirtualPointerV1,
+        _: zwlr_virtual_pointer_v1::Event,
+        _: &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
     }
 }
 
@@ -3642,7 +3697,10 @@ fn headless_stage1_multi_output_independent_workspaces_click_to_focus_and_rescue
         ipc_writer.write_all(b"\n")?;
         ipc_writer.flush()?;
         let reply = read_ipc_reply(&mut ipc_reader)?;
-        assert!(reply.contains("\"ok\":true"), "cmd={cmd_json} reply={reply}");
+        assert!(
+            reply.contains("\"ok\":true"),
+            "cmd={cmd_json} reply={reply}"
+        );
         ipc_writer.write_all(b"{\"version\":1,\"cmd\":\"get_state\"}\n")?;
         ipc_writer.flush()?;
         let mut snap = String::new();
@@ -3662,9 +3720,8 @@ fn headless_stage1_multi_output_independent_workspaces_click_to_focus_and_rescue
         Ok(snap)
     };
 
-    let snap_ws = run_ipc(
-        r#"{"version":1,"cmd":"switch_workspace","index":2,"output":"veyra-headless-0"}"#,
-    )?;
+    let snap_ws =
+        run_ipc(r#"{"version":1,"cmd":"switch_workspace","index":2,"output":"veyra-headless-0"}"#)?;
     assert!(
         snap_ws.contains(r#""name":"veyra-headless-0""#)
             && snap_ws.contains(r#""active_workspace":2"#)
@@ -3676,15 +3733,15 @@ fn headless_stage1_multi_output_independent_workspaces_click_to_focus_and_rescue
 
     // Move focused window on DP-2 to `veyra-headless-0`, then back to `DP-2` and test disconnect rescue.
     let _ = run_ipc(r#"{"version":1,"cmd":"focus_output","output":"DP-2"}"#)?;
-    let snap_moved = run_ipc(
-        r#"{"version":1,"cmd":"move_window_to_output","output":"veyra-headless-0"}"#,
-    )?;
+    let snap_moved =
+        run_ipc(r#"{"version":1,"cmd":"move_window_to_output","output":"veyra-headless-0"}"#)?;
     assert!(
         !snap_moved.contains(r#""output":"DP-2""#),
         "after moving window to veyra-headless-0, no window should remain on DP-2: {snap_moved}"
     );
 
-    let snap_moved_back = run_ipc(r#"{"version":1,"cmd":"move_window_to_output","output":"DP-2"}"#)?;
+    let snap_moved_back =
+        run_ipc(r#"{"version":1,"cmd":"move_window_to_output","output":"DP-2"}"#)?;
     assert!(
         snap_moved_back.contains(r#""output":"DP-2""#),
         "moving window back to DP-2 should restore DP-2 ownership: {snap_moved_back}"
@@ -3697,7 +3754,10 @@ fn headless_stage1_multi_output_independent_workspaces_click_to_focus_and_rescue
         reply: disc_tx,
     })?;
     let (remaining_windows, active_after_disc) = disc_rx.recv_timeout(Duration::from_secs(2))?;
-    assert_eq!(remaining_windows, 3, "all 3 windows must survive DP-2 disconnect");
+    assert_eq!(
+        remaining_windows, 3,
+        "all 3 windows must survive DP-2 disconnect"
+    );
     assert_eq!(
         active_after_disc, "veyra-headless-0",
         "active output must fall back to veyra-headless-0 on disconnect"
@@ -3825,8 +3885,7 @@ fn headless_stage2_configure_outputs_position_transform_disable_and_modes() -> a
         r#"{"version":1,"cmd":"configure_outputs","outputs":[{"name":"veyra-headless-0","enabled":false}]}"#,
     )?;
     assert!(
-        last_reply.contains(r#""ok":false"#)
-            && last_reply.contains("cannot_disable_last_output"),
+        last_reply.contains(r#""ok":false"#) && last_reply.contains("cannot_disable_last_output"),
         "expected cannot_disable_last_output error, got: {last_reply}"
     );
 
@@ -3849,8 +3908,8 @@ fn headless_stage2_configure_outputs_position_transform_disable_and_modes() -> a
 }
 
 #[test]
-fn headless_stage3_virtual_output_lifecycle_exclusive_dpms_and_export_dmabuf()
--> anyhow::Result<()> {
+fn headless_stage3_virtual_output_lifecycle_exclusive_dpms_and_export_dmabuf() -> anyhow::Result<()>
+{
     let (_runtime_dir, server) = HeadlessServer::start(
         "veyra-headless-stage3",
         (1920, 1080),
@@ -3998,22 +4057,19 @@ fn headless_stage3_virtual_output_lifecycle_exclusive_dpms_and_export_dmabuf()
     event_queue.roundtrip(&mut client_state)?;
     assert!(client_state.lock_acquired);
 
-    let remote_allow_reply = send_ipc_cmd(
-        r#"{"version":1,"cmd":"set_remote_config","allow_lock_screen":true}"#,
-    )?;
+    let remote_allow_reply =
+        send_ipc_cmd(r#"{"version":1,"cmd":"set_remote_config","allow_lock_screen":true}"#)?;
     assert!(
         remote_allow_reply.contains(r#""ok":true"#),
         "remote config should be allowed while locked when allow_lock_screen=true: {remote_allow_reply}"
     );
 
-    let disable_lock_remote = send_ipc_cmd(
-        r#"{"version":1,"cmd":"set_remote_config","allow_lock_screen":false}"#,
-    )?;
+    let disable_lock_remote =
+        send_ipc_cmd(r#"{"version":1,"cmd":"set_remote_config","allow_lock_screen":false}"#)?;
     assert!(disable_lock_remote.contains(r#""ok":true"#));
 
-    let blocked_reply = send_ipc_cmd(
-        r#"{"version":1,"cmd":"create_virtual_output","width":1920,"height":1080}"#,
-    )?;
+    let blocked_reply =
+        send_ipc_cmd(r#"{"version":1,"cmd":"create_virtual_output","width":1920,"height":1080}"#)?;
     assert!(
         blocked_reply.contains(r#""ok":false"#) && blocked_reply.contains("session_locked"),
         "expected session_locked once allow_lock_screen=false: {blocked_reply}"
@@ -4044,6 +4100,338 @@ fn headless_stage3_virtual_output_lifecycle_exclusive_dpms_and_export_dmabuf()
     toplevel.destroy();
     xdg_surface.destroy();
     surface.destroy();
+    server.stop()?;
+    Ok(())
+}
+
+#[test]
+fn headless_virtual_pointer_v2_delivers_motion_button_axis_and_respects_lock() -> anyhow::Result<()>
+{
+    let (_runtime_dir, server) =
+        HeadlessServer::start("veyra-headless-vptr", (1280, 720), PrismConfig::default())?;
+
+    let send_ipc_cmd = |cmd_json: &str| -> anyhow::Result<String> {
+        let mut stream = UnixStream::connect(&server.ipc_socket_path)?;
+        stream.set_read_timeout(Some(Duration::from_secs(2)))?;
+        let mut writer = stream.try_clone()?;
+        let mut reader = BufReader::new(&mut stream);
+
+        let mut initial = String::new();
+        reader.read_line(&mut initial)?;
+
+        writer.write_all(cmd_json.as_bytes())?;
+        writer.write_all(b"\n")?;
+        writer.flush()?;
+
+        loop {
+            let mut line = String::new();
+            reader.read_line(&mut line)?;
+            if line.contains(r#""type":"reply""#) {
+                return Ok(line);
+            }
+        }
+    };
+
+    let wl_stream = UnixStream::connect(&server.socket_path)?;
+    let conn = Connection::from_socket(wl_stream)?;
+    let mut event_queue = conn.new_event_queue::<TestClientState>();
+    let qh = event_queue.handle();
+
+    let mut client_state = TestClientState::default();
+    conn.display().get_registry(&qh, ());
+    event_queue.roundtrip(&mut client_state)?;
+
+    let vptr_mgr = client_state
+        .virtual_pointer_mgr
+        .as_ref()
+        .expect("compositor must advertise zwlr_virtual_pointer_manager_v1")
+        .clone();
+    use wayland_client::Proxy as _;
+    assert_eq!(vptr_mgr.version(), 2);
+
+    let compositor = client_state.compositor.as_ref().unwrap().clone();
+    let wm_base = client_state.wm_base.as_ref().unwrap().clone();
+    let shm = client_state.shm.as_ref().unwrap().clone();
+    let seat = client_state.seat.as_ref().unwrap().clone();
+    let wl_output = client_state.output.as_ref().unwrap().clone();
+    let _wl_pointer = seat.get_pointer(&qh, ());
+
+    let surface = compositor.create_surface(&qh, ());
+    let xdg_surface = wm_base.get_xdg_surface(&surface, &qh, ());
+    let toplevel = xdg_surface.get_toplevel(&qh, ());
+    toplevel.set_title("Virtual Pointer Target".to_string());
+    surface.commit();
+
+    for _ in 0..20 {
+        event_queue.roundtrip(&mut client_state)?;
+        if client_state.configured_serial.is_some() {
+            break;
+        }
+        thread::sleep(Duration::from_millis(5));
+    }
+    let serial = client_state
+        .configured_serial
+        .expect("xdg_surface must be configured");
+    xdg_surface.ack_configure(serial);
+
+    let mut backing = tempfile::tempfile()?;
+    backing.write_all(&vec![0x7fu8; 640 * 480 * 4])?;
+    backing.flush()?;
+    let pool = shm.create_pool(backing.as_fd(), 640 * 480 * 4, &qh, ());
+    let buf = pool.create_buffer(0, 640, 480, 640 * 4, wl_shm::Format::Argb8888, &qh, ());
+    pool.destroy();
+    surface.attach(Some(&buf), 0, 0);
+    surface.damage_buffer(0, 0, 640, 480);
+    surface.commit();
+
+    for _ in 0..20 {
+        event_queue.roundtrip(&mut client_state)?;
+        if server.observed_windows.load(Ordering::SeqCst) >= 1 {
+            break;
+        }
+        thread::sleep(Duration::from_millis(10));
+    }
+    assert_eq!(server.observed_windows.load(Ordering::SeqCst), 1);
+
+    let vptr = vptr_mgr.create_virtual_pointer_with_output(Some(&seat), Some(&wl_output), &qh, ());
+    vptr.motion_absolute(100, 640, 360, 1280, 720);
+    vptr.frame();
+    vptr.motion(101, 4.0, 2.0);
+    vptr.frame();
+    vptr.button(102, 0x110, wl_pointer::ButtonState::Pressed);
+    vptr.frame();
+    vptr.button(103, 0x110, wl_pointer::ButtonState::Released);
+    vptr.frame();
+    vptr.axis_source(wl_pointer::AxisSource::Wheel);
+    vptr.axis_discrete(104, wl_pointer::Axis::VerticalScroll, 10.0, 1);
+    vptr.frame();
+
+    for _ in 0..20 {
+        event_queue.roundtrip(&mut client_state)?;
+        if client_state.pointer_entered
+            && !client_state.pointer_buttons_pressed.is_empty()
+            && !client_state.pointer_axis_values.is_empty()
+        {
+            break;
+        }
+        thread::sleep(Duration::from_millis(10));
+    }
+
+    assert!(
+        client_state.pointer_entered,
+        "target client must receive wl_pointer::enter from virtual pointer motion"
+    );
+    assert_eq!(
+        client_state.pointer_buttons_pressed,
+        vec![0x110],
+        "target client must receive left click (0x110) from virtual pointer"
+    );
+    assert!(
+        client_state
+            .pointer_axis_values
+            .iter()
+            .any(|(axis, val)| *axis == wl_pointer::Axis::VerticalScroll
+                && (*val - 10.0).abs() < 1e-3),
+        "target client must receive vertical scroll axis (10.0), got: {:?}",
+        client_state.pointer_axis_values
+    );
+
+    // Lock the session and disable remote lock-screen input: virtual pointer must fail closed.
+    let lock_mgr = client_state.session_lock_mgr.as_ref().unwrap().clone();
+    let _lock = lock_mgr.lock(&qh, ());
+    event_queue.roundtrip(&mut client_state)?;
+    assert!(client_state.lock_acquired);
+
+    let lock_cfg =
+        send_ipc_cmd(r#"{"version":1,"cmd":"set_remote_config","allow_lock_screen":false}"#)?;
+    assert!(lock_cfg.contains(r#""ok":true"#));
+
+    client_state.pointer_buttons_pressed.clear();
+    client_state.pointer_axis_values.clear();
+
+    vptr.button(200, 0x110, wl_pointer::ButtonState::Pressed);
+    vptr.frame();
+    vptr.button(201, 0x110, wl_pointer::ButtonState::Released);
+    vptr.frame();
+    vptr.axis_source(wl_pointer::AxisSource::Wheel);
+    vptr.axis_discrete(202, wl_pointer::Axis::VerticalScroll, 10.0, 1);
+    vptr.frame();
+
+    for _ in 0..5 {
+        event_queue.roundtrip(&mut client_state)?;
+        thread::sleep(Duration::from_millis(10));
+    }
+    assert!(
+        client_state.pointer_buttons_pressed.is_empty()
+            && client_state.pointer_axis_values.is_empty(),
+        "virtual pointer must fail closed while locked with allow_remote_lock_screen=false"
+    );
+
+    _lock.unlock_and_destroy();
+    event_queue.roundtrip(&mut client_state)?;
+
+    vptr.destroy();
+    buf.destroy();
+    toplevel.destroy();
+    xdg_surface.destroy();
+    surface.destroy();
+    server.stop()?;
+    Ok(())
+}
+
+#[test]
+fn headless_zwlr_screencopy_shm_on_virtual_output_respects_remote_lock_policy() -> anyhow::Result<()>
+{
+    use std::io::{Read, Seek, SeekFrom};
+
+    let (_runtime_dir, server) = HeadlessServer::start(
+        "veyra-headless-sc-virtual-lock",
+        (640, 480),
+        PrismConfig::default(),
+    )?;
+
+    let send_ipc_cmd = |cmd_json: &str| -> anyhow::Result<String> {
+        let mut stream = UnixStream::connect(&server.ipc_socket_path)?;
+        stream.set_read_timeout(Some(Duration::from_secs(2)))?;
+        let mut writer = stream.try_clone()?;
+        let mut reader = BufReader::new(&mut stream);
+
+        let mut initial = String::new();
+        reader.read_line(&mut initial)?;
+
+        writer.write_all(cmd_json.as_bytes())?;
+        writer.write_all(b"\n")?;
+        writer.flush()?;
+
+        loop {
+            let mut line = String::new();
+            let n = reader.read_line(&mut line)?;
+            if n == 0 {
+                anyhow::bail!("unexpected EOF waiting for IPC reply");
+            }
+            if line.contains(r#""type":"reply""#) {
+                return Ok(line);
+            }
+        }
+    };
+
+    let stream = UnixStream::connect(&server.socket_path)?;
+    let conn = Connection::from_socket(stream)?;
+    let mut event_queue = conn.new_event_queue::<TestClientState>();
+    let qh = event_queue.handle();
+
+    let mut client_state = TestClientState::default();
+    conn.display().get_registry(&qh, ());
+    event_queue.roundtrip(&mut client_state)?;
+
+    let create_reply = send_ipc_cmd(
+        r#"{"version":1,"cmd":"create_virtual_output","width":800,"height":600,"refresh_mhz":60000,"scale":1.0,"exclusive":false}"#,
+    )?;
+    assert!(
+        create_reply.contains(r#""ok":true"#) && create_reply.contains(r#""name":"VIRTUAL-1""#),
+        "expected VIRTUAL-1 created, got: {create_reply}"
+    );
+
+    let find_output = |st: &TestClientState, target: &str| -> Option<wl_output::WlOutput> {
+        st.all_outputs
+            .iter()
+            .find(|(_, name)| name.as_deref() == Some(target))
+            .map(|(out, _)| out.clone())
+    };
+    for _ in 0..20 {
+        event_queue.roundtrip(&mut client_state)?;
+        if find_output(&client_state, "VIRTUAL-1").is_some()
+            && find_output(&client_state, "veyra-headless-0").is_some()
+        {
+            break;
+        }
+        thread::sleep(Duration::from_millis(10));
+    }
+    let phys_output =
+        find_output(&client_state, "veyra-headless-0").expect("expected physical wl_output");
+    let virt_output = find_output(&client_state, "VIRTUAL-1").expect("expected VIRTUAL-1 wl_output");
+
+    let sc_mgr = client_state
+        .screencopy_mgr
+        .as_ref()
+        .expect("compositor must advertise zwlr_screencopy_manager_v1")
+        .clone();
+    let shm = client_state.shm.as_ref().unwrap().clone();
+
+    let lock_mgr = client_state.session_lock_mgr.as_ref().unwrap().clone();
+    let _lock = lock_mgr.lock(&qh, ());
+    event_queue.roundtrip(&mut client_state)?;
+    assert!(client_state.lock_acquired);
+
+    let mut attempt_shm_capture =
+        |st: &mut TestClientState, out: &wl_output::WlOutput| -> anyhow::Result<Option<[u8; 4]>> {
+            st.screencopy_buffer_spec = None;
+            st.screencopy_buffer_done = false;
+            st.screencopy_ready = false;
+            st.screencopy_failed = false;
+
+            let frame = sc_mgr.capture_output(0, out, &qh, ());
+            event_queue.roundtrip(st)?;
+            if st.screencopy_failed {
+                frame.destroy();
+                return Ok(None);
+            }
+            assert!(st.screencopy_buffer_done);
+            let (fmt, w, h, stride) = st
+                .screencopy_buffer_spec
+                .expect("screencopy must advertise shm buffer spec");
+            let byte_len = (stride * h) as usize;
+            let mut backing = tempfile::tempfile()?;
+            backing.write_all(&vec![0u8; byte_len])?;
+            backing.flush()?;
+
+            let pool = shm.create_pool(backing.as_fd(), byte_len as i32, &qh, ());
+            let buf = pool.create_buffer(0, w as i32, h as i32, stride as i32, fmt, &qh, ());
+            pool.destroy();
+
+            frame.copy(&buf);
+            for _ in 0..20 {
+                event_queue.roundtrip(st)?;
+                if st.screencopy_ready || st.screencopy_failed {
+                    break;
+                }
+                thread::sleep(Duration::from_millis(10));
+            }
+            let px = if st.screencopy_ready && !st.screencopy_failed {
+                backing.seek(SeekFrom::Start(0))?;
+                let mut first_px = [0u8; 4];
+                backing.read_exact(&mut first_px)?;
+                Some(first_px)
+            } else {
+                None
+            };
+            frame.destroy();
+            buf.destroy();
+            Ok(px)
+        };
+
+    // 1. Default allow_remote_lock_screen=true: VIRTUAL-1 wl_shm succeeds while locked,
+    //    whereas physical output stays fail-closed.
+    let virt_px = attempt_shm_capture(&mut client_state, &virt_output)?
+        .expect("VIRTUAL-1 wl_shm screencopy must succeed while locked when allow_remote_lock_screen=true");
+    assert_eq!(virt_px[3], 255);
+    assert!(virt_px[0] > 0 || virt_px[1] > 0 || virt_px[2] > 0);
+    assert!(
+        attempt_shm_capture(&mut client_state, &phys_output)?.is_none(),
+        "physical output screencopy must remain fail-closed while locked"
+    );
+
+    // 2. Disable allow_remote_lock_screen: VIRTUAL-1 wl_shm must now fail closed while locked.
+    let disable_lock_remote =
+        send_ipc_cmd(r#"{"version":1,"cmd":"set_remote_config","allow_lock_screen":false}"#)?;
+    assert!(disable_lock_remote.contains(r#""ok":true"#));
+    assert!(
+        attempt_shm_capture(&mut client_state, &virt_output)?.is_none(),
+        "VIRTUAL-1 wl_shm screencopy must fail closed once allow_remote_lock_screen=false"
+    );
+
+    _lock.unlock_and_destroy();
+    event_queue.roundtrip(&mut client_state)?;
     server.stop()?;
     Ok(())
 }

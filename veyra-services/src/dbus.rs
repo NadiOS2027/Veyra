@@ -349,6 +349,74 @@ impl SystemInterface {
         action_reply(res, &snap)
     }
 
+    async fn create_virtual_output(
+        &self,
+        name: &str,
+        width: i32,
+        height: i32,
+        refresh_mhz: i32,
+        scale: f64,
+        exclusive: bool,
+    ) -> String {
+        match crate::compositor_bridge::send_compositor_command(json!({
+            "version": 1,
+            "cmd": "create_virtual_output",
+            "name": name,
+            "width": width,
+            "height": height,
+            "refresh_mhz": refresh_mhz,
+            "scale": scale,
+            "exclusive": exclusive,
+        }))
+        .await
+        {
+            Ok(reply) => reply.to_string(),
+            Err(err) => json!({ "ok": false, "error": err }).to_string(),
+        }
+    }
+
+    async fn destroy_virtual_output(&self, name: &str) -> String {
+        match crate::compositor_bridge::send_compositor_command(json!({
+            "version": 1,
+            "cmd": "destroy_virtual_output",
+            "name": name,
+        }))
+        .await
+        {
+            Ok(reply) => reply.to_string(),
+            Err(err) => json!({ "ok": false, "error": err }).to_string(),
+        }
+    }
+
+    async fn set_remote_config(&self, physical_dpms_off: i32, allow_lock_screen: i32) -> String {
+        let mut cmd = serde_json::Map::new();
+        cmd.insert("version".to_string(), json!(1));
+        cmd.insert("cmd".to_string(), json!("set_remote_config"));
+        if physical_dpms_off >= 0 {
+            cmd.insert("physical_dpms_off".to_string(), json!(physical_dpms_off != 0));
+        }
+        if allow_lock_screen >= 0 {
+            cmd.insert("allow_lock_screen".to_string(), json!(allow_lock_screen != 0));
+        }
+        match crate::compositor_bridge::send_compositor_command(JsonValue::Object(cmd)).await {
+            Ok(reply) => reply.to_string(),
+            Err(err) => json!({ "ok": false, "error": err }).to_string(),
+        }
+    }
+
+    async fn get_compositor_outputs_json(&self) -> String {
+        match crate::compositor_bridge::query_compositor_state().await {
+            Ok(state) => json!({
+                "ok": true,
+                "outputs": state.get("outputs").cloned().unwrap_or_else(|| json!([])),
+                "remote_physical_dpms_off": state.get("remote_physical_dpms_off").and_then(JsonValue::as_bool).unwrap_or(false),
+                "allow_remote_lock_screen": state.get("allow_remote_lock_screen").and_then(JsonValue::as_bool).unwrap_or(true),
+            })
+            .to_string(),
+            Err(err) => json!({ "ok": false, "error": err }).to_string(),
+        }
+    }
+
     #[zbus(signal)]
     async fn system_changed(emitter: &SignalEmitter<'_>, snapshot_json: &str) -> zbus::Result<()>;
 }
