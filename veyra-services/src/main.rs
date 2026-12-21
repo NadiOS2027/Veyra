@@ -8,7 +8,7 @@ use tokio::signal;
 use tracing::{debug, info, warn};
 use tracing_subscriber::EnvFilter;
 use veyra_services::{
-    adapters, compositor_bridge, config, dbus, readiness,
+    adapters, bluetooth, compositor_bridge, config, dbus, readiness,
     state::{ServiceEvent, ServiceState},
     watcher,
 };
@@ -17,7 +17,7 @@ use zbus::Connection;
 #[derive(Debug, Parser)]
 #[command(
     name = "veyra-services",
-    version,
+    version = option_env!("NADI_UNIFIED_VERSION").unwrap_or(env!("CARGO_PKG_VERSION")),
     about = "Veyra Desktop authoritative configuration authority and system adapter daemon"
 )]
 struct Cli {
@@ -149,6 +149,11 @@ async fn main() -> anyhow::Result<()> {
 
     let watcher_handle = watcher::spawn_config_watcher(state.clone());
     let bridge_handle = compositor_bridge::spawn_compositor_bridge(state.clone(), cli.ipc_socket);
+    let bt_handle = if !cli.no_dbus {
+        Some(bluetooth::spawn_bluetooth_supervisor(state.clone()))
+    } else {
+        None
+    };
 
     let (initial_power_profile, initial_appearance, initial_config) = {
         let guard = state.inner.read().await;
@@ -320,6 +325,9 @@ async fn main() -> anyhow::Result<()> {
 
     watcher_handle.abort();
     bridge_handle.abort();
+    if let Some(h) = bt_handle {
+        h.abort();
+    }
     power_handle.abort();
     appearance_handle.abort();
     if let Some(h) = dbus_signal_handle {

@@ -23,7 +23,7 @@ use zbus::Connection;
 #[derive(Debug, Parser)]
 #[command(
     name = "xdg-desktop-portal-veyra",
-    version,
+    version = option_env!("NADI_UNIFIED_VERSION").unwrap_or(env!("CARGO_PKG_VERSION")),
     about = "Veyra Desktop XDG Desktop Portal backend (org.freedesktop.impl.portal.desktop.veyra)"
 )]
 struct Cli {

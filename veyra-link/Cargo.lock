@@ -950,7 +950,7 @@ dependencies = [
 
 [[package]]
 name = "nadi-link-core"
-version = "2.0.0"
+version = "26.12.1"
 dependencies = [
  "axum",
  "base64",
@@ -990,7 +990,7 @@ dependencies = [
 
 [[package]]
 name = "nadi-linkd"
-version = "2.0.0"
+version = "26.12.1"
 dependencies = [
  "anyhow",
  "base64",

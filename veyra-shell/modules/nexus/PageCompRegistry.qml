@@ -236,6 +236,14 @@ QtObject {
                 }
             }
         },
+        Component {
+            // 13: Emily AI
+            StackPage {
+                Component {
+                    EmilyPage {}
+                }
+            }
+        },
 
         // About
         Component {

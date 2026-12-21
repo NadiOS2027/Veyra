@@ -131,6 +131,14 @@ QtObject {
             category: "os",
             nadiOnly: true
         },
+        {
+            key: "emily",
+            label: Tr.tr("Emily AI"),
+            icon: "auto_awesome",
+            description: Tr.tr("Voice assistant, cloud model & permissions"),
+            category: "os",
+            nadiOnly: true
+        },
 
         // About
         {

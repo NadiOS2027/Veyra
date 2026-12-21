@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Services
 import qs.components
 import qs.services
 import qs.modules.bar.components
@@ -19,6 +20,7 @@ ColumnLayout {
     required property BarPopouts.Wrapper popouts
     required property bool fullscreen
     readonly property int vPadding: Tokens.padding.large
+    readonly property bool showEmilyMicGuard: NadiEmily.available && (NadiEmily.micActive || NadiEmily.wakeActive || NadiEmily.micMuted)
 
     function closeTray(): void {
         if (!Config.bar.tray.compact)
@@ -78,6 +80,10 @@ ColumnLayout {
                 popouts.hasCurrent = false;
                 tray.expanded = true;
             }
+        } else if (id === "emilyMic") {
+            popouts.currentName = "emilymic";
+            popouts.currentCenter = (ch.item as Item).mapToItem(root, 0, (ch.item as Item).implicitHeight / 2).y ?? 0;
+            popouts.hasCurrent = true;
         } else if (id === "activeWindow" && Config.bar.popouts.activeWindow && Config.bar.activeWindow.showOnHover) {
             popouts.currentName = id.toLowerCase();
             popouts.currentCenter = (ch.item as Item).mapToItem(root, 0, (ch.item as Item).implicitHeight / 2).y ?? 0;
@@ -117,7 +123,22 @@ ColumnLayout {
         id: repeater
 
         model: ScriptModel {
-            values: root.Config.bar.entries.values.filter(e => e.enabled)
+            values: {
+                const list = root.Config.bar.entries.values.filter(e => e.enabled && e.id !== "emilyMic");
+                if (!root.showEmilyMicGuard)
+                    return list;
+                const copy = list.slice();
+                let insertAt = copy.findIndex(e => e.id === "statusIcons");
+                if (insertAt < 0)
+                    insertAt = copy.findIndex(e => e.id === "power");
+                if (insertAt < 0)
+                    insertAt = copy.length;
+                copy.splice(insertAt, 0, {
+                    id: "emilyMic",
+                    enabled: true
+                });
+                return copy;
+            }
         }
 
         DelegateChooser {
@@ -171,6 +192,14 @@ ColumnLayout {
                 delegate: EntryWrapper {
                     Clock {
                         objectName: "taskbarClock"
+                    }
+                }
+            }
+            DelegateChoice {
+                roleValue: "emilyMic"
+                delegate: EntryWrapper {
+                    EmilyMicIndicator {
+                        objectName: "taskbarEmilyMic"
                     }
                 }
             }

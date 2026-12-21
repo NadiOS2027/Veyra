@@ -6,6 +6,7 @@ import Quickshell.Bluetooth
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.services
@@ -17,7 +18,7 @@ PageBase {
 
     readonly property BluetoothDevice device: nState.selectedBtDevice
     readonly property bool connected: device?.state === BluetoothDeviceState.Connected
-    readonly property bool loading: device?.state === BluetoothDeviceState.Connecting || device?.state === BluetoothDeviceState.Disconnecting
+    readonly property bool loading: device?.state === BluetoothDeviceState.Connecting || device?.state === BluetoothDeviceState.Disconnecting || (device && VeyraServices.busyBluetoothDevicePath === device.dbusPath)
 
     readonly property string statusText: {
         if (!device)
@@ -105,7 +106,18 @@ PageBase {
                 implicitWidth: connectBtnContent.implicitWidth + Tokens.padding.extraLarge * 2
                 implicitHeight: connectBtnContent.implicitHeight + Tokens.padding.medium * 2
 
-                onClicked: root.device.connected = !root.connected
+                onClicked: {
+                    if (!root.device)
+                        return;
+                    if (root.connected) {
+                        root.device.connected = false;
+                    } else if (VeyraServices.available) {
+                        VeyraServices.connectBluetoothDevice(root.device.dbusPath);
+                    } else {
+                        root.device.trusted = true;
+                        root.device.connected = true;
+                    }
+                }
 
                 AnimLoader {
                     id: connectBtnContent

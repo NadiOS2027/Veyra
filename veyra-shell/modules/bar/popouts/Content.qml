@@ -105,6 +105,11 @@ Item {
         }
 
         Popout {
+            name: "emilymic"
+            sourceComponent: EmilyMicPopout {}
+        }
+
+        Popout {
             name: "battery"
             sourceComponent: Battery {}
         }

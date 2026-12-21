@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     QCoreApplication::setApplicationName(QStringLiteral("veyra-capture"));
     QCoreApplication::setOrganizationName(QStringLiteral("Veyra"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral(VEYRA_APP_VERSION));
     QGuiApplication::setDesktopFileName(QStringLiteral("org.veyra.Capture"));
     QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.veyra.Capture")));
 

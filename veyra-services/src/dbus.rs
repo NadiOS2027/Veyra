@@ -309,7 +309,9 @@ impl ConfigInterface {
 }
 
 /// D-Bus interface `org.veyra.Services1.System` at `/org/veyra/Services1/System`.
-pub struct SystemInterface;
+pub struct SystemInterface {
+    pub state: ServiceState,
+}
 
 fn action_reply(res: Result<(), String>, snapshot: &adapters::SystemSnapshot) -> String {
     match res {
@@ -344,9 +346,77 @@ impl SystemInterface {
     }
 
     async fn set_bluetooth_enabled(&self, enabled: bool) -> String {
-        let res = adapters::set_bluetooth_enabled(enabled).await;
-        let snap = adapters::collect_system_snapshot().await;
-        action_reply(res, &snap)
+        match crate::bluetooth::set_bluetooth_enabled(&self.state, enabled).await {
+            Ok(bt_payload) => {
+                let snap = adapters::collect_system_snapshot().await;
+                json!({
+                    "ok": true,
+                    "bluetooth": bt_payload,
+                    "snapshot": snap,
+                })
+                .to_string()
+            }
+            Err(bt_err) => {
+                let res = adapters::set_bluetooth_enabled(enabled).await;
+                let snap = adapters::collect_system_snapshot().await;
+                match res {
+                    Ok(()) => json!({ "ok": true, "snapshot": snap }).to_string(),
+                    Err(cli_err) => json!({
+                        "ok": false,
+                        "error": format!("{bt_err}; fallback: {cli_err}"),
+                        "snapshot": snap,
+                    })
+                    .to_string(),
+                }
+            }
+        }
+    }
+
+    async fn get_bluetooth_adapters_json(&self) -> String {
+        crate::bluetooth::get_adapters_json(&self.state)
+            .await
+            .to_string()
+    }
+
+    async fn select_bluetooth_adapter(&self, address: &str) -> String {
+        match crate::bluetooth::select_bluetooth_adapter(&self.state, address).await {
+            Ok(payload) => payload.to_string(),
+            Err(err) => json!({ "ok": false, "error": err }).to_string(),
+        }
+    }
+
+    async fn pair_and_connect_bluetooth_device(&self, device_path: &str) -> String {
+        match crate::bluetooth::pair_and_connect_device(&self.state, device_path).await {
+            Ok(bt_payload) => json!({
+                "ok": true,
+                "device_path": device_path,
+                "bluetooth": bt_payload,
+            })
+            .to_string(),
+            Err(err) => json!({
+                "ok": false,
+                "device_path": device_path,
+                "error": err,
+            })
+            .to_string(),
+        }
+    }
+
+    async fn connect_bluetooth_device(&self, device_path: &str) -> String {
+        match crate::bluetooth::connect_device(&self.state, device_path).await {
+            Ok(bt_payload) => json!({
+                "ok": true,
+                "device_path": device_path,
+                "bluetooth": bt_payload,
+            })
+            .to_string(),
+            Err(err) => json!({
+                "ok": false,
+                "device_path": device_path,
+                "error": err,
+            })
+            .to_string(),
+        }
     }
 
     async fn create_virtual_output(
@@ -510,7 +580,12 @@ pub async fn serve_on_connection(
         )
         .await?;
     conn.object_server()
-        .at(DBUS_SYSTEM_PATH, SystemInterface)
+        .at(
+            DBUS_SYSTEM_PATH,
+            SystemInterface {
+                state: state.clone(),
+            },
+        )
         .await?;
     conn.object_server()
         .at(

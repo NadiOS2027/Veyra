@@ -1,6 +1,16 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(veyra-apps VERSION 0.1.0 LANGUAGES C CXX)
+project(veyra-apps VERSION 26.12.1 LANGUAGES C CXX)
+
+if(NOT DEFINED VEYRA_UNIFIED_VERSION)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../VERSION")
+        file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/../VERSION" _veyra_ver_lines LIMIT_COUNT 1)
+        string(STRIP "${_veyra_ver_lines}" VEYRA_UNIFIED_VERSION)
+    else()
+        set(VEYRA_UNIFIED_VERSION "${PROJECT_VERSION}")
+    endif()
+endif()
+add_compile_definitions(VEYRA_APP_VERSION="${VEYRA_UNIFIED_VERSION}")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

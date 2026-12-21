@@ -13,7 +13,7 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     QCoreApplication::setApplicationName(QStringLiteral("veyra-viewer"));
     QCoreApplication::setOrganizationName(QStringLiteral("Veyra"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral(VEYRA_APP_VERSION));
     QGuiApplication::setDesktopFileName(QStringLiteral("org.veyra.Viewer"));
 
     QCommandLineParser parser;

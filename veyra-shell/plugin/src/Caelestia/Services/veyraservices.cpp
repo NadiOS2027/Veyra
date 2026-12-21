@@ -49,6 +49,9 @@ constexpr auto kDbusPropsIface = "org.freedesktop.DBus.Properties";
 constexpr auto kFcitxBusName = "org.fcitx.Fcitx5";
 constexpr auto kFcitxControllerPath = "/controller";
 constexpr auto kFcitxControllerIface = "org.fcitx.Fcitx.Controller1";
+constexpr auto kBluezBusName = "org.bluez";
+constexpr auto kBluezAdapterIface = "org.bluez.Adapter1";
+constexpr auto kDbusObjectManagerIface = "org.freedesktop.DBus.ObjectManager";
 
 QString resolveSettingsBinary() {
     const QString envBin = qEnvironmentVariable("VEYRA_SETTINGS_BIN");
@@ -351,10 +354,35 @@ VeyraServices::VeyraServices(QObject* parent)
             u"PropertiesChanged"_s,
             this,
             SLOT(onTimedatePropertiesChanged(QString, QVariantMap, QStringList)));
+
+        sysBus.connect(
+            QString::fromLatin1(kBluezBusName),
+            u"/"_s,
+            QString::fromLatin1(kDbusObjectManagerIface),
+            u"InterfacesAdded"_s,
+            this,
+            SLOT(onBluezTopologyChanged()));
+
+        sysBus.connect(
+            QString::fromLatin1(kBluezBusName),
+            u"/"_s,
+            QString::fromLatin1(kDbusObjectManagerIface),
+            u"InterfacesRemoved"_s,
+            this,
+            SLOT(onBluezTopologyChanged()));
+
+        sysBus.connect(
+            QString::fromLatin1(kBluezBusName),
+            QString(),
+            QString::fromLatin1(kDbusPropsIface),
+            u"PropertiesChanged"_s,
+            this,
+            SLOT(onBluezPropertiesChanged(QString, QVariantMap, QStringList)));
     }
 
     refresh();
     refreshTimezone();
+    refreshBluetoothAdapters();
 }
 
 void VeyraServices::setAvailable(bool available) {
@@ -483,6 +511,7 @@ void VeyraServices::refresh() {
     }
 
     refreshClipboardHistory();
+    refreshBluetoothAdapters();
 }
 
 void VeyraServices::refreshClipboardHistory() {
@@ -1202,13 +1231,259 @@ void VeyraServices::onTimedatePropertiesChanged(
     }
 }
 
-void VeyraServices::onDbusConfigChanged(const QStringList&, const QString& configJson) {
+void VeyraServices::onDbusConfigChanged(const QStringList& changedKeys, const QString& configJson) {
     bool ok = false;
     const QVariantMap parsed = parseJsonMap(configJson, &ok);
     if (ok) {
         setAvailable(true);
         setConfig(parsed);
+        if (changedKeys.contains(u"services.bluetooth_adapter"_s))
+            refreshBluetoothAdapters();
     }
+}
+
+void VeyraServices::onBluezTopologyChanged() {
+    refreshBluetoothAdapters();
+}
+
+void VeyraServices::onBluezPropertiesChanged(
+    const QString& interfaceName,
+    const QVariantMap& changedProps,
+    const QStringList&) {
+    if (interfaceName != QString::fromLatin1(kBluezAdapterIface))
+        return;
+    if (changedProps.contains(u"Powered"_s)
+        || changedProps.contains(u"Pairable"_s)
+        || changedProps.contains(u"Connectable"_s)
+        || changedProps.contains(u"Alias"_s)) {
+        refreshBluetoothAdapters();
+    }
+}
+
+void VeyraServices::applyBluetoothAdaptersPayload(const QVariantMap& payload) {
+    if (!payload.contains(u"adapters"_s))
+        return;
+    const QVariantList nextAdapters = payload.value(u"adapters"_s).toList();
+    const QString nextActive = payload.value(u"active_adapter_path"_s).toString();
+    const QString nextConfigured = payload.value(u"configured_adapter"_s).toString();
+    if (m_bluetoothAdapters == nextAdapters
+        && m_activeBluetoothAdapterPath == nextActive
+        && m_configuredBluetoothAdapter == nextConfigured) {
+        return;
+    }
+    m_bluetoothAdapters = nextAdapters;
+    m_activeBluetoothAdapterPath = nextActive;
+    m_configuredBluetoothAdapter = nextConfigured;
+    emit bluetoothAdaptersChanged();
+}
+
+void VeyraServices::setBusyBluetoothDevicePath(const QString& path) {
+    if (m_busyBluetoothDevicePath == path)
+        return;
+    m_busyBluetoothDevicePath = path;
+    emit busyBluetoothDevicePathChanged();
+}
+
+void VeyraServices::refreshBluetoothAdapters() {
+    auto bus = QDBusConnection::sessionBus();
+    if (!bus.isConnected())
+        return;
+
+    QDBusMessage msg = QDBusMessage::createMethodCall(
+        QString::fromLatin1(kBusName),
+        QString::fromLatin1(kSystemPath),
+        QString::fromLatin1(kSystemIface),
+        u"GetBluetoothAdaptersJson"_s);
+
+    QDBusPendingCall pending = bus.asyncCall(msg, 8000);
+    auto* watcher = new QDBusPendingCallWatcher(pending, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* w) {
+        QDBusPendingReply<QString> reply = *w;
+        w->deleteLater();
+        if (reply.isError())
+            return;
+        bool ok = false;
+        const QVariantMap map = parseJsonMap(reply.value(), &ok);
+        if (ok)
+            applyBluetoothAdaptersPayload(map);
+    });
+}
+
+void VeyraServices::setBluetoothPower(bool enabled) {
+    auto bus = QDBusConnection::sessionBus();
+    if (!bus.isConnected()) {
+        emit bluetoothActionFinished(QString(), u"power"_s, false, u"Session D-Bus unavailable"_s);
+        return;
+    }
+
+    QDBusMessage msg = QDBusMessage::createMethodCall(
+        QString::fromLatin1(kBusName),
+        QString::fromLatin1(kSystemPath),
+        QString::fromLatin1(kSystemIface),
+        u"SetBluetoothEnabled"_s);
+    msg << enabled;
+
+    QDBusPendingCall pending = bus.asyncCall(msg, 12000);
+    auto* watcher = new QDBusPendingCallWatcher(pending, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* w) {
+        QDBusPendingReply<QString> reply = *w;
+        w->deleteLater();
+        if (reply.isError()) {
+            emit bluetoothActionFinished(QString(), u"power"_s, false, reply.error().message());
+            return;
+        }
+        bool ok = false;
+        const QVariantMap map = parseJsonMap(reply.value(), &ok);
+        if (!ok) {
+            emit bluetoothActionFinished(QString(), u"power"_s, false, u"Invalid reply from veyra-services"_s);
+            return;
+        }
+        if (map.contains(u"bluetooth"_s))
+            applyBluetoothAdaptersPayload(map.value(u"bluetooth"_s).toMap());
+        else
+            refreshBluetoothAdapters();
+        emit bluetoothActionFinished(
+            QString(),
+            u"power"_s,
+            map.value(u"ok"_s).toBool(),
+            map.value(u"error"_s).toString());
+    });
+}
+
+void VeyraServices::selectBluetoothAdapter(const QString& address) {
+    auto bus = QDBusConnection::sessionBus();
+    if (!bus.isConnected()) {
+        emit bluetoothActionFinished(address, u"select"_s, false, u"Session D-Bus unavailable"_s);
+        return;
+    }
+
+    QDBusMessage msg = QDBusMessage::createMethodCall(
+        QString::fromLatin1(kBusName),
+        QString::fromLatin1(kSystemPath),
+        QString::fromLatin1(kSystemIface),
+        u"SelectBluetoothAdapter"_s);
+    msg << address;
+
+    QDBusPendingCall pending = bus.asyncCall(msg, 12000);
+    auto* watcher = new QDBusPendingCallWatcher(pending, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, address](QDBusPendingCallWatcher* w) {
+        QDBusPendingReply<QString> reply = *w;
+        w->deleteLater();
+        if (reply.isError()) {
+            emit bluetoothActionFinished(address, u"select"_s, false, reply.error().message());
+            return;
+        }
+        bool ok = false;
+        const QVariantMap map = parseJsonMap(reply.value(), &ok);
+        if (!ok) {
+            emit bluetoothActionFinished(address, u"select"_s, false, u"Invalid reply from veyra-services"_s);
+            return;
+        }
+        applyBluetoothAdaptersPayload(map);
+        emit bluetoothActionFinished(
+            address,
+            u"select"_s,
+            map.value(u"ok"_s).toBool(),
+            map.value(u"error"_s).toString());
+    });
+}
+
+void VeyraServices::pairAndConnectBluetooth(const QString& devicePath) {
+    if (devicePath.trimmed().isEmpty()) {
+        emit bluetoothActionFinished(devicePath, u"pair"_s, false, u"Empty device path"_s);
+        return;
+    }
+    auto bus = QDBusConnection::sessionBus();
+    if (!bus.isConnected()) {
+        emit bluetoothActionFinished(devicePath, u"pair"_s, false, u"Session D-Bus unavailable"_s);
+        return;
+    }
+
+    setBusyBluetoothDevicePath(devicePath);
+
+    QDBusMessage msg = QDBusMessage::createMethodCall(
+        QString::fromLatin1(kBusName),
+        QString::fromLatin1(kSystemPath),
+        QString::fromLatin1(kSystemIface),
+        u"PairAndConnectBluetoothDevice"_s);
+    msg << devicePath;
+
+    QDBusPendingCall pending = bus.asyncCall(msg, 45000);
+    auto* watcher = new QDBusPendingCallWatcher(pending, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, devicePath](QDBusPendingCallWatcher* w) {
+        QDBusPendingReply<QString> reply = *w;
+        w->deleteLater();
+        if (m_busyBluetoothDevicePath == devicePath)
+            setBusyBluetoothDevicePath(QString());
+        if (reply.isError()) {
+            emit bluetoothActionFinished(devicePath, u"pair"_s, false, reply.error().message());
+            return;
+        }
+        bool ok = false;
+        const QVariantMap map = parseJsonMap(reply.value(), &ok);
+        if (!ok) {
+            emit bluetoothActionFinished(devicePath, u"pair"_s, false, u"Invalid reply from veyra-services"_s);
+            return;
+        }
+        if (map.contains(u"bluetooth"_s))
+            applyBluetoothAdaptersPayload(map.value(u"bluetooth"_s).toMap());
+        else
+            refreshBluetoothAdapters();
+        emit bluetoothActionFinished(
+            devicePath,
+            u"pair"_s,
+            map.value(u"ok"_s).toBool(),
+            map.value(u"error"_s).toString());
+    });
+}
+
+void VeyraServices::connectBluetoothDevice(const QString& devicePath) {
+    if (devicePath.trimmed().isEmpty()) {
+        emit bluetoothActionFinished(devicePath, u"connect"_s, false, u"Empty device path"_s);
+        return;
+    }
+    auto bus = QDBusConnection::sessionBus();
+    if (!bus.isConnected()) {
+        emit bluetoothActionFinished(devicePath, u"connect"_s, false, u"Session D-Bus unavailable"_s);
+        return;
+    }
+
+    setBusyBluetoothDevicePath(devicePath);
+
+    QDBusMessage msg = QDBusMessage::createMethodCall(
+        QString::fromLatin1(kBusName),
+        QString::fromLatin1(kSystemPath),
+        QString::fromLatin1(kSystemIface),
+        u"ConnectBluetoothDevice"_s);
+    msg << devicePath;
+
+    QDBusPendingCall pending = bus.asyncCall(msg, 25000);
+    auto* watcher = new QDBusPendingCallWatcher(pending, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, devicePath](QDBusPendingCallWatcher* w) {
+        QDBusPendingReply<QString> reply = *w;
+        w->deleteLater();
+        if (m_busyBluetoothDevicePath == devicePath)
+            setBusyBluetoothDevicePath(QString());
+        if (reply.isError()) {
+            emit bluetoothActionFinished(devicePath, u"connect"_s, false, reply.error().message());
+            return;
+        }
+        bool ok = false;
+        const QVariantMap map = parseJsonMap(reply.value(), &ok);
+        if (!ok) {
+            emit bluetoothActionFinished(devicePath, u"connect"_s, false, u"Invalid reply from veyra-services"_s);
+            return;
+        }
+        if (map.contains(u"bluetooth"_s))
+            applyBluetoothAdaptersPayload(map.value(u"bluetooth"_s).toMap());
+        else
+            refreshBluetoothAdapters();
+        emit bluetoothActionFinished(
+            devicePath,
+            u"connect"_s,
+            map.value(u"ok"_s).toBool(),
+            map.value(u"error"_s).toString());
+    });
 }
 
 void VeyraServices::onDbusEffectiveStateChanged(const QString& effectiveJson) {

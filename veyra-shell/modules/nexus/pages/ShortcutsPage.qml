@@ -43,6 +43,7 @@ PageBase {
         move_workspace_next: "Super+Down",
         cycle_output: "Super+O",
         move_window_to_output: "Shift+Super+O",
+        toggle_emily_text: "Super+A",
         toggle_prism_ab: "Super+P",
         quit_compositor: "Super+Escape"
     })
@@ -332,6 +333,11 @@ PageBase {
         BindingRow {
             actionKey: "toggle_clipboard"
             label: Tr.tr("Toggle clipboard history")
+        }
+
+        BindingRow {
+            actionKey: "toggle_emily_text"
+            label: Tr.tr("Ask Emily")
         }
 
         BindingRow {

@@ -50,6 +50,7 @@ pub struct VeyraConfig {
     pub keybindings: KeybindingsConfig,
     pub services: ServicesSectionConfig,
     pub remote: RemoteConfig,
+    pub emily: EmilyConfig,
 }
 
 impl Default for VeyraConfig {
@@ -65,6 +66,7 @@ impl Default for VeyraConfig {
             keybindings: KeybindingsConfig::default(),
             services: ServicesSectionConfig::default(),
             remote: RemoteConfig::default(),
+            emily: EmilyConfig::default(),
         }
     }
 }
@@ -99,6 +101,10 @@ fn default_output_transform() -> String {
 
 fn default_kb_move_window_to_output() -> String {
     "Shift+Super+O".to_string()
+}
+
+fn default_kb_toggle_emily_text() -> String {
+    "Super+A".to_string()
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -326,6 +332,8 @@ pub struct KeybindingsConfig {
     pub cycle_output: String,
     #[serde(default = "default_kb_move_window_to_output")]
     pub move_window_to_output: String,
+    #[serde(default = "default_kb_toggle_emily_text")]
+    pub toggle_emily_text: String,
     pub toggle_prism_ab: String,
     pub quit_compositor: String,
 }
@@ -357,6 +365,7 @@ impl Default for KeybindingsConfig {
             move_workspace_next: "Super+Down".to_string(),
             cycle_output: "Super+O".to_string(),
             move_window_to_output: default_kb_move_window_to_output(),
+            toggle_emily_text: default_kb_toggle_emily_text(),
             toggle_prism_ab: "Super+P".to_string(),
             quit_compositor: "Super+Escape".to_string(),
         }
@@ -364,7 +373,7 @@ impl Default for KeybindingsConfig {
 }
 
 impl KeybindingsConfig {
-    pub fn action_entries(&self) -> [(&'static str, &str); 26] {
+    pub fn action_entries(&self) -> [(&'static str, &str); 27] {
         [
             ("toggle_launcher", &self.toggle_launcher),
             ("open_terminal", &self.open_terminal),
@@ -390,6 +399,7 @@ impl KeybindingsConfig {
             ("move_workspace_next", &self.move_workspace_next),
             ("cycle_output", &self.cycle_output),
             ("move_window_to_output", &self.move_window_to_output),
+            ("toggle_emily_text", &self.toggle_emily_text),
             ("toggle_prism_ab", &self.toggle_prism_ab),
             ("quit_compositor", &self.quit_compositor),
         ]
@@ -403,6 +413,7 @@ pub struct ServicesSectionConfig {
     pub notifications_timeout_ms: u32,
     pub clipboard_history_enabled: bool,
     pub audio_default_step: f64,
+    pub bluetooth_adapter: String,
 }
 
 impl Default for ServicesSectionConfig {
@@ -412,6 +423,7 @@ impl Default for ServicesSectionConfig {
             notifications_timeout_ms: 5000,
             clipboard_history_enabled: true,
             audio_default_step: 0.05,
+            bluetooth_adapter: String::new(),
         }
     }
 }
@@ -438,6 +450,84 @@ impl Default for RemoteConfig {
             virtual_scale: 1.0,
             exclusive_physical_dpms: false,
             allow_lock_screen: true,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct EmilyToolPermissionsConfig {
+    pub allow_read_state: bool,
+    pub allow_desktop_control: bool,
+    pub allow_app_launch: bool,
+    pub allow_system_control: bool,
+    pub allow_clipboard_read: bool,
+    pub allow_screen_capture: bool,
+    pub allow_run_command: bool,
+}
+
+impl Default for EmilyToolPermissionsConfig {
+    fn default() -> Self {
+        Self {
+            allow_read_state: true,
+            allow_desktop_control: true,
+            allow_app_launch: true,
+            allow_system_control: true,
+            allow_clipboard_read: true,
+            allow_screen_capture: true,
+            allow_run_command: true,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct EmilyConfig {
+    pub enabled: bool,
+    pub harness: String,
+    pub provider: String,
+    pub base_url: String,
+    pub model: String,
+    pub wake_word_enabled: bool,
+    pub wake_sensitivity: f32,
+    pub continuous_conversation: bool,
+    pub reasoning_effort: String,
+    pub speaker_verify_policy: String,
+    pub asr_backend: String,
+    pub tts_backend: String,
+    pub tts_voice: String,
+    pub tts_base_url: String,
+    pub tts_model: String,
+    pub auto_speak: bool,
+    pub fast_path_enabled: bool,
+    pub session_idle_new_minutes: u32,
+    pub lock_screen_policy: String,
+    pub tool_permissions: EmilyToolPermissionsConfig,
+}
+
+impl Default for EmilyConfig {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            harness: "opencode".to_string(),
+            provider: "openai".to_string(),
+            base_url: "https://api.openai.com/v1".to_string(),
+            model: "gpt-4o-mini".to_string(),
+            wake_word_enabled: false,
+            wake_sensitivity: 0.65,
+            continuous_conversation: false,
+            reasoning_effort: "low".to_string(),
+            speaker_verify_policy: "sensitive_only".to_string(),
+            asr_backend: "local_sensevoice".to_string(),
+            tts_backend: "local".to_string(),
+            tts_voice: "af_heart".to_string(),
+            tts_base_url: String::new(),
+            tts_model: "tts-1".to_string(),
+            auto_speak: true,
+            fast_path_enabled: true,
+            session_idle_new_minutes: 30,
+            lock_screen_policy: "fail_closed".to_string(),
+            tool_permissions: EmilyToolPermissionsConfig::default(),
         }
     }
 }
@@ -674,6 +764,8 @@ pub fn validate_keybinding_spec(raw: &str) -> Result<String, String> {
 fn strip_legacy_config_fields(root: &mut JsonValue) {
     if let Some(kb) = root.get_mut("keybindings").and_then(|v| v.as_object_mut()) {
         kb.remove("super_tap_launcher");
+        // Removed 2026-12-18: the separate Emily voice-orb shortcut was dropped; only toggle_emily_text remains.
+        kb.remove("toggle_emily");
     }
 }
 
@@ -930,6 +1022,20 @@ impl VeyraConfig {
                 self.services.audio_default_step
             )));
         }
+        let bt_adapter = self.services.bluetooth_adapter.trim();
+        if !bt_adapter.is_empty() && !bt_adapter.eq_ignore_ascii_case("auto") {
+            let parts: Vec<&str> = bt_adapter.split(':').collect();
+            let valid_mac = parts.len() == 6
+                && parts
+                    .iter()
+                    .all(|p| p.len() == 2 && p.bytes().all(|b| b.is_ascii_hexdigit()));
+            if !valid_mac {
+                return Err(ConfigError::Validation(format!(
+                    "services.bluetooth_adapter must be empty, 'auto', or XX:XX:XX:XX:XX:XX MAC (got '{}')",
+                    self.services.bluetooth_adapter
+                )));
+            }
+        }
         if !(640..=7680).contains(&self.remote.virtual_width) {
             return Err(ConfigError::Validation(format!(
                 "remote.virtual_width must be within [640, 7680] (got {})",
@@ -949,6 +1055,57 @@ impl VeyraConfig {
             )));
         }
         validate_scale(self.remote.virtual_scale, "remote.virtual_scale")?;
+
+        if !matches!(self.emily.harness.as_str(), "opencode" | "hermes") {
+            return Err(ConfigError::Validation(format!(
+                "emily.harness must be 'opencode' or 'hermes' (got '{}')",
+                self.emily.harness
+            )));
+        }
+        if !self.emily.wake_sensitivity.is_finite()
+            || !(0.0..=1.0).contains(&self.emily.wake_sensitivity)
+        {
+            return Err(ConfigError::Validation(format!(
+                "emily.wake_sensitivity must be within [0.0, 1.0] (got {})",
+                self.emily.wake_sensitivity
+            )));
+        }
+        if !matches!(
+            self.emily.reasoning_effort.as_str(),
+            "low" | "medium" | "high"
+        ) {
+            return Err(ConfigError::Validation(format!(
+                "emily.reasoning_effort must be 'low', 'medium', or 'high' (got '{}')",
+                self.emily.reasoning_effort
+            )));
+        }
+        if !matches!(
+            self.emily.speaker_verify_policy.as_str(),
+            "off" | "sensitive_only" | "strict"
+        ) {
+            return Err(ConfigError::Validation(format!(
+                "emily.speaker_verify_policy must be 'off', 'sensitive_only', or 'strict' (got '{}')",
+                self.emily.speaker_verify_policy
+            )));
+        }
+        if !matches!(self.emily.tts_backend.as_str(), "local" | "cloud" | "off") {
+            return Err(ConfigError::Validation(format!(
+                "emily.tts_backend must be 'local', 'cloud', or 'off' (got '{}')",
+                self.emily.tts_backend
+            )));
+        }
+        if self.emily.lock_screen_policy != "fail_closed" {
+            return Err(ConfigError::Validation(format!(
+                "emily.lock_screen_policy must be 'fail_closed' (got '{}')",
+                self.emily.lock_screen_policy
+            )));
+        }
+        if !(1..=1440).contains(&self.emily.session_idle_new_minutes) {
+            return Err(ConfigError::Validation(format!(
+                "emily.session_idle_new_minutes must be within [1, 1440] (got {})",
+                self.emily.session_idle_new_minutes
+            )));
+        }
 
         let mut seen_combos: BTreeMap<String, &'static str> = BTreeMap::new();
         for (action, raw_spec) in self.keybindings.action_entries() {
@@ -1622,6 +1779,22 @@ accent_color = "#f38ba8"
     }
 
     #[test]
+    fn legacy_toggle_emily_field_is_stripped_on_load() {
+        let legacy_toml = r#"
+schema_version = 1
+
+[keybindings]
+toggle_emily = "Super+A"
+toggle_emily_text = "Shift+Super+A"
+"#;
+        let parsed = VeyraConfig::parse_and_validate_toml(legacy_toml)
+            .expect("legacy toggle_emily field should migrate cleanly");
+        assert_eq!(parsed.keybindings.toggle_emily_text, "Shift+Super+A");
+        let rendered = parsed.to_toml_string().expect("serialize");
+        assert!(!rendered.contains("toggle_emily ="));
+    }
+
+    #[test]
     fn legacy_super_tap_launcher_field_is_stripped_on_load() {
         let legacy_toml = r#"
 schema_version = 1
@@ -1754,6 +1927,113 @@ prism_mode = "native-integer"
         assert!(
             updated
                 .set_value_json("remote.virtual_scale", serde_json::json!(8.0))
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn emily_config_defaults_roundtrip_and_rejects_secrets() {
+        let cfg = VeyraConfig::default();
+        assert!(!cfg.emily.enabled);
+        assert!(!cfg.emily.continuous_conversation);
+        assert_eq!(cfg.emily.reasoning_effort, "low");
+        assert_eq!(cfg.emily.harness, "opencode");
+        assert_eq!(cfg.emily.speaker_verify_policy, "sensitive_only");
+        assert_eq!(cfg.emily.tts_backend, "local");
+        assert_eq!(cfg.emily.lock_screen_policy, "fail_closed");
+        assert_eq!(cfg.emily.session_idle_new_minutes, 30);
+
+        let updated = cfg
+            .set_value_json("emily.enabled", serde_json::json!(true))
+            .expect("set emily.enabled")
+            .set_value_json("emily.provider", serde_json::json!("deepseek"))
+            .expect("set emily.provider")
+            .set_value_json(
+                "emily.base_url",
+                serde_json::json!("https://api.deepseek.com/v1"),
+            )
+            .expect("set emily.base_url")
+            .set_value_json("emily.model", serde_json::json!("deepseek-chat"))
+            .expect("set emily.model")
+            .set_value_json("emily.tts_backend", serde_json::json!("cloud"))
+            .expect("set emily.tts_backend")
+            .set_value_json("emily.continuous_conversation", serde_json::json!(true))
+            .expect("set emily.continuous_conversation")
+            .set_value_json("emily.reasoning_effort", serde_json::json!("medium"))
+            .expect("set emily.reasoning_effort");
+        let toml_str = updated.to_toml_string().expect("serialize");
+        let reparsed = VeyraConfig::parse_and_validate_toml(&toml_str).expect("reparse");
+        assert!(reparsed.emily.enabled);
+        assert!(reparsed.emily.continuous_conversation);
+        assert_eq!(reparsed.emily.reasoning_effort, "medium");
+        assert_eq!(reparsed.emily.provider, "deepseek");
+        assert_eq!(reparsed.emily.model, "deepseek-chat");
+        assert_eq!(reparsed.emily.tts_backend, "cloud");
+
+        // Secret keys must never be accepted into config.toml (`deny_unknown_fields`).
+        let secret_toml = r#"
+[emily]
+enabled = true
+llm_api_key = "sk-bad"
+"#;
+        assert!(VeyraConfig::parse_and_validate_toml(secret_toml).is_err());
+
+        // Validation guards.
+        assert!(
+            updated
+                .clone()
+                .set_value_json("emily.harness", serde_json::json!("unknown"))
+                .is_err()
+        );
+        assert!(
+            updated
+                .clone()
+                .set_value_json("emily.wake_sensitivity", serde_json::json!(1.5))
+                .is_err()
+        );
+        assert!(
+            updated
+                .clone()
+                .set_value_json("emily.lock_screen_policy", serde_json::json!("allow"))
+                .is_err()
+        );
+        assert!(
+            updated
+                .clone()
+                .set_value_json("emily.reasoning_effort", serde_json::json!("extreme"))
+                .is_err()
+        );
+        assert!(
+            updated
+                .clone()
+                .set_value_json("emily.session_idle_new_minutes", serde_json::json!(0))
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn bluetooth_adapter_config_defaults_roundtrip_and_validates() {
+        let cfg = VeyraConfig::default();
+        assert_eq!(cfg.services.bluetooth_adapter, "");
+
+        let updated = cfg
+            .set_value_json(
+                "services.bluetooth_adapter",
+                serde_json::json!("20:BD:1D:A7:CF:B4"),
+            )
+            .expect("set valid MAC");
+        let toml_str = updated.to_toml_string().expect("serialize");
+        let reparsed = VeyraConfig::parse_and_validate_toml(&toml_str).expect("reparse");
+        assert_eq!(reparsed.services.bluetooth_adapter, "20:BD:1D:A7:CF:B4");
+
+        let auto_cfg = reparsed
+            .set_value_json("services.bluetooth_adapter", serde_json::json!(""))
+            .expect("reset to auto");
+        assert_eq!(auto_cfg.services.bluetooth_adapter, "");
+
+        assert!(
+            auto_cfg
+                .set_value_json("services.bluetooth_adapter", serde_json::json!("not-a-mac"))
                 .is_err()
         );
     }

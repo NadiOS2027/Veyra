@@ -44,6 +44,7 @@ fn print_help() {
          \t--num-lock               Enable Num Lock by default on startup\n\
          \t--no-num-lock            Disable Num Lock on startup\n\
          \t--spawn <cmd> ...        Spawn a client after compositor startup (consumes remaining args)\n\
+         \t-V, --version            Print version information\n\
          \t-h, --help               Print this help message"
     );
 }
@@ -95,6 +96,13 @@ fn main() -> anyhow::Result<()> {
         match arg.as_str() {
             "-h" | "--help" => {
                 print_help();
+                return Ok(());
+            }
+            "-V" | "--version" => {
+                println!(
+                    "veyra-compositor {}",
+                    option_env!("NADI_UNIFIED_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))
+                );
                 return Ok(());
             }
             "--backend" => {

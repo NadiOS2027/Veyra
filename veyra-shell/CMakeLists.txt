@@ -2,12 +2,17 @@
 cmake_minimum_required(VERSION 3.19)
 
 if(NOT DEFINED VERSION)
-    execute_process(COMMAND git describe --tags --abbrev=0
-        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
-        OUTPUT_VARIABLE VERSION
-        OUTPUT_STRIP_TRAILING_WHITESPACE
-        ERROR_QUIET
-    )
+    if(EXISTS "${CMAKE_SOURCE_DIR}/../VERSION")
+        file(STRINGS "${CMAKE_SOURCE_DIR}/../VERSION" _veyra_ver_lines LIMIT_COUNT 1)
+        string(STRIP "${_veyra_ver_lines}" VERSION)
+    else()
+        execute_process(COMMAND git describe --tags --abbrev=0
+            WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+            OUTPUT_VARIABLE VERSION
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            ERROR_QUIET
+        )
+    endif()
 
     if("${VERSION}" STREQUAL "")
         set(VERSION "1.0.0")
@@ -28,8 +33,15 @@ if(NOT DEFINED GIT_REVISION)
 endif()
 
 string(REGEX REPLACE "^v" "" VERSION "${VERSION}")
+if("${VERSION}" MATCHES "^([0-9]+)\\.0*([0-9]+)-([0-9]+)$")
+    set(VEYRA_SHELL_CMAKE_VERSION "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3}")
+elseif("${VERSION}" MATCHES "^[0-9]+(\\.[0-9]+){0,3}$")
+    set(VEYRA_SHELL_CMAKE_VERSION "${VERSION}")
+else()
+    set(VEYRA_SHELL_CMAKE_VERSION "1.0.0")
+endif()
 
-project(caelestia-shell VERSION ${VERSION} LANGUAGES CXX)
+project(caelestia-shell VERSION ${VEYRA_SHELL_CMAKE_VERSION} LANGUAGES CXX)
 
 include(GNUInstallDirs)
 

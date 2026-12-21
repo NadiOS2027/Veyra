@@ -14,6 +14,7 @@ import qs.modules.background
 import qs.modules.drawers
 import qs.modules.lock
 import qs.modules.sysupdate
+import qs.modules.emily
 import qs.daemons
 
 ShellRoot {
@@ -50,6 +51,7 @@ ShellRoot {
         id: lock
     }
     SystemUpdateOverlay {}
+    EmilyOverlay {}
 
     // Daemons
     VeyraConfigSync {}

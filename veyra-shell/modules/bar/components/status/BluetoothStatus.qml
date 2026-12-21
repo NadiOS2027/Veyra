@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Bluetooth
 import Caelestia.Config
+import Caelestia.Services
 import qs.components
 import qs.utils
 
@@ -31,7 +32,8 @@ Item {
         MaterialIcon {
             animate: true
             text: {
-                if (!Bluetooth.defaultAdapter?.enabled)
+                const enabled = Bluetooth.adapters.values.some(a => a.enabled) || (Bluetooth.defaultAdapter?.enabled ?? false);
+                if (!enabled)
                     return "bluetooth_disabled";
                 if (Bluetooth.devices.values.some(d => d.connected))
                     return "bluetooth_connected";

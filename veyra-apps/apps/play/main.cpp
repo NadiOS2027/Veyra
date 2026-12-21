@@ -51,7 +51,7 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     QCoreApplication::setApplicationName(QStringLiteral("nadi-play"));
     QCoreApplication::setOrganizationName(QStringLiteral("Nadi OS"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral(VEYRA_APP_VERSION));
     QGuiApplication::setDesktopFileName(QStringLiteral("org.nadios.Play"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("software-store")));
 

@@ -24,6 +24,8 @@ qml_module(caelestia-services
         veyraservices.hpp
         nadisystem.cpp
         nadisystem.hpp
+        nadiemily.cpp
+        nadiemily.hpp
         nadilink.cpp
         nadilink.hpp
     LIBRARIES

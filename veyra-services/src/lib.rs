@@ -2,6 +2,7 @@
 //! and desktop system service adapters).
 
 pub mod adapters;
+pub mod bluetooth;
 pub mod clipboard;
 pub mod compositor_bridge;
 pub mod config;

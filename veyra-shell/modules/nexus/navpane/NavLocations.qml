@@ -16,6 +16,7 @@ VerticalFadeFlickable {
 
     required property NexusState nState
     readonly property bool showNadiPage: NadiSystem.available || (SysInfo.osId ?? "").toLowerCase() === "nadios" || (SysInfo.osName ?? "").trim() === "Nadi OS"
+    readonly property bool showEmilyPage: showNadiPage || NadiEmily.available
 
     topMargin: Tokens.padding.large
     bottomMargin: Tokens.padding.large
@@ -44,7 +45,7 @@ VerticalFadeFlickable {
                 required property int index
 
                 readonly property bool isCurrentPage: index === root.nState.currentPageIdx
-                readonly property bool pageVisible: !modelData.nadiOnly || root.showNadiPage
+                readonly property bool pageVisible: !modelData.nadiOnly || (modelData.key === "emily" ? root.showEmilyPage : root.showNadiPage)
                 readonly property bool isCategoryStart: index === 0 || PageRegistry.pages[index - 1].category !== modelData.category
                 readonly property bool isCategoryEnd: index === list.model.length - 1 || PageRegistry.pages[index + 1].category !== modelData.category
 

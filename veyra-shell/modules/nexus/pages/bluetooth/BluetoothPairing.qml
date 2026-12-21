@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.services
@@ -15,8 +16,20 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter
+    readonly property BluetoothAdapter adapter: {
+        const targetPath = VeyraServices.activeBluetoothAdapterPath;
+        const list = Bluetooth.adapters.values;
+        if (targetPath.length > 0) {
+            const matched = list.find(a => a.dbusPath === targetPath);
+            if (matched)
+                return matched;
+        }
+        return list.find(a => a.enabled) ?? Bluetooth.defaultAdapter;
+    }
     property BluetoothDevice pairingDevice
+    property string pairingDevicePath: ""
+    property string errorText: ""
+    readonly property bool busy: pairingDevicePath.length > 0 && VeyraServices.busyBluetoothDevicePath === pairingDevicePath
 
     function setScan(on: bool): void {
         if (adapter?.enabled)
@@ -26,9 +39,17 @@ PageBase {
     title: Tr.tr("Pair new device")
     isSubPage: true
 
-    Component.onCompleted: setScan(true)
+    Component.onCompleted: {
+        VeyraServices.refreshBluetoothAdapters();
+        setScan(true);
+    }
     Component.onDestruction: setScan(false)
-    onVisibleChanged: setScan(visible)
+    onVisibleChanged: {
+        if (!visible)
+            setScan(false);
+        else if (!busy)
+            setScan(true);
+    }
 
     ColumnLayout {
         anchors.horizontalCenter: parent.horizontalCenter
@@ -46,12 +67,45 @@ PageBase {
         }
 
         Connections {
-            function onPairedChanged(): void {
-                if (root.pairingDevice.paired)
+            target: VeyraServices
+
+            function onBluetoothActionFinished(devicePath: string, action: string, ok: bool, error: string): void {
+                if (action !== "pair" || devicePath !== root.pairingDevicePath)
+                    return;
+                root.pairingDevicePath = "";
+                if (ok) {
+                    root.errorText = "";
                     root.nState.closeSubPage();
+                } else {
+                    root.errorText = Tr.tr("Pairing failed: %1").arg(error);
+                    if (root.visible)
+                        root.setScan(true);
+                }
+            }
+        }
+
+        Connections {
+            function onPairedChanged(): void {
+                if (!VeyraServices.available && root.pairingDevice && root.pairingDevice.paired) {
+                    root.pairingDevice.trusted = true;
+                    root.pairingDevice.connected = true;
+                    root.nState.closeSubPage();
+                }
             }
 
             target: root.pairingDevice
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            Layout.leftMargin: Tokens.padding.large
+            Layout.rightMargin: Tokens.padding.large
+            Layout.bottomMargin: Tokens.spacing.small
+            visible: root.errorText.length > 0
+            text: root.errorText
+            color: Colours.palette.m3error
+            font: Tokens.font.label.small
+            wrapMode: Text.WordWrap
         }
 
         ConnectedRect {
@@ -85,7 +139,7 @@ PageBase {
             list.anchors.top: scanIndicator.bottom
 
             model: ScriptModel {
-                values: Bluetooth.devices.values.filter(d => !d.paired).sort((a, b) => (b.pairing - a.pairing) || (!a.deviceName - !b.deviceName) || a.name.localeCompare(b.name) || a.address.localeCompare(b.address))
+                values: Bluetooth.devices.values.filter(d => (!root.adapter || d.adapter === root.adapter) && (!d.paired || d.dbusPath === root.pairingDevicePath)).sort((a, b) => ((b.dbusPath === root.pairingDevicePath) - (a.dbusPath === root.pairingDevicePath)) || (b.pairing - a.pairing) || (!a.deviceName - !b.deviceName) || a.name.localeCompare(b.name) || a.address.localeCompare(b.address))
             }
 
             delegate: Item {
@@ -93,7 +147,9 @@ PageBase {
 
                 required property BluetoothDevice modelData
                 required property int index
-                property real textOpacity: modelData?.pairing ? 0.5 : 1
+                readonly property bool isTargetBusy: (modelData?.dbusPath ?? "") === root.pairingDevicePath && root.busy
+                readonly property bool isWorking: isTargetBusy || (modelData?.pairing ?? false)
+                property real textOpacity: isWorking ? 0.5 : 1
 
                 anchors.left: deviceList.list.contentItem.left
                 anchors.right: deviceList.list.contentItem.right
@@ -109,11 +165,20 @@ PageBase {
                     radius: Tokens.rounding.extraSmall
                     bottomLeftRadius: newDevice.index === deviceList?.list.count - 1 ? Tokens.rounding.extraLarge : radius
                     bottomRightRadius: newDevice.index === deviceList?.list.count - 1 ? Tokens.rounding.extraLarge : radius
-                    disabled: newDevice.modelData?.pairing ?? false
+                    disabled: root.busy || newDevice.isWorking
 
                     onClicked: {
+                        if (!newDevice.modelData || root.busy)
+                            return;
+                        root.errorText = "";
                         root.pairingDevice = newDevice.modelData;
-                        newDevice.modelData?.pair();
+                        root.pairingDevicePath = newDevice.modelData.dbusPath ?? "";
+                        if (VeyraServices.available && root.pairingDevicePath.length > 0) {
+                            root.setScan(false);
+                            VeyraServices.pairAndConnectBluetooth(root.pairingDevicePath);
+                        } else {
+                            newDevice.modelData.pair();
+                        }
                     }
                 }
 
@@ -147,7 +212,13 @@ PageBase {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: newDevice.modelData?.pairing ? Tr.tr("Pairing...") : (newDevice.modelData?.address ?? "")
+                            text: {
+                                if (newDevice.isTargetBusy)
+                                    return newDevice.modelData?.paired ? Tr.tr("Connecting audio & profiles...") : Tr.tr("Pairing...");
+                                if (newDevice.modelData?.pairing)
+                                    return Tr.tr("Pairing...");
+                                return newDevice.modelData?.address ?? "";
+                            }
                             color: Colours.palette.m3outline
                             font: Tokens.font.label.small
                             elide: Text.ElideRight
@@ -158,7 +229,7 @@ PageBase {
                     Loader {
                         asynchronous: true
                         active: opacity > 0
-                        opacity: newDevice.modelData?.pairing ? 1 : 0
+                        opacity: newDevice.isWorking ? 1 : 0
 
                         sourceComponent: LoadingIndicator {
                             implicitSize: Math.round(Tokens.font.icon.medium.pointSize * 1.3)

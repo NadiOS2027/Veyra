@@ -211,7 +211,11 @@ impl ScreenshotPortal {
                         app_id: app_id.clone(),
                         parent_window,
                         title: "Allow screenshot capture?".to_string(),
-                        body: format!("Application '{app_id}' requested a screen capture."),
+                        body: if app_id.trim().is_empty() {
+                            "A desktop application requested a screen capture.".to_string()
+                        } else {
+                            format!("Application '{app_id}' requested a screen capture.")
+                        },
                         interactive,
                     },
                     &cancel,

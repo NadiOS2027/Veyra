@@ -259,6 +259,7 @@ pub struct KeybindTable {
     pub move_workspace_next: KeyBinding,
     pub cycle_output: KeyBinding,
     pub move_window_to_output: KeyBinding,
+    pub toggle_emily_text: KeyBinding,
     pub toggle_prism_ab: KeyBinding,
     pub quit_compositor: KeyBinding,
 }
@@ -290,6 +291,7 @@ impl Default for KeybindTable {
             move_workspace_next: parse_keybinding("Super+Down").unwrap(),
             cycle_output: parse_keybinding("Super+O").unwrap(),
             move_window_to_output: parse_keybinding("Shift+Super+O").unwrap(),
+            toggle_emily_text: parse_keybinding("Super+A").unwrap(),
             toggle_prism_ab: parse_keybinding("Super+P").unwrap(),
             quit_compositor: parse_keybinding("Super+Escape").unwrap(),
         }
@@ -345,6 +347,7 @@ impl KeybindTable {
                 &self.move_window_to_output,
                 ShortcutAction::MoveWindowToOutput,
             ),
+            (&self.toggle_emily_text, ShortcutAction::ToggleEmilyText),
             (&self.toggle_prism_ab, ShortcutAction::TogglePrismStrategy),
         ];
         for (binding, action) in bindings {
@@ -375,6 +378,7 @@ enum ShortcutAction {
     OpenTerminal,
     OpenFiles,
     ToggleClipboard,
+    ToggleEmilyText,
     CaptureRegion,
     CaptureFullscreen,
     LockSession,
@@ -585,6 +589,12 @@ fn handle_keyboard<B: InputBackend>(state: &mut VeyraState, event: B::KeyboardKe
             state
                 .pending_ipc_events
                 .push(serialize_toggle_drawer("clipboard"));
+        }
+        Some(ShortcutAction::ToggleEmilyText) => {
+            info!("Emily text dialog toggle shortcut triggered");
+            state
+                .pending_ipc_events
+                .push(serialize_toggle_drawer("emily_text"));
         }
         Some(ShortcutAction::CaptureRegion) => {
             info!("Capture region shortcut triggered");
@@ -1306,6 +1316,7 @@ mod tests {
         assert_eq!(kb.move_workspace_prev.display, "Super+Up");
         assert_eq!(kb.move_workspace_next.display, "Super+Down");
         assert_eq!(kb.cycle_output.display, "Super+O");
+        assert_eq!(kb.toggle_emily_text.display, "Super+A");
         assert_eq!(kb.toggle_prism_ab.display, "Super+P");
     }
 

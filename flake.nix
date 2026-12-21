@@ -20,6 +20,7 @@
     let
       supportedSystems = [ "x86_64-linux" "aarch64-linux" ];
       forAllSystems = f: nixpkgs.lib.genAttrs supportedSystems (system: f system);
+      unifiedVersion = nixpkgs.lib.trim (builtins.readFile ./VERSION);
 
       mkPackages = pkgs: m3shapesPkg:
         let
@@ -37,7 +38,7 @@
 
           veyra-assets = pkgs.stdenvNoCC.mkDerivation {
             pname = "veyra-assets";
-            version = "0.1.0";
+            version = unifiedVersion;
             src = cleanSrc ./veyra-assets;
             nativeBuildInputs = [ pkgs.cmake pkgs.ninja ];
             meta = {
@@ -66,7 +67,7 @@
 
           veyra-ui = pkgs.stdenvNoCC.mkDerivation {
             pname = "veyra-ui";
-            version = "0.1.0";
+            version = unifiedVersion;
             src = cleanSrc ./veyra-ui;
             nativeBuildInputs = [ pkgs.cmake pkgs.ninja ];
             cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
@@ -79,7 +80,8 @@
 
           veyra-compositor = pkgs.rustPlatform.buildRustPackage {
             pname = "veyra-compositor";
-            version = "0.1.0";
+            version = unifiedVersion;
+            NADI_UNIFIED_VERSION = unifiedVersion;
             src = cleanSrc ./veyra-compositor;
             cargoLock.lockFile = ./veyra-compositor/Cargo.lock;
             nativeBuildInputs = [ pkgs.pkg-config pkgs.makeWrapper ];
@@ -109,7 +111,8 @@
 
           veyra-services = pkgs.rustPlatform.buildRustPackage {
             pname = "veyra-services";
-            version = "0.1.0";
+            version = unifiedVersion;
+            NADI_UNIFIED_VERSION = unifiedVersion;
             src = cleanSrc ./veyra-services;
             cargoLock.lockFile = ./veyra-services/Cargo.lock;
             nativeBuildInputs = [ pkgs.makeWrapper ];
@@ -127,7 +130,8 @@
 
           veyra-link = pkgs.rustPlatform.buildRustPackage {
             pname = "veyra-link";
-            version = "2.0.0";
+            version = unifiedVersion;
+            NADI_UNIFIED_VERSION = unifiedVersion;
             src = cleanSrc ./veyra-link;
             cargoLock.lockFile = ./veyra-link/Cargo.lock;
             nativeBuildInputs = [ pkgs.makeWrapper ];
@@ -148,7 +152,8 @@
 
           veyra-session = pkgs.rustPlatform.buildRustPackage {
             pname = "veyra-session";
-            version = "0.1.0";
+            version = unifiedVersion;
+            NADI_UNIFIED_VERSION = unifiedVersion;
             src = cleanSrc ./veyra-session;
             cargoLock.lockFile = ./veyra-session/Cargo.lock;
             doCheck = false;
@@ -174,7 +179,7 @@
 
           veyra-screencast-helper = pkgs.stdenv.mkDerivation {
             pname = "veyra-screencast-helper";
-            version = "0.1.0";
+            version = unifiedVersion;
             src = cleanSrc ./veyra-portal/helpers/screencast;
             nativeBuildInputs = [
               pkgs.cmake
@@ -196,7 +201,8 @@
 
           veyra-portal = pkgs.rustPlatform.buildRustPackage {
             pname = "veyra-portal";
-            version = "0.1.0";
+            version = unifiedVersion;
+            NADI_UNIFIED_VERSION = unifiedVersion;
             src = cleanSrc ./veyra-portal;
             cargoLock.lockFile = ./veyra-portal/Cargo.lock;
             nativeBuildInputs = [ pkgs.makeWrapper ];
@@ -229,7 +235,7 @@
                 --replace-fail "/usr/lib/xdg-desktop-portal-veyra" "$out/bin/xdg-desktop-portal-veyra"
               wrapProgram $out/bin/xdg-desktop-portal-veyra \
                 --set VEYRA_PORTAL_HELPER_DIR "$out/lib/veyra-portal" \
-                --prefix PATH : "${pkgs.lib.makeBinPath [ veyra-apps ]}"
+                --prefix PATH : "${pkgs.lib.makeBinPath [ veyra-apps pkgs.grim ]}"
             '';
             meta = {
               description = "Veyra XDG Desktop Portal backend (xdg-desktop-portal-veyra)";
@@ -240,8 +246,9 @@
 
           veyra-settings = pkgs.stdenv.mkDerivation {
             pname = "veyra-settings";
-            version = "0.1.0";
+            version = unifiedVersion;
             src = cleanSrc ./veyra-settings;
+            cmakeFlags = [ "-DVEYRA_UNIFIED_VERSION=${unifiedVersion}" ];
             nativeBuildInputs = [
               pkgs.cmake
               pkgs.ninja
@@ -264,7 +271,8 @@
 
           veyra-apps = pkgs.stdenv.mkDerivation {
             pname = "veyra-apps";
-            version = "0.1.0";
+            version = unifiedVersion;
+            cmakeFlags = [ "-DVEYRA_UNIFIED_VERSION=${unifiedVersion}" ];
             src = lib.cleanSourceWith {
               src = cleanSrc ./veyra-apps;
               filter = path: type:
@@ -306,7 +314,7 @@
 
           veyra-video = pkgs.flutter.buildFlutterApplication {
             pname = "veyra-video";
-            version = "0.1.0";
+            version = unifiedVersion;
             src = cleanSrc ./veyra-apps/apps/video;
             packageRoot = ".";
             pubspecLock = lib.importJSON ./veyra-apps/apps/video/pubspec.lock.json;
@@ -356,7 +364,7 @@
           # Isolated GPL-3.0-only desktop shell derivative of caelestia-shell (ADR-012)
           veyra-shell = pkgs.stdenv.mkDerivation {
             pname = "veyra-shell";
-            version = "1.0.0";
+            version = unifiedVersion;
             src = cleanSrc ./veyra-shell;
             nativeBuildInputs = [
               pkgs.cmake
@@ -382,7 +390,7 @@
               pkgs.lm_sensors
             ];
             cmakeFlags = [
-              "-DVERSION=1.0.0"
+              "-DVERSION=${unifiedVersion}"
               "-DGIT_REVISION=d88fc0a1-veyra"
               "-DDISTRIBUTOR=Nadi OS"
               "-DENABLE_MODULES=extras;plugin;shell"
@@ -447,7 +455,7 @@ EOF
         in
         p // {
           default = pkgs.symlinkJoin {
-            name = "veyra-desktop-0.1.0";
+            name = "veyra-desktop-${unifiedVersion}";
             paths = builtins.attrValues p;
           };
         });

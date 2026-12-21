@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.services
@@ -15,6 +16,17 @@ ColumnLayout {
     id: root
 
     required property PopoutState popouts
+    readonly property BluetoothAdapter activeAdapter: {
+        const targetPath = VeyraServices.activeBluetoothAdapterPath;
+        const list = Bluetooth.adapters.values;
+        if (targetPath.length > 0) {
+            const matched = list.find(a => a.dbusPath === targetPath);
+            if (matched)
+                return matched;
+        }
+        return list.find(a => a.enabled) ?? Bluetooth.defaultAdapter;
+    }
+    readonly property bool btEnabled: Bluetooth.adapters.values.some(a => a.enabled) || (activeAdapter?.enabled ?? false)
 
     width: 300
     spacing: Tokens.spacing.small
@@ -28,21 +40,22 @@ ColumnLayout {
 
     Toggle {
         label: Tr.trCtx("Enabled", "toggle label")
-        checked: Bluetooth.defaultAdapter?.enabled ?? false
+        checked: root.btEnabled
         toggle.onToggled: {
-            const adapter = Bluetooth.defaultAdapter;
-            if (adapter)
-                adapter.enabled = checked;
+            if (VeyraServices.available) {
+                VeyraServices.setBluetoothPower(checked);
+            } else if (root.activeAdapter) {
+                root.activeAdapter.enabled = checked;
+            }
         }
     }
 
     Toggle {
         label: Tr.trCtx("Discovering", "bluetooth adapter state")
-        checked: Bluetooth.defaultAdapter?.discovering ?? false
+        checked: root.activeAdapter?.discovering ?? false
         toggle.onToggled: {
-            const adapter = Bluetooth.defaultAdapter;
-            if (adapter)
-                adapter.discovering = checked;
+            if (root.activeAdapter)
+                root.activeAdapter.discovering = checked;
         }
     }
 
@@ -71,7 +84,7 @@ ColumnLayout {
             id: device
 
             required property BluetoothDevice modelData
-            readonly property bool loading: modelData.state === BluetoothDeviceState.Connecting || modelData.state === BluetoothDeviceState.Disconnecting
+            readonly property bool loading: modelData.state === BluetoothDeviceState.Connecting || modelData.state === BluetoothDeviceState.Disconnecting || VeyraServices.busyBluetoothDevicePath === modelData.dbusPath
 
             Layout.fillWidth: true
             Layout.rightMargin: Tokens.padding.extraSmall
@@ -130,7 +143,16 @@ ColumnLayout {
                 StateLayer {
                     color: device.modelData.state === BluetoothDeviceState.Connected ? Colours.palette.m3onPrimary : Colours.palette.m3onSurface
                     disabled: device.loading
-                    onClicked: device.modelData.connected = !device.modelData.connected
+                    onClicked: {
+                        if (device.modelData.connected) {
+                            device.modelData.connected = false;
+                        } else if (VeyraServices.available) {
+                            VeyraServices.connectBluetoothDevice(device.modelData.dbusPath);
+                        } else {
+                            device.modelData.trusted = true;
+                            device.modelData.connected = true;
+                        }
+                    }
                 }
 
                 MaterialIcon {

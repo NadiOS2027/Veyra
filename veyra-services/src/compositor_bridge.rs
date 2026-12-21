@@ -253,6 +253,7 @@ pub fn build_sync_commands(cfg: &VeyraConfig, known_outputs: &[String]) -> Vec<J
         "move_workspace_next": cfg.keybindings.move_workspace_next,
         "cycle_output": cfg.keybindings.cycle_output,
         "move_window_to_output": cfg.keybindings.move_window_to_output,
+        "toggle_emily_text": cfg.keybindings.toggle_emily_text,
         "toggle_prism_ab": cfg.keybindings.toggle_prism_ab,
         "quit_compositor": cfg.keybindings.quit_compositor,
     }));
@@ -789,6 +790,8 @@ mod tests {
         assert_eq!(kb_cmd["move_workspace_prev"], json!("Super+Up"));
         assert_eq!(kb_cmd["cycle_output"], json!("Super+O"));
         assert_eq!(kb_cmd["move_window_to_output"], json!("Shift+Super+O"));
+        assert!(kb_cmd.get("toggle_emily").is_none());
+        assert_eq!(kb_cmd["toggle_emily_text"], json!("Super+A"));
         assert_eq!(kb_cmd["quit_compositor"], json!("Super+Escape"));
 
         let border_cmd = cmds

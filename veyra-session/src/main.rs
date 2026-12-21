@@ -20,7 +20,7 @@ use veyra_session::{
 #[derive(Debug, Parser)]
 #[command(
     name = "veyra-session",
-    version,
+    version = option_env!("NADI_UNIFIED_VERSION").unwrap_or(env!("CARGO_PKG_VERSION")),
     about = "Veyra Desktop readiness-driven Wayland session orchestrator and daemon supervisor"
 )]
 struct Cli {

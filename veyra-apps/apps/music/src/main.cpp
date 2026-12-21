@@ -123,12 +123,12 @@ int main(int argc, char **argv) {
   QGuiApplication app(argc, argv);
   app.setApplicationName(QStringLiteral("veyra-music"));
   app.setOrganizationName(QStringLiteral("Veyra"));
-  app.setApplicationVersion(QStringLiteral("0.1.0"));
+  app.setApplicationVersion(QStringLiteral(VEYRA_APP_VERSION));
   app.setDesktopFileName(QStringLiteral("org.veyra.Music"));
 
   const QStringList args = app.arguments();
   if (args.contains(QStringLiteral("--version"))) {
-    std::fprintf(stdout, "Veyra Music 0.1.0\n");
+    std::fprintf(stdout, "Veyra Music " VEYRA_APP_VERSION "\n");
     return 0;
   }
 

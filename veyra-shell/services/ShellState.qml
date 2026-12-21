@@ -10,6 +10,31 @@ import qs.services
 Singleton {
     property ShellRoot shellRoot
     property bool confirmSystemRebuild: false
+    property bool emilyOpen: false
+    property string emilyMode: "orb"
+
+    function toggleEmilyOrb(): void {
+        if (emilyOpen && emilyMode === "orb") {
+            emilyOpen = false;
+        } else {
+            emilyMode = "orb";
+            emilyOpen = true;
+        }
+    }
+
+    function toggleEmilyText(): void {
+        if (emilyOpen && emilyMode === "text") {
+            emilyOpen = false;
+        } else {
+            emilyMode = "text";
+            emilyOpen = true;
+        }
+    }
+
+    function openEmily(mode: string): void {
+        emilyMode = mode || "orb";
+        emilyOpen = true;
+    }
 
     function anySidebarOpen(): bool {
         return states.instances.some(s => s.sidebar);

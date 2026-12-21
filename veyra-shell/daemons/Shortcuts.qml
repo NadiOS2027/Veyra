@@ -35,6 +35,11 @@ Scope {
 
     Connections {
         function onVeyraDrawerToggle(drawer: string): void {
+            if (drawer === "emily_text") {
+                if (!root.hasFullscreen)
+                    ShellState.toggleEmilyText();
+                return;
+            }
             if (root.hasFullscreen && ["launcher", "clipboard", "session", "dashboard"].includes(drawer)) {
                 console.info(`[veyra] IPC toggle_drawer ignored due to fullscreen: ${drawer}`);
                 return;
@@ -81,6 +86,17 @@ Scope {
         }
 
         target: Hypr
+    }
+
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "emilyText"
+        description: "Ask Emily (keyboard)"
+        onPressed: {
+            if (!root.hasFullscreen)
+                ShellState.toggleEmilyText();
+        }
     }
 
     // qmllint disable unresolved-type
@@ -236,7 +252,35 @@ Scope {
             WindowFactory.create(null, {});
         }
 
+        function openPage(page: string): void {
+            WindowFactory.create(null, { page: page });
+        }
+
         target: "nexus"
+    }
+
+    IpcHandler {
+        function toggle(): void {
+            ShellState.toggleEmilyOrb();
+        }
+
+        function orb(): void {
+            ShellState.toggleEmilyOrb();
+        }
+
+        function text(): void {
+            ShellState.toggleEmilyText();
+        }
+
+        function open(): void {
+            ShellState.openEmily("orb");
+        }
+
+        function close(): void {
+            ShellState.emilyOpen = false;
+        }
+
+        target: "emily"
     }
 
     IpcHandler {

@@ -5989,3 +5989,659 @@ msgstr "当前"
 msgid "Offline source"
 msgstr "离线本地源"
 
+
+#: modules/nexus/PageRegistry.qml
+msgid "Emily AI"
+msgstr "Emily 助手"
+
+#: modules/nexus/PageRegistry.qml
+msgid "Voice assistant, cloud model & permissions"
+msgstr "AI 语音助手、云端模型配置与系统权限"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Daemon offline (enable in Settings → Emily AI)"
+msgstr "后台服务未启动（请在设置 → Emily 助手中开启）"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Listening..."
+msgstr "正在聆听..."
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Transcribing..."
+msgstr "正在识别语音..."
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Thinking..."
+msgstr "思考中..."
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Speaking..."
+msgstr "正在播报..."
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Waiting for approval"
+msgstr "等待用户确认"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Ready (Mic muted)"
+msgstr "已就绪（麦克风已静音）"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Emily AI Assistant"
+msgstr "Emily 智能助手"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Ask Emily anything, switch workspaces, adjust volume, or hold Mic to speak."
+msgstr "向 Emily 提问、切换工作区、调节音量，或点击说话按钮进行语音交互。"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Emily background daemon is offline. Open Settings → Emily AI to enable and configure your cloud model."
+msgstr "Emily 后台守护进程未运行。请打开 设置 → Emily 助手 启用并配置云端模型。"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Type a command or message for Emily..."
+msgstr "输入指令或对话内容发送给 Emily..."
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Finish"
+msgstr "完成"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Speak"
+msgstr "说话"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Emily requests sensitive action"
+msgstr "Emily 请求执行敏感操作"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Deny"
+msgstr "拒绝"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Allow Once"
+msgstr "仅允许本次"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Emily Daemon Running"
+msgstr "Emily 守护进程运行中"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Emily Daemon Offline"
+msgstr "Emily 守护进程未运行"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "OpenCode Session Harness"
+msgstr "OpenCode 会话式引擎"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Enable nadi.emily.enable in your Nadi OS configuration or start nadi-emilyd"
+msgstr "请在 Nadi OS 配置中开启 nadi.emily.enable 或启动 nadi-emilyd"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Open Emily Capsule"
+msgstr "打开 Emily 悬浮胶囊"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Cloud Model Provider"
+msgstr "云端大模型配置"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Enable Emily assistant"
+msgstr "启用 Emily 助手"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Opt-in assistant daemon backed by local speech + OpenCode sessions"
+msgstr "按需启用的桌面助手（本地语音识别 + OpenCode 会话管理）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Endpoint Base URL"
+msgstr "接口地址 (Base URL)"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Model ID"
+msgstr "模型 ID"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "API Key (Configured in isolated 0600 store)"
+msgstr "API Key（已保存在独立 0600 凭据区）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "API Key (Not configured)"
+msgstr "API Key（尚未配置）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Paste cloud API key"
+msgstr "粘贴云端 API Key"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Save Key"
+msgstr "保存密钥"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "API key saved outside config.toml"
+msgstr "API Key 已保存至 config.toml 之外的隔离凭据库"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "API key removed"
+msgstr "API Key 已清除"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Test Connection"
+msgstr "测试连接"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Testing..."
+msgstr "测试中..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "API keys are never written to ~/.config/veyra/config.toml or logs."
+msgstr "API Key 绝不会写入 ~/.config/veyra/config.toml 或运行日志。"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Local Speech & TTS"
+msgstr "本地语音与播报 (TTS)"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Enable deterministic local fast path"
+msgstr "启用本地快路径指令"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Run mute, volume, workspace, and theme commands locally without cloud round-trip"
+msgstr "静音、音量、工作区与主题切换等高频指令直接本地秒级响应"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Speak replies automatically"
+msgstr "自动语音播报回复"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Speak replies aloud automatically (voice queries always speak unless TTS is Off)"
+msgstr "回答完成后自动语音播报（语音提问除非关闭 TTS，否则始终语音回复）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "TTS Backend"
+msgstr "语音合成引擎 (TTS)"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Local (Piper / Sherpa)"
+msgstr "本地 TTS (Piper / Sherpa)"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Cloud TTS"
+msgstr "云端 TTS"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Offline Speech Bundles (~/.local/share/nadi-emily/models)"
+msgstr "离线语音模型包 (~/.local/share/nadi-emily/models)"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Start Emily daemon to inspect installed local SenseVoice / VAD / TTS model bundles."
+msgstr "启动 Emily 服务后可查看本地 SenseVoice / VAD / TTS 模型安装状态。"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Installed"
+msgstr "已安装"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Not downloaded"
+msgstr "未下载"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Permissions & Security"
+msgstr "权限与安全护栏"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Lock-screen boundary"
+msgstr "锁屏安全边界"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Fail-closed"
+msgstr "锁屏强制拦截 (Fail-closed)"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Desktop controls and privacy tools are blocked by nadi-mcp-server whenever the session is locked"
+msgstr "系统锁屏时，nadi-mcp-server 会硬性拒绝所有桌面控制与隐私读取请求"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Allow desktop & workspace control"
+msgstr "允许桌面与工作区控制"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Permit switching workspaces, moving focus, and changing theme"
+msgstr "允许切换工作区、移动窗口焦点及切换深浅主题"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Allow audio & radio toggles"
+msgstr "允许音频与无线设备开关"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Permit volume, mute, Wi-Fi, and Bluetooth changes"
+msgstr "允许调节音量、静音及开关 Wi-Fi / 蓝牙"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Allow clipboard reading (Approval required)"
+msgstr "允许读取剪贴板（仍需弹窗审批）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Still prompts for modal confirmation on every request"
+msgstr "每次读取前仍会弹出模态确认框等待人工授权"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Allow command execution (Approval required)"
+msgstr "允许执行系统命令（仍需弹窗审批）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Still requires explicit interactive approval per command"
+msgstr "每条命令仍必须经过界面交互确认后才会执行"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Emily Service Offline"
+msgstr "Emily 服务未运行"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Emily Ready (Disabled)"
+msgstr "Emily 已就绪（未开启）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Emily Active"
+msgstr "Emily 运行中"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Emily background service is not running in this session"
+msgstr "当前桌面会话未检测到 Emily 后台服务"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Turn on Emily below to start local speech and OpenCode sessions"
+msgstr "在下方开启 Emily 开关即可启用本地语音识别与 OpenCode 会话"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Built-in desktop assistant (local speech + OpenCode sessions, active when toggled on)"
+msgstr "系统内置桌面助手（本地语音识别 + OpenCode 会话管理，开启后激活）"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Emily service is offline"
+msgstr "Emily 服务离线"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Disabled (turn on in Settings → Emily AI)"
+msgstr "已停用（请在设置 → Emily 助手中开启）"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Emily service is not running in this session."
+msgstr "当前会话未运行 Emily 服务。"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Emily is turned off. Enable Emily and configure your cloud model in Settings → Emily AI."
+msgstr "Emily 处于关闭待命状态。请打开 设置 → Emily 助手 开启并配置云端模型。"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Summon Emily (Voice)"
+msgstr "唤醒 Emily（语音）"
+
+#: modules/nexus/pages/ShortcutsPage.qml
+msgid "Ask Emily (Text)"
+msgstr "向 Emily 提问（文字）"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Click orb to type"
+msgstr "点击球体切换文字输入"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Standby · Enable in Settings → Emily AI"
+msgstr "待命状态 · 请在 设置 → Emily 助手 开启"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Turn on Emily in Settings → Emily AI"
+msgstr "请在 设置 → Emily 助手 中开启 Emily"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Ask Emily anything..."
+msgstr "向 Emily 提问或下达指令..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Emily Ready (Standby)"
+msgstr "Emily 已就绪（待命）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "OpenCode default model"
+msgstr "OpenCode 默认模型"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Turn on Emily below to activate voice & %1 · %2 connected"
+msgstr "开启下方开关即可激活语音与 %1 · 已连接 %2 个账号"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Summon Emily"
+msgstr "唤醒 Emily"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Ask Emily"
+msgstr "向 Emily 提问"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Refresh"
+msgstr "刷新"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "OpenCode CLI Login"
+msgstr "OpenCode 终端登录"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Syncing..."
+msgstr "同步中..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Assistant & OpenCode Providers"
+msgstr "助手开关与 OpenCode 提供商"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Built-in desktop assistant (local speech + OpenCode sessions & OAuth subscriptions)"
+msgstr "系统内置桌面助手（本地语音识别 + OpenCode 会话管理与 OAuth 订阅登录）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Connected Accounts (OpenCode)"
+msgstr "已连接账号（OpenCode）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "No accounts connected yet. Sign in via OAuth (e.g. ChatGPT / Codex subscription, GitHub Copilot) or API Key below."
+msgstr "暂未连接账号。可在下方使用 OAuth 订阅登录（如 ChatGPT / Codex、GitHub Copilot）或配置 API Key。"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Use"
+msgstr "切换"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Open Browser"
+msgstr "打开浏览器授权"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Copy Link"
+msgstr "复制链接"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Paste authorization code or callback URL here..."
+msgstr "在此粘贴授权码或回调 URL..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Complete Sign-In"
+msgstr "完成登录"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Connect Provider"
+msgstr "连接模型提供商"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Search all %1 OpenCode integrations..."
+msgstr "搜索全部 %1 个 OpenCode 集成提供商..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Connect Key"
+msgstr "保存 Key"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Active Model"
+msgstr "当前对话模型"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Filter available models (%1 ready)..."
+msgstr "筛选可用模型（共 %1 个就绪）..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Connect at least one OpenCode account above to populate available models automatically."
+msgstr "在上方连接至少一个 OpenCode 账号后，将自动列出全部可用模型。"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Hide Custom Endpoint"
+msgstr "收起自定义接口"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Custom / Self-Hosted Endpoint"
+msgstr "自定义 / 自托管接口"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Manual Provider ID & Custom Endpoint (Optional)"
+msgstr "手动指定提供商 ID 与自定义接口（可选）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Fallback Key Override (Stored in 0600 secrets.json)"
+msgstr "备用 API Key 覆盖（已保存在 0600 secrets.json 中）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Fallback Key Override (Not set; OpenCode OAuth/Key above preferred)"
+msgstr "备用 API Key 覆盖（未设置；优先使用上方 OpenCode OAuth / 凭证）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Optional fallback API key"
+msgstr "可选备用 API Key"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Voice Wake"
+msgstr "语音唤醒"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Text Input"
+msgstr "文字输入"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Customize both shortcuts in Nexus → Shortcuts. OpenCode credentials remain isolated from config.toml."
+msgstr "可在 Nexus → 快捷键 中自定义这两个快捷键。OpenCode 凭证与 config.toml 严格隔离。"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Local (Sherpa ONNX)"
+msgstr "本地推理 (Sherpa ONNX)"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Shortcut"
+msgstr "快捷键"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Not connected"
+msgstr "未连接"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Opens the Emily dialog. Change it in Nexus → Shortcuts."
+msgstr "一键打开 Emily 对话框，可在 Nexus → 快捷键 中修改。"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Ready · Voice wake active"
+msgstr "就绪 · 语音唤醒待命中"
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Emily Microphone"
+msgstr "Emily 麦克风"
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Hard-muted (audio capture cut off)"
+msgstr "已硬件级强制静音（音频采集已切断）"
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Actively listening for voice command..."
+msgstr "正在收音监听语音指令..."
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Local wake standby (WebRTC AEC active)"
+msgstr "本地唤醒待命（WebRTC 回声消除已启用）"
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Local wake standby (CPU VAD + KWS)"
+msgstr "本地唤醒待命（CPU 轻量 VAD + KWS）"
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Microphone idle"
+msgstr "麦克风空闲"
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Unmute Emily Mic"
+msgstr "解除 Emily 麦克风静音"
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Hard Mute Mic"
+msgstr "一键硬静音"
+
+#: modules/bar/popouts/EmilyMicPopout.qml
+msgid "Emily Settings"
+msgstr "Emily 助手设置"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Always-on voice wake (\"Emily\" / \"Hey, Emily\")"
+msgstr "常驻低功耗语音唤醒（\"Emily\" / \"Hey, Emily\"）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Low-power local Silero VAD + Zipformer KWS with PipeWire WebRTC echo cancellation & voice barge-in"
+msgstr "本地轻量 Silero VAD + Zipformer KWS，结合 PipeWire WebRTC 回声消除与播报语音打断"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Wake-word sensitivity"
+msgstr "唤醒词灵敏度"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Microphone hard mute"
+msgstr "麦克风硬件级强制静音"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Immediately cut off Emily audio capture and wake monitoring (synced with taskbar indicator)"
+msgstr "立即切断 Emily 音频采集与唤醒监听（与顶栏指示灯实时同步）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Download Required Models"
+msgstr "一键下载必需模型"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Downloading %1% (%2 / %3 MB)..."
+msgstr "下载中 %1%（%2 / %3 MB）..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Verifying SHA256 & extracting..."
+msgstr "校验 SHA256 并解压中..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Download failed: %1"
+msgstr "下载失败：%1"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Download"
+msgstr "下载"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Disabled"
+msgstr "关闭"
+
+#: modules/emily/EmilyOverlay.qml
+msgid "Verifying voiceprint..."
+msgstr "正在校验声纹..."
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Voiceprint Verification"
+msgstr "机主声纹鉴权"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Model not downloaded"
+msgstr "未下载声纹模型"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Enrolled (%1/3)"
+msgstr "已录入（%1/3）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Not enrolled"
+msgstr "未录入声纹"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Local 3D-Speaker embedding verification (only voiceprint vectors are saved locally; raw audio never leaves this device)."
+msgstr "本地 3D-Speaker 声纹比对（仅在本地保存声纹向量，原始录音不出本机）。"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Sensitive actions"
+msgstr "仅保护敏感操作"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Strict (Owner only)"
+msgstr "严格（仅响应机主）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Speak a short phrase clearly, then click Finish Test:"
+msgstr "请清晰说出一句短语，完成后点击“完成测试”："
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Read aloud clearly, then click Finish Recording: %1"
+msgstr "请清晰朗读以下提示语句，完成后点击“完成录制”：%1"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Record Sample"
+msgstr "录制声纹样本"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Finish Recording"
+msgstr "完成录制"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Test Voiceprint"
+msgstr "测试声纹"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Finish Test"
+msgstr "完成测试"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Clear Voiceprint"
+msgstr "清除声纹"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Download the 3D-Speaker voiceprint bundle below to enable voiceprint enrollment and verification."
+msgstr "请先在下方下载 3D-Speaker 声纹模型包以启用声纹录入与鉴权。"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Allow screen context capture (Approval required)"
+msgstr "允许屏幕画面理解（每次需审批）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Still prompts for modal confirmation before capturing the screen"
+msgstr "每次截屏理解前仍会弹出模态审批确认"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgid "Bluetooth controller"
+msgstr "蓝牙控制器"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgid "Select the active Bluetooth radio when multiple controllers are present"
+msgstr "检测到多个蓝牙硬件时选择当前使用的控制器"
+
+#: modules/nexus/pages/bluetooth/BluetoothPairing.qml
+msgid "Connecting audio & profiles..."
+msgstr "正在连接音频与服务..."
+
+#: modules/nexus/pages/bluetooth/BluetoothPairing.qml
+msgid "Pairing failed: %1"
+msgstr "配对失败：%1"
+
+#: modules/nexus/pages/BluetoothPage.qml
+msgid "Connection failed: %1"
+msgstr "连接失败：%1"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Continuous conversation"
+msgstr "连续对话模式"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Keep listening for follow-up replies after Emily speaks without repeating the wake word"
+msgstr "Emily 语音播报结束后自动继续倾听追问，无需每次重复呼叫唤醒词"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Response Speed & Reasoning"
+msgstr "响应速度与推理深度"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Control OpenCode reasoning depth (Fast mode significantly reduces reply latency on reasoning models)"
+msgstr "控制 OpenCode 推理深度（极速模式可大幅降低推理模型的首字等待耗时）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Fast (Low latency)"
+msgstr "极速（低延迟）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Medium (Balanced)"
+msgstr "适中（均衡）"
+
+#: modules/nexus/pages/EmilyPage.qml
+msgid "Deep (Thorough)"
+msgstr "深度（详尽推理）"

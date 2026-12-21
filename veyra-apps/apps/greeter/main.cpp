@@ -13,7 +13,7 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     QCoreApplication::setApplicationName(QStringLiteral("veyra-greeter"));
     QCoreApplication::setOrganizationName(QStringLiteral("Veyra"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral(VEYRA_APP_VERSION));
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Veyra Greeter — Clean-room Qt6/QML greetd Login & DRM Handoff Client"));

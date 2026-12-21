@@ -91,11 +91,16 @@ StyledRect {
                     roleValue: "bluetooth"
                     delegate: Toggle {
                         icon: "bluetooth"
-                        checked: Bluetooth.defaultAdapter?.enabled ?? false
+                        readonly property bool btEnabled: Bluetooth.adapters.values.some(a => a.enabled) || (Bluetooth.defaultAdapter?.enabled ?? false)
+                        checked: btEnabled
                         onClicked: {
-                            const adapter = Bluetooth.defaultAdapter;
-                            if (adapter)
-                                adapter.enabled = !adapter.enabled;
+                            if (VeyraServices.available) {
+                                VeyraServices.setBluetoothPower(!btEnabled);
+                            } else {
+                                const adapter = Bluetooth.defaultAdapter;
+                                if (adapter)
+                                    adapter.enabled = !adapter.enabled;
+                            }
                         }
                     }
                 }

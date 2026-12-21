@@ -16,7 +16,7 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     QCoreApplication::setApplicationName(QStringLiteral("veyra-portal-dialog"));
     QCoreApplication::setOrganizationName(QStringLiteral("Veyra"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral(VEYRA_APP_VERSION));
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Material 3 Portal Dialog helper for Veyra Desktop"));

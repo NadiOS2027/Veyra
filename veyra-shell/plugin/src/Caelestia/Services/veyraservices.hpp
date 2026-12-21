@@ -22,6 +22,10 @@ class VeyraServices : public QObject {
     Q_PROPERTY(int revision READ revision NOTIFY configChanged)
     Q_PROPERTY(QString systemTimezone READ systemTimezone NOTIFY systemTimezoneChanged)
     Q_PROPERTY(QVariantList clipboardHistory READ clipboardHistory NOTIFY clipboardHistoryChanged)
+    Q_PROPERTY(QVariantList bluetoothAdapters READ bluetoothAdapters NOTIFY bluetoothAdaptersChanged)
+    Q_PROPERTY(QString activeBluetoothAdapterPath READ activeBluetoothAdapterPath NOTIFY bluetoothAdaptersChanged)
+    Q_PROPERTY(QString configuredBluetoothAdapter READ configuredBluetoothAdapter NOTIFY bluetoothAdaptersChanged)
+    Q_PROPERTY(QString busyBluetoothDevicePath READ busyBluetoothDevicePath NOTIFY busyBluetoothDevicePathChanged)
 
 public:
     explicit VeyraServices(QObject* parent = nullptr);
@@ -32,6 +36,10 @@ public:
     [[nodiscard]] int revision() const { return m_revision; }
     [[nodiscard]] QString systemTimezone() const { return m_systemTimezone; }
     [[nodiscard]] QVariantList clipboardHistory() const { return m_clipboardHistory; }
+    [[nodiscard]] QVariantList bluetoothAdapters() const { return m_bluetoothAdapters; }
+    [[nodiscard]] QString activeBluetoothAdapterPath() const { return m_activeBluetoothAdapterPath; }
+    [[nodiscard]] QString configuredBluetoothAdapter() const { return m_configuredBluetoothAdapter; }
+    [[nodiscard]] QString busyBluetoothDevicePath() const { return m_busyBluetoothDevicePath; }
 
     Q_INVOKABLE void refresh();
     Q_INVOKABLE QVariant valueAt(const QString& dotPath, const QVariant& fallback = {}) const;
@@ -56,6 +64,11 @@ public:
     Q_INVOKABLE bool deleteClipboardEntry(const QString& id);
     Q_INVOKABLE bool clearClipboardHistory(bool keepPinned = true);
     Q_INVOKABLE bool syncFcitx5Theme(const QString& mode, const QVariantMap& palette);
+    Q_INVOKABLE void refreshBluetoothAdapters();
+    Q_INVOKABLE void setBluetoothPower(bool enabled);
+    Q_INVOKABLE void selectBluetoothAdapter(const QString& address);
+    Q_INVOKABLE void pairAndConnectBluetooth(const QString& devicePath);
+    Q_INVOKABLE void connectBluetoothDevice(const QString& devicePath);
 
 signals:
     void availableChanged();
@@ -64,6 +77,9 @@ signals:
     void systemTimezoneChanged();
     void clipboardHistoryChanged();
     void timezoneChangeFinished(bool ok, const QString& error);
+    void bluetoothAdaptersChanged();
+    void busyBluetoothDevicePathChanged();
+    void bluetoothActionFinished(const QString& devicePath, const QString& action, bool ok, const QString& error);
 
 private slots:
     void onDbusConfigChanged(const QStringList& changedKeys, const QString& configJson);
@@ -71,6 +87,8 @@ private slots:
     void onDbusClipboardHistoryChanged(const QString& historyJson);
     void onDbusNameOwnerChanged(const QString& name, const QString& oldOwner, const QString& newOwner);
     void onTimedatePropertiesChanged(const QString& interfaceName, const QVariantMap& changedProps, const QStringList& invalidated);
+    void onBluezTopologyChanged();
+    void onBluezPropertiesChanged(const QString& interfaceName, const QVariantMap& changedProps, const QStringList& invalidated);
 
 private:
     static QString variantToJsonString(const QVariant& value);
@@ -81,6 +99,8 @@ private:
     void setEffectiveState(const QVariantMap& next);
     void setClipboardHistory(const QVariantList& next);
     void setSystemTimezoneValue(const QString& tz);
+    void applyBluetoothAdaptersPayload(const QVariantMap& payload);
+    void setBusyBluetoothDevicePath(const QString& path);
     void reloadFcitx5ClassicUi() const;
     QVariantMap callSystemMethod(const QString& method, const QVariantList& args);
 
@@ -89,6 +109,10 @@ private:
     QVariantMap m_config;
     QVariantMap m_effectiveState;
     QVariantList m_clipboardHistory;
+    QVariantList m_bluetoothAdapters;
+    QString m_activeBluetoothAdapterPath;
+    QString m_configuredBluetoothAdapter;
+    QString m_busyBluetoothDevicePath;
     int m_revision = 0;
     QString m_systemTimezone;
 };

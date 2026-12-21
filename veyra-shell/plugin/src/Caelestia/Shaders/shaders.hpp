@@ -30,6 +30,8 @@ class Shaders : public QObject {
     QML_SINGLETON
 
     Q_PROPERTY(QUrl passthrough READ passthrough CONSTANT)
+    Q_PROPERTY(QUrl emilyOrb READ emilyOrb CONSTANT)
+    Q_PROPERTY(QUrl emilyBorder READ emilyBorder CONSTANT)
 
 #define TRANSITION(name, file, durationName, easingCurve)                                                              \
     Q_PROPERTY(caelestia::shell::shaders::TransitionShader name READ name CONSTANT)                                    \
@@ -81,6 +83,8 @@ public:
         : QObject(parent) {};
 
     [[nodiscard]] static QUrl passthrough() { return QStringLiteral("qrc:/shaders/passthrough.vert.qsb"); }
+    [[nodiscard]] static QUrl emilyOrb() { return QStringLiteral("qrc:/shaders/emily-orb.frag.qsb"); }
+    [[nodiscard]] static QUrl emilyBorder() { return QStringLiteral("qrc:/shaders/emily-border.frag.qsb"); }
 };
 
 } // namespace caelestia::shell::shaders

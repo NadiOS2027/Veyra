@@ -67,8 +67,8 @@ PageBase {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: SysInfo.isNadiOs
-                        ? (SysInfo.osBuildId || SysInfo.osVersion || (CUtils.version ? `v${CUtils.version}` : "…"))
-                        : (CUtils.version ? `v${CUtils.version}` : "…")
+                        ? (SysInfo.osBuildId || SysInfo.osVersion || (CUtils.version || "…"))
+                        : (CUtils.version || "…")
                     color: Colours.palette.m3onSurfaceVariant
                     font: Tokens.font.body.medium
                 }

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(veyra-assets VERSION 0.1.0 LANGUAGES NONE)
+project(veyra-assets VERSION 26.12.1 LANGUAGES NONE)
 
 install(FILES
     icons/hicolor/scalable/apps/veyra-logo.svg

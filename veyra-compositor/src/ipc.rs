@@ -632,7 +632,7 @@ pub fn serialize_state_snapshot(state: &VeyraState) -> String {
     let kb = &state.keybindings;
     let _ = write!(
         out,
-        ",\"keybindings\":{{\"toggle_launcher\":\"{}\",\"open_terminal\":\"{}\",\"open_files\":\"{}\",\"toggle_clipboard\":\"{}\",\"lock_session\":\"{}\",\"close_focused\":\"{}\",\"toggle_maximize\":\"{}\",\"toggle_fullscreen\":\"{}\",\"toggle_floating\":\"{}\",\"focus_left\":\"{}\",\"focus_right\":\"{}\",\"focus_up\":\"{}\",\"focus_down\":\"{}\",\"move_column_left\":\"{}\",\"move_column_right\":\"{}\",\"cycle_column_width\":\"{}\",\"center_column\":\"{}\",\"toggle_stack\":\"{}\",\"move_workspace_prev\":\"{}\",\"move_workspace_next\":\"{}\",\"cycle_output\":\"{}\",\"move_window_to_output\":\"{}\",\"toggle_prism_ab\":\"{}\",\"quit_compositor\":\"{}\"}}",
+        ",\"keybindings\":{{\"toggle_launcher\":\"{}\",\"open_terminal\":\"{}\",\"open_files\":\"{}\",\"toggle_clipboard\":\"{}\",\"lock_session\":\"{}\",\"close_focused\":\"{}\",\"toggle_maximize\":\"{}\",\"toggle_fullscreen\":\"{}\",\"toggle_floating\":\"{}\",\"focus_left\":\"{}\",\"focus_right\":\"{}\",\"focus_up\":\"{}\",\"focus_down\":\"{}\",\"move_column_left\":\"{}\",\"move_column_right\":\"{}\",\"cycle_column_width\":\"{}\",\"center_column\":\"{}\",\"toggle_stack\":\"{}\",\"move_workspace_prev\":\"{}\",\"move_workspace_next\":\"{}\",\"cycle_output\":\"{}\",\"move_window_to_output\":\"{}\",\"toggle_emily_text\":\"{}\",\"toggle_prism_ab\":\"{}\",\"quit_compositor\":\"{}\"}}",
         json_escape(&kb.toggle_launcher.display),
         json_escape(&kb.open_terminal.display),
         json_escape(&kb.open_files.display),
@@ -655,6 +655,7 @@ pub fn serialize_state_snapshot(state: &VeyraState) -> String {
         json_escape(&kb.move_workspace_next.display),
         json_escape(&kb.cycle_output.display),
         json_escape(&kb.move_window_to_output.display),
+        json_escape(&kb.toggle_emily_text.display),
         json_escape(&kb.toggle_prism_ab.display),
         json_escape(&kb.quit_compositor.display),
     );
@@ -1179,6 +1180,7 @@ pub fn parse_ipc_command(line: &str) -> Result<IpcCommand, &'static str> {
             parse_field("move_workspace_next", &mut table.move_workspace_next)?;
             parse_field("cycle_output", &mut table.cycle_output)?;
             parse_field("move_window_to_output", &mut table.move_window_to_output)?;
+            parse_field("toggle_emily_text", &mut table.toggle_emily_text)?;
             parse_field("toggle_prism_ab", &mut table.toggle_prism_ab)?;
             parse_field("quit_compositor", &mut table.quit_compositor)?;
             Ok(IpcCommand::SetKeybindings(Box::new(table)))

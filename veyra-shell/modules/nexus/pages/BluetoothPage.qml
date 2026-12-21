@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.services
@@ -15,16 +16,37 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter
-    readonly property bool btEnabled: adapter?.enabled ?? false
+    readonly property BluetoothAdapter adapter: {
+        const targetPath = VeyraServices.activeBluetoothAdapterPath;
+        const list = Bluetooth.adapters.values;
+        if (targetPath.length > 0) {
+            const matched = list.find(a => a.dbusPath === targetPath);
+            if (matched)
+                return matched;
+        }
+        return list.find(a => a.enabled) ?? Bluetooth.defaultAdapter;
+    }
+    readonly property bool btEnabled: Bluetooth.adapters.values.some(a => a.enabled) || (adapter?.enabled ?? false)
+    property string lastError: ""
 
     title: Tr.tr("Connected devices")
+
+    Component.onCompleted: VeyraServices.refreshBluetoothAdapters()
 
     ColumnLayout {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
+
+        Connections {
+            target: VeyraServices
+
+            function onBluetoothActionFinished(devicePath: string, action: string, ok: bool, error: string): void {
+                if (action === "connect" || action === "power" || action === "select")
+                    root.lastError = ok ? "" : Tr.tr("Connection failed: %1").arg(error);
+            }
+        }
 
         ToggleRow {
             first: true
@@ -33,7 +55,10 @@ PageBase {
             horizontalPadding: Tokens.padding.largeIncreased
             checked: root.btEnabled
             onToggled: {
-                if (root.adapter)
+                root.lastError = "";
+                if (VeyraServices.available)
+                    VeyraServices.setBluetoothPower(checked);
+                else if (root.adapter)
                     root.adapter.enabled = checked;
             }
         }
@@ -46,7 +71,7 @@ PageBase {
             placeholderText: root.btEnabled ? Tr.tr("No saved devices") : Tr.tr("Bluetooth disabled")
 
             model: ScriptModel {
-                values: Bluetooth.devices.values.filter(d => d.paired || (d.connected && !d.pairing)).sort((a, b) => (b.connected - a.connected) || a.name.localeCompare(b.name) || a.address.localeCompare(b.address))
+                values: Bluetooth.devices.values.filter(d => d.paired || d.bonded || d.trusted || (d.connected && !d.pairing)).sort((a, b) => (b.connected - a.connected) || a.name.localeCompare(b.name) || a.address.localeCompare(b.address))
             }
 
             delegate: StyledRect {
@@ -54,7 +79,7 @@ PageBase {
 
                 required property BluetoothDevice modelData
                 readonly property bool connected: modelData && modelData.state === BluetoothDeviceState.Connected
-                readonly property bool loading: modelData && (modelData.state === BluetoothDeviceState.Connecting || modelData.state === BluetoothDeviceState.Disconnecting)
+                readonly property bool loading: modelData && (modelData.state === BluetoothDeviceState.Connecting || modelData.state === BluetoothDeviceState.Disconnecting || VeyraServices.busyBluetoothDevicePath === modelData.dbusPath)
                 property real textOpacity: loading ? 0.5 : 1
 
                 anchors.left: savedList.list.contentItem.left
@@ -74,7 +99,15 @@ PageBase {
                     onClicked: {
                         if (!device.modelData || device.loading)
                             return;
-                        device.modelData.connected = !device.connected;
+                        root.lastError = "";
+                        if (device.connected) {
+                            device.modelData.connected = false;
+                        } else if (VeyraServices.available) {
+                            VeyraServices.connectBluetoothDevice(device.modelData.dbusPath);
+                        } else {
+                            device.modelData.trusted = true;
+                            device.modelData.connected = true;
+                        }
                     }
                 }
 
@@ -127,7 +160,7 @@ PageBase {
                                 const m = device.modelData;
                                 if (!m)
                                     return "";
-                                if (m.state === BluetoothDeviceState.Connecting)
+                                if (m.state === BluetoothDeviceState.Connecting || VeyraServices.busyBluetoothDevicePath === m.dbusPath)
                                     return Tr.trCtx("Connecting...", "bluetooth device state");
                                 if (m.state === BluetoothDeviceState.Disconnecting)
                                     return Tr.trCtx("Disconnecting...", "bluetooth device state");
@@ -189,6 +222,110 @@ PageBase {
             text: Tr.tr("Pair new device")
             disabled: !root.btEnabled
             onClicked: root.nState.openSubPage(2)
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            Layout.leftMargin: Tokens.padding.large
+            Layout.rightMargin: Tokens.padding.large
+            Layout.topMargin: Tokens.spacing.small
+            visible: root.lastError.length > 0
+            text: root.lastError
+            color: Colours.palette.m3error
+            font: Tokens.font.label.small
+            wrapMode: Text.WordWrap
+        }
+
+        ConnectedRect {
+            Layout.topMargin: Tokens.spacing.large - parent.spacing
+            Layout.fillWidth: true
+            visible: VeyraServices.bluetoothAdapters.length > 1
+            implicitHeight: controllerHeader.implicitHeight + Tokens.padding.medium * 2
+            first: true
+
+            ColumnLayout {
+                id: controllerHeader
+
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.leftMargin: Tokens.padding.largeIncreased
+                anchors.rightMargin: Tokens.padding.largeIncreased
+                spacing: 0
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: Tr.tr("Bluetooth controller")
+                    font: Tokens.font.body.small
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: Tr.tr("Select the active Bluetooth radio when multiple controllers are present")
+                    color: Colours.palette.m3outline
+                    font: Tokens.font.label.small
+                    wrapMode: Text.WordWrap
+                }
+            }
+        }
+
+        Repeater {
+            model: VeyraServices.bluetoothAdapters.length > 1 ? VeyraServices.bluetoothAdapters : []
+
+            delegate: ConnectedRect {
+                id: adapterRow
+
+                required property var modelData
+                required property int index
+
+                Layout.fillWidth: true
+                implicitHeight: adapterRowLayout.implicitHeight + Tokens.padding.medium * 2
+                last: index === VeyraServices.bluetoothAdapters.length - 1
+
+                StateLayer {
+                    onClicked: {
+                        root.lastError = "";
+                        VeyraServices.selectBluetoothAdapter(adapterRow.modelData.address);
+                    }
+                }
+
+                RowLayout {
+                    id: adapterRowLayout
+
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.leftMargin: Tokens.padding.largeIncreased
+                    anchors.rightMargin: Tokens.padding.largeIncreased
+                    spacing: Tokens.spacing.medium
+
+                    MaterialIcon {
+                        text: adapterRow.modelData.selected ? "radio_button_checked" : "radio_button_unchecked"
+                        color: adapterRow.modelData.selected ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                        fontStyle: Tokens.font.icon.medium
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 0
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: `${adapterRow.modelData.name} (${adapterRow.modelData.adapter_id})`
+                            font: Tokens.font.body.small
+                            elide: Text.ElideRight
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: adapterRow.modelData.address
+                            color: Colours.palette.m3outline
+                            font: Tokens.font.label.small
+                            elide: Text.ElideRight
+                        }
+                    }
+                }
+            }
         }
 
         ToggleRow {
